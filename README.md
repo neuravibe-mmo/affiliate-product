@@ -347,7 +347,7 @@ Hệ thống quản lý dữ liệu quan hệ theo chuẩn chuẩn hóa 3NF:
 
 ## 🧪 Kiểm Thử Tự Động (Unit Testing)
 
-Chạy bộ test suite với 16 kịch bản kiểm thử:
+Chạy bộ test suite với 18 kịch bản kiểm thử:
 
 ```bash
 python3 -m unittest discover tests
@@ -355,9 +355,9 @@ python3 -m unittest discover tests
 
 Kết quả:
 ```text
-................
+..................
 ----------------------------------------------------------------------
-Ran 16 tests in 4.224s
+Ran 18 tests in 4.228s
 
 OK
 ```
