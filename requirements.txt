@@ -1,0 +1,4 @@
+# AffLite Master Connector Core
+# Python Standard Library only for core features (sqlite3, urllib, json, subprocess, argparse)
+# Optional development dependencies:
+# pytest>=7.0.0

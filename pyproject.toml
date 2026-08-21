@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "afflite"
+version = "0.1.0"
+description = "AffLite Master Connector — Multi-Platform Affiliate E-Commerce Intelligence Orchestrator for Shopee & TikTok Shop"
+readme = "README.md"
+authors = [
+  { name = "tody-agent", email = "tracuuphat@gmail.com" },
+]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+keywords = [
+    "affiliate",
+    "shopee",
+    "tiktok-shop",
+    "ecommerce-intelligence",
+    "ai-video-generation",
+    "veo-3.1",
+    "agentic-ai",
+    "codymaster"
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tody-agent/afflite"
+Repository = "https://github.com/tody-agent/afflite.git"
+Issues = "https://github.com/tody-agent/afflite/issues"
+
+[project.scripts]
+afflite = "afflite.cli:main"
+shopee-cli = "shopee_cli:main"
+shopee-research = "shopee_research.cli:main"
+tiktok-research = "tiktok_research.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["afflite*", "shopee_research*", "tiktok_research*", "scripts*"]

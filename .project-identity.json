@@ -1,0 +1,23 @@
+{
+  "name": "afflite",
+  "version": "0.1.0",
+  "description": "AffLite Master Connector — Multi-Platform Affiliate E-Commerce Intelligence Orchestrator for Shopee & TikTok Shop",
+  "github": {
+    "account": "tody-agent",
+    "org": "tody-agent",
+    "repo": "afflite",
+    "remoteUrl": "https://github.com/tody-agent/afflite.git",
+    "userEmail": "tracuuphat@gmail.com"
+  },
+  "database": {
+    "provider": "sqlite",
+    "defaultPath": "data/products.db",
+    "envVar": "AFFLITE_DB_PATH"
+  },
+  "modules": [
+    "afflite",
+    "shopee_research",
+    "tiktok_research",
+    "scripts"
+  ]
+}
