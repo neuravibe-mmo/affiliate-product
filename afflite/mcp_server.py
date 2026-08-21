@@ -1,28 +1,22 @@
 #!/usr/bin/env python3
 """
-Affiliate Marketplace MCP Server
+Affiliate Marketplace MCP Server with Resilience, Doctor & Auto-Repair
 Implements Model Context Protocol (MCP) JSON-RPC 2.0 over Stdio.
-Provides 7 specialized tools for multi-agent affiliate e-commerce workflows.
 """
 import sys
 import os
 import json
 import logging
 
-from pathlib import Path
-
-# Ensure parent directory is accessible
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, "/Volumes/Agency/Products")
 
 from afflite.shopee import run_shopee_search, run_shopee_seller, run_shopee_product
 from afflite.tiktok import run_tiktok_search, run_tiktok_seller, run_tiktok_product
 from afflite.video_prompts import generate_video_prompt_package
 from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
+from afflite.resilience import run_marketplace_doctor, run_marketplace_repair, MarketplaceError
 from afflite.db import get_connection
 
-# Configure logging to stderr so stdout remains clean for JSON-RPC
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s [%(levelname)s] %(message)s")
 
 TOOLS = [
@@ -76,7 +70,7 @@ TOOLS = [
     },
     {
         "name": "create_videofactory_project",
-        "description": "Create a complete ready-to-render VideoFactory (AIEV) project folder with 6 CRO scenes, meta.json, and assets.",
+        "description": "Create a complete ready-to-render VideoFactory (AIEV) project folder at /Volumes/Agency/VideoFactory/video-projects/<slug> with 6 CRO scenes, meta.json, and assets.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -99,13 +93,29 @@ TOOLS = [
     },
     {
         "name": "query_marketplace_database",
-        "description": "Query local SQLite products database to inspect products, variants, shops, or active video projects.",
+        "description": "Query local SQLite database /Volumes/Agency/Products/data/products.db to inspect products, variants, shops, or active video projects.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query_type": {"type": "string", "enum": ["products", "variants", "reviews", "shops", "video_projects"], "default": "products"},
                 "limit": {"type": "integer", "default": 10}
             }
+        }
+    },
+    {
+        "name": "marketplace_doctor",
+        "description": "Diagnose system health across Database, VideoFactory engine, Chrome browser stream, and Multi-Agent MCP client registries.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "marketplace_repair",
+        "description": "Automatically heal and repair SQLite tables, VideoFactory directory structures, permissions, and sync MCP configuration files across all clients.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
         }
     }
 ]
@@ -179,11 +189,24 @@ def handle_tool_call(name: str, args: dict) -> dict:
             conn.close()
             return {"table": tbl, "results": rows, "count": len(rows)}
 
+        elif name == "marketplace_doctor":
+            return run_marketplace_doctor()
+
+        elif name == "marketplace_repair":
+            return run_marketplace_repair()
+
         else:
             return {"error": f"Tool '{name}' not found."}
+    except MarketplaceError as me:
+        return me.to_dict()
     except Exception as e:
         logging.error(f"Error in tool {name}: {e}")
-        return {"error": str(e)}
+        return {
+            "status": "error",
+            "error_code": "INTERNAL_TOOL_ERROR",
+            "message": str(e),
+            "suggestion": "Run 'marketplace_doctor' or 'marketplace_repair' to fix."
+        }
 
 def run_mcp_server():
     logging.info("Starting Affiliate Marketplace MCP Server (Stdio)...")
@@ -213,7 +236,7 @@ def run_mcp_server():
                         },
                         "serverInfo": {
                             "name": "affiliate-marketplace",
-                            "version": "1.0.0"
+                            "version": "1.1.0"
                         }
                     }
                 }
@@ -242,7 +265,7 @@ def run_mcp_server():
                                 "text": json.dumps(tool_output, ensure_ascii=False, indent=2)
                             }
                         ],
-                        "isError": False
+                        "isError": tool_output.get("status") == "error"
                     }
                 }
             # 5. resources/list
@@ -265,7 +288,6 @@ def run_mcp_server():
                         ]
                     }
                 }
-            # 6. notifications / unknown
             elif method and method.startswith("notifications/"):
                 continue
             else:
@@ -280,5 +302,8 @@ def run_mcp_server():
         except Exception as e:
             logging.error(f"Server loop error: {e}")
 
-if __name__ == "__main__":
+def main():
     run_mcp_server()
+
+if __name__ == "__main__":
+    main()

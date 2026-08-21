@@ -10,6 +10,9 @@ from afflite.tiktok import run_tiktok_search, run_tiktok_seller, run_tiktok_prod
 from afflite.video_prompts import generate_video_prompt_package
 from shopee_research.sqlite_manager import init_db
 
+from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
+from afflite.mcp_server import handle_tool_call, TOOLS
+
 class TestAfflitePackage(unittest.TestCase):
     def setUp(self):
         self.temp_db = tempfile.NamedTemporaryFile(suffix='.db', delete=False)
@@ -44,6 +47,22 @@ class TestAfflitePackage(unittest.TestCase):
         self.assertIn("storyboard_scenes", vp)
         self.assertEqual(len(vp["storyboard_scenes"]), 6)
         self.assertEqual(vp["total_duration"], "45s")
+
+    def test_videofactory_project_creation(self):
+        with tempfile.TemporaryDirectory() as temp_vf_dir:
+            prod = run_tiktok_product("")
+            prod_id = prod["product_id"]
+            res = create_videofactory_project(prod_id, vf_dir=temp_vf_dir)
+            self.assertEqual(res["status"], "success")
+            self.assertEqual(res["total_scenes"], 6)
+            self.assertTrue(os.path.exists(os.path.join(res["project_path"], "meta.json")))
+            self.assertTrue(os.path.exists(os.path.join(res["project_path"], "index.html")))
+
+    def test_mcp_tools_list_and_call(self):
+        self.assertEqual(len(TOOLS), 9)
+        res = handle_tool_call("search_affiliate_products", {"query": "chuột không dây", "platform": "all"})
+        self.assertIn("shopee", res)
+        self.assertIn("tiktok", res)
 
 if __name__ == '__main__':
     unittest.main()

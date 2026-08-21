@@ -1,12 +1,12 @@
 {
-  "name": "afflite",
-  "version": "0.1.0",
-  "description": "AffLite Master Connector — Multi-Platform Affiliate E-Commerce Intelligence Orchestrator for Shopee & TikTok Shop",
+  "name": "affiliate-marketplace-connector",
+  "version": "0.2.0",
+  "description": "Affiliate Marketplace Connector & Master Orchestrator — E-Commerce Intelligence MCP Server for Shopee & TikTok Shop",
   "github": {
     "account": "tody-agent",
     "org": "tody-agent",
-    "repo": "afflite",
-    "remoteUrl": "https://github.com/tody-agent/afflite.git",
+    "repo": "affiliate-marketplace-connector",
+    "remoteUrl": "https://github.com/tody-agent/affiliate-marketplace-connector.git",
     "userEmail": "tracuuphat@gmail.com"
   },
   "database": {

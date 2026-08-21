@@ -9,7 +9,7 @@ import os
 import sys
 import shutil
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from .db import get_connection
 
 VIDEOFACTORY_PROJECTS_DIR = os.environ.get("VIDEOFACTORY_PROJECTS_DIR", "/Volumes/Agency/VideoFactory/video-projects")
@@ -162,8 +162,8 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
             "voiceModel": "vi_VN_female_1",
             "backgroundMusic": "upbeat_ecom_trend.mp3"
         },
-        "createdAt": datetime.utcnow().isoformat() + "Z",
-        "updatedAt": datetime.utcnow().isoformat() + "Z"
+        "createdAt": datetime.now(timezone.utc).isoformat(),
+        "updatedAt": datetime.now(timezone.utc).isoformat()
     }
 
     with open(os.path.join(project_path, "meta.json"), "w", encoding="utf-8") as f:

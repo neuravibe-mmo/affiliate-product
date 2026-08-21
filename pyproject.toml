@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "afflite"
-version = "0.1.0"
-description = "AffLite Master Connector — Multi-Platform Affiliate E-Commerce Intelligence Orchestrator for Shopee & TikTok Shop"
+name = "affiliate-marketplace-connector"
+version = "0.2.0"
+description = "Affiliate Marketplace Connector & Master Orchestrator — E-Commerce Intelligence MCP Server for Shopee & TikTok Shop"
 readme = "README.md"
 authors = [
   { name = "tody-agent", email = "tracuuphat@gmail.com" },
@@ -25,10 +25,13 @@ classifiers = [
 ]
 keywords = [
     "affiliate",
+    "marketplace",
+    "mcp-server",
     "shopee",
     "tiktok-shop",
     "ecommerce-intelligence",
     "ai-video-generation",
+    "videofactory",
     "veo-3.1",
     "agentic-ai",
     "codymaster"
@@ -37,12 +40,13 @@ requires-python = ">=3.9"
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/tody-agent/afflite"
-Repository = "https://github.com/tody-agent/afflite.git"
-Issues = "https://github.com/tody-agent/afflite/issues"
+Homepage = "https://github.com/tody-agent/affiliate-marketplace-connector"
+Repository = "https://github.com/tody-agent/affiliate-marketplace-connector.git"
+Issues = "https://github.com/tody-agent/affiliate-marketplace-connector/issues"
 
 [project.scripts]
 afflite = "afflite.cli:main"
+affiliate-marketplace-mcp = "afflite.mcp_server:main"
 shopee-cli = "shopee_cli:main"
 shopee-research = "shopee_research.cli:main"
 tiktok-research = "tiktok_research.cli:main"

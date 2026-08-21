@@ -5,6 +5,20 @@ All notable changes to **AffLite** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-08-22
+
+### Changed
+- **Renamed Repository & Package**: Renamed from `afflite` to `affiliate-marketplace-connector` for clearer marketplace & MCP positioning.
+- **Enhanced Documentation**: Fully revamped `README.md` with comprehensive Architecture, MCP client registration, CLI manual, Python API, Database schema, and Detailed FAQ.
+
+### Added
+- **Model Context Protocol (MCP) Server (`affiliate-marketplace-mcp`)**:
+  - Implements JSON-RPC 2.0 Stdio protocol for multi-agent workflows.
+  - 7 specialized tools: `search_affiliate_products`, `audit_seller`, `extract_product_intelligence`, `get_seed_reviews`, `create_videofactory_project`, `generate_video_storyboard`, `query_marketplace_database`.
+- **VideoFactory (AIEV) Bridge & Automation**:
+  - `afflite make-video <product_id>` command to create ready-to-render VideoFactory folders with `meta.json`, `index.html` (HyperFrames), and `transcript_tts.txt`.
+  - `afflite video-projects` command to inspect all local video project statuses.
+
 ## [0.1.0] - 2026-08-22
 
 ### Added

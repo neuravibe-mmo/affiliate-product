@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import sqlite3
 import os
 from pathlib import Path
@@ -16,8 +17,20 @@ def get_connection(db_path=None):
     if db_path is None:
         db_path = get_default_db_path()
     os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(db_path, timeout=10.0)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout = 5000;")
     conn.execute("PRAGMA foreign_keys = ON;")
     conn.execute("PRAGMA journal_mode = WAL;")
     return conn
+
+def init_db(db_path=None):
+    if db_path is None:
+        db_path = get_default_db_path()
+    try:
+        from shopee_research.sqlite_manager import init_db as s_init
+        return s_init(db_path)
+    except Exception:
+        conn = get_connection(db_path)
+        conn.close()
+        return True
