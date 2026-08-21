@@ -17,6 +17,22 @@ Hệ thống cho phép các AI Agents (**Antigravity**, **Claude Code**, **Curso
 5. **Sinh kịch bản video 45s & visual prompts** chuẩn **Google Flow (Veo 3.1)**.
 6. **Đóng gói trực tiếp thư mục dự án VideoFactory (AIEV / HyperFrames)** có giao diện Web Preview thời gian thực.
 
+> 📖 **Xem Cẩm Nang Toàn Diện**: [Cẩm Nang MMO Tự Động Hóa Hàng Loạt & 5 JTBD Thực Chiến](docs/AFFILIATE_MMO_JTBD_PLAYBOOK.md)
+
+---
+
+## 🎯 5 Bản Đồ JTBD (Jobs-To-Be-Done) & Tư Duy MMO Tự Động Hóa 100x
+
+Hệ thống được thiết kế xoay quanh 5 bài toán cốt lõi (**Jobs-To-Be-Done**) của người làm tiếp thị liên kết và MMO quy mô lớn:
+
+| JTBD | Tình Huống & Động Lực (Situation & Motivation) | Kết Quả Mong Đợi (Expected Outcome) | Lệnh Thực Thi (`afflite`) |
+|---|---|---|---|
+| **1. Săn Sản Phẩm Win** | Cần tìm sản phẩm hot, có volume bán cao và nằm trong vùng giá chốt đơn nhanh (**150k - 500k**). | Lọc ra top 5-10 sản phẩm có **Affiliate Win Score > 9.0** trong 3 giây. | `afflite search all "<keyword>"` |
+| **2. Thẩm Định Gian Hàng** | Tránh shop giao chậm, hàng nhái, tỷ lệ hủy đơn cao làm mất trắng hoa hồng. | Chỉ hợp tác với shop có **Seller Health Score > 85/100**, tỷ lệ giao đúng hạn >98%. | `afflite seller [shopee\|tiktok] "<shop>"` |
+| **3. Bóc Tách Nỗi Đau & Reviews** | Cần viết kịch bản đánh trúng tâm lý nhưng không có sản phẩm mẫu trên tay. | Tự động đào sâu **10-15 reviews thật có video/ảnh**, gắn thẻ nỗi đau và lý do khách khen. | `afflite product "<url>"` |
+| **4. Sản Xuất Video 45s Hàng Loạt** | Cần phủ 20-50 video/ngày lên ma trận kênh mà không tốn chi phí thuê diễn viên, quay dựng. | Sinh kịch bản 6 cảnh CRO kèm prompt **Veo 3.1** và đóng gói thư mục **VideoFactory AIEV**. | `afflite make-video "<product_id>"` |
+| **5. Vận Hành Đa Tác Tử 24/7** | Muốn hệ thống tự động chạy ngầm, scale không giới hạn nhân sự. | AI Agents tự động phối hợp qua **9 công cụ MCP JSON-RPC 2.0**. | `affiliate-marketplace-mcp` |
+
 ---
 
 ## 🏗 Kiến Trúc Hệ Thống (Architecture)
