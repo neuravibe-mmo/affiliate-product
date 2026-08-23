@@ -1,0 +1,42 @@
+{
+  "name": "affiliate-marketplace",
+  "version": "1.11.0",
+  "description": "Unified Multi-Platform Affiliate E-Commerce Intelligence, TikTok Creator & KOC Leaderboards, FastMoss Benchmark, Hotlist Products, Top AI Videos (Patterns & Scripts), Category & Hashtag Trends, Market Pulse (4 Quadrants), Marketing Strategy (Sales Channels & Price Tiers), MCN Leaderboards, SQL Data Analytics, Active Chrome Human Crawlers & VideoFactory AI Automation Plugin for Shopee & TikTok Shop.",
+  "author": "Antigravity Agency",
+  "license": "MIT",
+  "entrypoint": "bin/afflite",
+  "mcp": {
+    "server": "bin/affiliate-marketplace-mcp",
+    "protocol": "stdio",
+    "tools_count": 38
+  },
+  "skills": [
+    "skills/afflite-master",
+    "skills/affiliate-marketplace",
+    "skills/tiktok-affiliate",
+    "skills/cm-browser-crawler",
+    "skills/fastmoss-benchmark",
+    "skills/fastmoss-hotlist-crawler",
+    "skills/fastmoss-top-ai-videos",
+    "skills/fastmoss-market-pulse",
+    "skills/fastmoss-marketing-strategy",
+    "skills/fastmoss-category-trends",
+    "skills/fastmoss-hashtag-trends",
+    "skills/fastmoss-hashtag-analyzer",
+    "skills/fastmoss-mcn-crawler",
+    "skills/fastmoss-sql-intelligence",
+    "skills/aff-winning-validator",
+    "skills/aff-video-product",
+    "skills/shopee-search",
+    "skills/shopee-seller",
+    "skills/shopee-product",
+    "skills/tiktok-search",
+    "skills/tiktok-seller",
+    "skills/tiktok-product"
+  ],
+  "dependencies": {
+    "python": ">=3.9",
+    "sqlite3": ">=3.35"
+  }
+}
+

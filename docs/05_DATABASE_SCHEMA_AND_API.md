@@ -1,11 +1,14 @@
 # 🗄 Cơ Sở Dữ Liệu SQLite & Hướng Dẫn Lập Trình Python API
 
-> **Database File**: `data/products.db` (có thể tùy biến qua `AFFLITE_DB_PATH`)  
-> **Chế độ**: SQLite 3 với `PRAGMA foreign_keys = ON;` và `PRAGMA journal_mode = WAL;`.
+> **Database Files**:  
+> - `data/products.db`: Kho lưu trữ sản phẩm, biến thể SKU, shop, và reviews Shopee / TikTok Shop.  
+> - `data/tiktok_creators.db`: Kho lưu trữ bảng xếp hạng, hồ sơ 7 chiều KOC, metrics bán hàng, shoppable videos và viral hooks.  
+> - `data/fastmoss_products.db`: Kho dữ liệu video đối thủ, chi phí Ads, ROAS, thị phần SKU và Hotlist FastMoss.  
+> **Chế độ**: SQLite 3 với `PRAGMA foreign_keys = ON;`, `PRAGMA journal_mode = WAL;` và `PRAGMA busy_timeout = 30000;`.
 
 ---
 
-## 📊 1. Sơ Đồ Quan Hệ Thực Thể (Entity-Relationship Diagram)
+## 📊 1. Sơ Đồ CSDL E-Commerce (`data/products.db`)
 
 ```mermaid
 erDiagram
@@ -63,45 +66,201 @@ erDiagram
 
 ---
 
-## 🐍 2. Hướng Dẫn Lập Trình Python API (Code Examples)
+## 🌟 2. Sơ Đồ CSDL TikTok Creator Intelligence (`data/tiktok_creators.db`)
 
-### A. Kết Nối & Truy Vấn Sản Phẩm Win Score Cao
+```mermaid
+erDiagram
+    tiktok_creators ||--o| tiktok_creator_metrics : "has metrics (1:1)"
+    tiktok_creators ||--o{ tiktok_creator_videos : "publishes (1:N)"
+    tiktok_creators ||--o{ tiktok_creator_rankings : "ranked in (1:N)"
+    tiktok_creator_sessions ||--o{ tiktok_creator_rankings : "captures (1:N)"
+
+    tiktok_creators {
+        string cid PK "Creator CID (e.g. cid_vn_cr_001)"
+        string creator_id "Platform creator ID"
+        string handle "Handle (e.g. @beautyqueen.vn)"
+        string nickname "Display Name"
+        string avatar_url "Avatar CDN URL"
+        string region "Default VN"
+        string bio "Creator Biography"
+        int verified_status "0: Unverified, 1: Verified Blue Tick"
+        json main_categories "JSON array of categories"
+        int followers "Follower count"
+        int following_count "Following count"
+        int likes_count "Total video likes"
+        int video_count "Total video count"
+        int live_count "Total live count"
+        string mcn_name "Affiliated MCN / Agency"
+        json contact_info "JSON object {email, zalo}"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    tiktok_creator_metrics {
+        string cid PK, FK "References tiktok_creators(cid)"
+        string sales_tier "Diamond | Gold | Silver | Bronze"
+        float avg_gmv_per_live "Average GMV per livestream (VND)"
+        float avg_gmv_per_video "Average GMV per shoppable video (VND)"
+        float total_gmv_28d "Total 28-day GMV (VND)"
+        int total_units_sold_28d "Total 28-day units sold"
+        float engagement_rate "Average engagement rate %"
+        json audience_gender_ratio "JSON: {female: 82.0, male: 18.0}"
+        string audience_top_age "Top age cohort (e.g. 18-24)"
+        json audience_top_cities "JSON array of top cities"
+        float collaboration_index "Score 0-100"
+        float health_score "Score 0-100"
+        float price_range_min "Min product price (VND)"
+        float price_range_max "Max product price (VND)"
+        float commission_rate_avg "Average commission %"
+        timestamp updated_at
+    }
+
+    tiktok_creator_videos {
+        string video_id PK "Unique video ID"
+        string cid FK "References tiktok_creators(cid)"
+        string video_url "TikTok video URL"
+        string title "Video caption / title"
+        string cover_url "Cover image URL"
+        string local_thumbnail_path "Local asset path"
+        int duration_seconds "Video duration in seconds"
+        string published_at "ISO publication date"
+        int play_count "View count"
+        int like_count "Like count"
+        int comment_count "Comment count"
+        int share_count "Share count"
+        float estimated_sales_vnd "Estimated revenue (VND)"
+        int estimated_units_sold "Estimated units sold"
+        string linked_product_id "Affiliate product ID"
+        string linked_product_name "Affiliate product name"
+        float linked_product_price "Affiliate product price (VND)"
+        string ai_hook_pattern "Extracted viral hook formula"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    tiktok_creator_rankings {
+        int id PK "Auto-increment ID"
+        string session_id "Crawl session ID"
+        string rank_type "best-selling | fast-growth | popular-content | productive | top-collaborator"
+        string industry "all | beauty | electronics | fashion | food | lifestyle | mom_babies | personal_care_health"
+        string period "day | week | month | 28d"
+        string rank_date "Snapshot date"
+        int rank_position "Position on leaderboard"
+        string creator_cid FK "References tiktok_creators(cid)"
+        string creator_name "Display Name"
+        string handle "Handle (@username)"
+        string avatar_url "Avatar CDN URL"
+        int followers "Follower count"
+        float sales_gmv_vnd "GMV generated in timeframe (VND)"
+        float growth_rate "Growth percentage %"
+        string top_category "Primary category"
+        json main_categories "JSON array of categories"
+        timestamp created_at
+        json raw_json "Full raw JSON payload"
+    }
+
+    tiktok_creator_sessions {
+        string session_id PK "Unique session UUID"
+        string action_type "RANKINGS_CRAWL | CREATOR_SEARCH | CREATOR_DETAIL | CREATOR_VIDEOS"
+        json filters "Query filters payload"
+        int items_count "Number of items processed"
+        string status "COMPLETED | FAILED"
+        timestamp started_at
+        timestamp ended_at
+    }
+```
+
+---
+
+## 🐍 3. Hướng Dẫn Lập Trình Python API (Code Examples)
+
+### A. Kết Nối & Truy Vấn Bảng Xếp Hạng TikTok Creator
 ```python
-from afflite.db import get_connection
+from afflite.tiktok_creators_db import get_creators_connection, query_creator_rankings
 
-conn = get_connection()
+# 1. Truy vấn trực tiếp qua hàm helper
+rankings = query_creator_rankings(
+    rank_type="best-selling",
+    industry="beauty",
+    period="week",
+    limit=5
+)
+
+for r in rankings:
+    print(f"Top {r['rank_position']}: {r['creator_name']} ({r['handle']}) - GMV: {r['sales_gmv_vnd']:,.0f} đ")
+
+# 2. Truy vấn trực tiếp bằng SQL Connection
+conn = get_creators_connection()
 cursor = conn.cursor()
-
-# Lọc top 5 sản phẩm có tiềm năng Win cao nhất
 cursor.execute("""
-    SELECT id, platform, product_name, sale_price_min, sale_price_max, total_sold, win_potential_score
-    FROM products
-    WHERE win_potential_score >= 9.0
-    ORDER BY win_potential_score DESC
-    LIMIT 5
+    SELECT c.handle, c.nickname, m.sales_tier, m.total_gmv_28d, m.health_score, m.collaboration_index
+    FROM tiktok_creators c
+    JOIN tiktok_creator_metrics m ON c.cid = m.cid
+    WHERE m.health_score >= 90.0
+    ORDER BY m.total_gmv_28d DESC
+    LIMIT 5;
 """)
-
 for row in cursor.fetchall():
-    print(f"[{row['platform']}] {row['product_name']} - Win: {row['win_potential_score']}/10")
-
+    print(f"[{row['sales_tier']}] {row['nickname']} (@{row['handle']}) - 28d GMV: {row['total_gmv_28d']:,.0f} đ | Health: {row['health_score']}/100")
 conn.close()
 ```
 
 ---
 
-### B. Tìm Kiếm & Bóc Tách Sản Phẩm Tự Động
+### B. Tìm Kiếm Creator, Bóc Tách Hồ Sơ & Video Bán Chạy
 ```python
-from afflite import run_tiktok_search, run_tiktok_product, generate_video_prompt_package
+from afflite.tiktok_creator_crawler import (
+    search_tiktok_creators,
+    get_tiktok_creator_detail,
+    get_tiktok_creator_videos,
+)
 
-# 1. Tìm kiếm sản phẩm ngách
-results = run_tiktok_search("đèn rgb mini nam châm")
-print(f"Đã tìm thấy {results['total_found']} sản phẩm.")
+# 1. Tìm kiếm Creator theo từ khóa ngành hàng
+results = search_tiktok_creators("skincare da dầu", industry="beauty", limit=5)
+print(f"Tìm thấy {len(results)} nhà sáng tạo phù hợp.")
 
-# 2. Bóc tách sản phẩm & reviews
-prod_data = run_tiktok_product("https://www.tiktok.com/view/product/1729463065317050819")
-print(f"Đã lưu sản phẩm {prod_data['product_id']} vào CSDL.")
+# 2. Bóc tách hồ sơ chi tiết 7 chiều
+profile = get_tiktok_creator_detail("cid_vn_cr_001")
+metrics = profile.get("metrics", {})
+print(f"Creator: {profile['nickname']} - Hạng: {metrics.get('sales_tier')}")
+print(f"Doanh thu 28 ngày: {metrics.get('total_gmv_28d'):,.0f} VND")
+print(f"Cơ cấu giới tính fan: {metrics.get('audience_gender_ratio')}")
 
-# 3. Tạo kịch bản 6 cảnh
-package = generate_video_prompt_package(prod_data["product_id"])
-print(f"Tổng số cảnh kịch bản: {len(package['storyboard_scenes'])}")
+# 3. Lấy danh sách video gắn giỏ hàng & công thức Hook
+videos = get_tiktok_creator_videos("cid_vn_cr_001", limit=3)
+for v in videos:
+    print(f"- Video: {v['title']} ({v['play_count']:,} views)")
+    print(f"  Hook: {v['ai_hook_pattern']}")
 ```
+
+---
+
+### C. Tạo Kịch Bản Video 6 Cảnh CRO Kế Thừa Viral Hook
+```python
+from afflite.video_prompts import generate_creator_hook_video_storyboard
+
+# Tự động tạo Storyboard 6 cảnh chuẩn VideoFactory dựa trên Hook bán chạy của Creator
+storyboard = generate_creator_hook_video_storyboard(
+    cid_or_handle="cid_vn_cr_001",
+    custom_product_name="Serum Centella B5 Rau Má Phục Hồi Da"
+)
+
+print(f"Creator: {storyboard['creator']['handle']} | Phân loại: {storyboard['hook_intelligence']['provenance']}")
+print(f"Tổng số cảnh: {len(storyboard['storyboard_scenes'])}")
+for scene in storyboard["storyboard_scenes"]:
+    print(f"Scene {scene['scene_number']} ({scene['role']}): {scene['visual_hook']}")
+```
+
+---
+
+### D. Chẩn Đoán Sức Khỏe Kết Nối & Cơ Sở Dữ Liệu
+```python
+from afflite.tiktok_creator_crawler import check_creator_session_health
+
+health = check_creator_session_health()
+print(f"Trạng thái hệ thống: {health['status']}")
+print(f"Chrome Active Tab: {health.get('active_tab_detected')}")
+print(f"Tổng số Creator trong CSDL: {health['database']['total_creators']}")
+print(f"Tổng số Video giỏ hàng: {health['database']['total_videos']}")
+```
+
