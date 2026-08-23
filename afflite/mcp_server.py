@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Affiliate Marketplace MCP Server with Resilience, Doctor & Auto-Repair
+Affiliate Marketplace MCP Server with FastMoss Benchmark & Winning Validator
 Implements Model Context Protocol (MCP) JSON-RPC 2.0 over Stdio.
 """
 import sys
@@ -12,10 +12,22 @@ sys.path.insert(0, "/Volumes/Agency/Products")
 
 from afflite.shopee import run_shopee_search, run_shopee_seller, run_shopee_product
 from afflite.tiktok import run_tiktok_search, run_tiktok_seller, run_tiktok_product
-from afflite.video_prompts import generate_video_prompt_package
+from afflite.fastmoss_extractor import extract_fastmoss_intelligence
+from afflite.winning_validator import validate_winning_product
+from afflite.video_prompts import generate_video_prompt_package, generate_creator_hook_video_storyboard
 from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
 from afflite.resilience import run_marketplace_doctor, run_marketplace_repair, MarketplaceError
 from afflite.db import get_connection
+from afflite.category_trends_db import get_trends_connection
+from afflite.category_trends_crawler import crawl_fastmoss_category_trends, query_category_trends
+from afflite.fastmoss_trends_db import query_all_category_trends
+from afflite.tiktok_creator_crawler import (
+    check_creator_session_health,
+    crawl_tiktok_creator_rankings,
+    search_tiktok_creators,
+    get_tiktok_creator_detail,
+    get_tiktok_creator_videos,
+)
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(asctime)s [%(levelname)s] %(message)s")
 
@@ -56,6 +68,50 @@ TOOLS = [
         }
     },
     {
+        "name": "extract_fastmoss_benchmark",
+        "description": "Extract high-revenue competitor videos (28-day sales, ad spend, ROAS, plays, URLs), SKU volume shares, seller vs KOC dominance, and related graph from FastMoss.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "url_or_id": {"type": "string", "description": "FastMoss product URL or numeric product ID"}
+            },
+            "required": ["url_or_id"]
+        }
+    },
+    {
+        "name": "validate_winning_product",
+        "description": "Cross-verify multi-source data (Shopee, TikTok Shop, FastMoss) and compute 6-pillar Affiliate Win Index, best-seller SKU, and AI hook recommendations.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_id": {"type": "string", "description": "Product ID or FastMoss ID in SQLite database"}
+            },
+            "required": ["product_id"]
+        }
+    },
+    {
+        "name": "get_benchmark_videos",
+        "description": "Retrieve high-revenue competitor benchmark videos with 28-day stats, ad ROAS, and AI hook analyses for training and modeling AI video scripts.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_id": {"type": "string", "description": "Product ID in SQLite database"}
+            },
+            "required": ["product_id"]
+        }
+    },
+    {
+        "name": "get_product_related_graph",
+        "description": "Retrieve cross-sell and bundle product graph network with correlation scores for AI embeddings and product clustering.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_id": {"type": "string", "description": "Product ID in SQLite database"}
+            },
+            "required": ["product_id"]
+        }
+    },
+    {
         "name": "get_seed_reviews",
         "description": "Retrieve high-converting seed customer reviews from SQLite categorized by pain points, objections, and media attachments for video scripts.",
         "inputSchema": {
@@ -93,11 +149,13 @@ TOOLS = [
     },
     {
         "name": "query_marketplace_database",
-        "description": "Query local SQLite database /Volumes/Agency/Products/data/products.db to inspect products, variants, shops, or active video projects.",
+        "description": "Query local SQLite databases (products.db, fastmoss_products.db, fastmoss_category_trends.db, fastmoss_mcn_agencies.db, fastmoss_ai_videos.db, tiktok_creators.db) with predefined query_type or custom raw SELECT sql.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "query_type": {"type": "string", "enum": ["products", "variants", "reviews", "shops", "video_projects"], "default": "products"},
+                "database": {"type": "string", "enum": ["products.db", "fastmoss_products.db", "fastmoss_category_trends.db", "fastmoss_mcn_agencies.db", "fastmoss_ai_videos.db", "tiktok_creators.db"], "default": "products.db", "description": "Database file name"},
+                "query_type": {"type": "string", "enum": ["products", "variants", "reviews", "benchmark_videos", "shops", "video_projects", "category_trends", "hashtag_trends", "mcn_leaderboard", "hotlist_products", "hotlist_snapshots", "ai_videos", "creators", "creator_rankings", "creator_videos", "creator_metrics"], "default": "products"},
+                "raw_sql": {"type": "string", "description": "Optional custom read-only SQL query (SELECT only)"},
                 "limit": {"type": "integer", "default": 10}
             }
         }
@@ -116,6 +174,140 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {}
+        }
+    },
+    {
+        "name": "get_category_trends",
+        "description": "Retrieve trending product categories, rank deltas, growth indicators, heat index, and engagement metrics from FastMoss dedicated SQLite database.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "region": {"type": "string", "default": "VN", "description": "Country region code (VN, TH, PH...)"},
+                "sort_by": {"type": "string", "enum": ["growth", "rank", "heat", "impressions"], "default": "growth"},
+                "limit": {"type": "integer", "default": 20}
+            }
+        }
+    },
+    {
+        "name": "crawl_category_trends",
+        "description": "Run automated human-like crawler across FastMoss Category Trends pages and persist to separate SQLite DB.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "region": {"type": "string", "default": "VN"},
+                "pages": {"type": "integer", "default": 5},
+                "start_page": {"type": "integer", "default": 1}
+            }
+        }
+    },
+    {
+        "name": "tikaff_status",
+        "description": "Check active Google Chrome profile connection and TikTok Creator database status.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "tikaff_doctor",
+        "description": "Run system diagnostics for TikTok Affiliate In-Tab crawler and database integrity.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "tikaff_rankings_list",
+        "description": "List top TikTok Affiliate creators by ranking type, industry category, and timeframe.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ranking_type": {
+                    "type": "string",
+                    "enum": ["best-selling", "fast-growth", "popular-content", "productive", "top-collaborator"],
+                    "default": "best-selling",
+                    "description": "Creator leaderboard ranking type"
+                },
+                "industry": {
+                    "type": "string",
+                    "enum": ["all", "beauty", "electronics", "fashion", "food", "lifestyle", "mom_babies", "personal_care_health"],
+                    "default": "all",
+                    "description": "Product industry category"
+                },
+                "period": {
+                    "type": "string",
+                    "enum": ["day", "week", "month"],
+                    "default": "day",
+                    "description": "Leaderboard timeframe"
+                },
+                "limit": {"type": "integer", "default": 10, "description": "Maximum number of creators to retrieve"},
+                "pages": {"type": "integer", "default": 1, "description": "Number of pages to crawl"},
+                "report_only": {"type": "boolean", "default": False, "description": "Read from local database without live crawling"}
+            }
+        }
+    },
+    {
+        "name": "tikaff_creator_search",
+        "description": "Search TikTok Affiliate creators by keyword, niche category, handle, or bio.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Creator name, handle, bio, or category keyword"},
+                "industry": {"type": "string", "default": "all", "description": "Optional industry filter"},
+                "limit": {"type": "integer", "default": 10, "description": "Maximum results"},
+                "report_only": {"type": "boolean", "default": False, "description": "Read from local database only"}
+            },
+            "required": ["query"]
+        }
+    },
+    {
+        "name": "tikaff_creator_get",
+        "description": "Retrieve full 7-dimension profile, sales tier, and audience analytics for a TikTok Creator.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cid": {"type": "string", "description": "Creator CID (e.g. cid_vn_cr_001) or @handle"},
+                "report_only": {"type": "boolean", "default": False, "description": "Read from local database only"}
+            },
+            "required": ["cid"]
+        }
+    },
+    {
+        "name": "tikaff_creator_videos",
+        "description": "Retrieve top shoppable videos, sales metrics, and AI hook breakdown for a TikTok Creator.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cid": {"type": "string", "description": "Creator CID (e.g. cid_vn_cr_001) or @handle"},
+                "limit": {"type": "integer", "default": 10, "description": "Maximum videos to return"},
+                "report_only": {"type": "boolean", "default": False, "description": "Read from local database only"}
+            },
+            "required": ["cid"]
+        }
+    },
+    {
+        "name": "tikaff_rankings_export",
+        "description": "Export creator rankings data to structured JSON.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ranking_type": {"type": "string", "default": "best-selling", "description": "Ranking type to export"},
+                "industry": {"type": "string", "default": "all", "description": "Industry category"},
+                "period": {"type": "string", "default": "day", "description": "Timeframe"},
+                "limit": {"type": "integer", "default": 20, "description": "Number of rows to export"}
+            }
+        }
+    },
+    {
+        "name": "generate_creator_storyboard",
+        "description": "Generate 6-scene CRO AI video storyboard from creator hook pattern for VideoFactory (AIEV).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "cid": {"type": "string", "description": "Creator CID (e.g. cid_vn_cr_001) or @handle"},
+                "product_name": {"type": "string", "description": "Optional target product name override"}
+            },
+            "required": ["cid"]
         }
     }
 ]
@@ -148,6 +340,34 @@ def handle_tool_call(name: str, args: dict) -> dict:
             else:
                 return run_shopee_product(url)
 
+        elif name == "extract_fastmoss_benchmark":
+            target = args.get("url_or_id", "")
+            return extract_fastmoss_intelligence(target)
+
+        elif name == "validate_winning_product":
+            p_id = args.get("product_id", "")
+            return validate_winning_product(p_id)
+
+        elif name == "get_benchmark_videos":
+            p_id = args.get("product_id", "")
+            from afflite.fastmoss_products_db import get_fastmoss_products_connection
+            conn = get_fastmoss_products_connection()
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM fastmoss_benchmark_videos WHERE product_id = ? OR product_id = ? ORDER BY revenue_28d DESC", (p_id, f"fastmoss_{p_id}"))
+            vids = [dict(r) for r in cursor.fetchall()]
+            conn.close()
+            return {"product_id": p_id, "benchmark_videos": vids, "count": len(vids)}
+
+        elif name == "get_product_related_graph":
+            p_id = args.get("product_id", "")
+            from afflite.fastmoss_products_db import get_fastmoss_products_connection
+            conn = get_fastmoss_products_connection()
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM fastmoss_related_graph WHERE target_product_id = ? OR target_product_id = ? ORDER BY correlation_score DESC", (p_id, f"fastmoss_{p_id}"))
+            rel = [dict(r) for r in cursor.fetchall()]
+            conn.close()
+            return {"target_product_id": p_id, "related_graph": rel, "count": len(rel)}
+
         elif name == "get_seed_reviews":
             p_id = args.get("product_id", "")
             has_media = args.get("has_media_only", True)
@@ -171,29 +391,170 @@ def handle_tool_call(name: str, args: dict) -> dict:
             return generate_video_prompt_package(p_id)
 
         elif name == "query_marketplace_database":
+            db_name = args.get("database", "products.db")
             q_type = args.get("query_type", "products")
+            raw_sql = args.get("raw_sql")
             limit = args.get("limit", 10)
             if q_type == "video_projects":
                 return {"video_projects": list_videofactory_projects()}
-            conn = get_connection()
+            
+            # Select target database connection
+            if db_name == "fastmoss_products.db":
+                from afflite.fastmoss_products_db import get_fastmoss_products_connection
+                conn = get_fastmoss_products_connection()
+                default_table = "fastmoss_products"
+                fm_table_map = {
+                    "products": "fastmoss_products",
+                    "hotlist_products": "fastmoss_products",
+                    "hotlist_snapshots": "fastmoss_hotlist_snapshots",
+                    "benchmark_videos": "fastmoss_benchmark_videos",
+                    "viability": "fastmoss_affiliate_viability",
+                    "sku_analytics": "fastmoss_sku_analytics",
+                    "related_graph": "fastmoss_related_graph"
+                }
+                tbl = fm_table_map.get(q_type, default_table)
+            elif db_name == "fastmoss_category_trends.db":
+                from afflite.category_trends_db import get_trends_connection
+                conn = get_trends_connection()
+                tbl = "category_trend_analytics" if "category" in q_type else "hashtag_trend_analytics"
+            elif db_name == "fastmoss_mcn_agencies.db":
+                from afflite.mcn_db import get_mcn_connection
+                conn = get_mcn_connection()
+                tbl = "mcn_analytics"
+            elif db_name == "fastmoss_ai_videos.db":
+                from afflite.ai_videos_db import get_ai_videos_connection
+                conn = get_ai_videos_connection()
+                tbl = "ai_videos"
+            elif db_name == "tiktok_creators.db":
+                from afflite.tiktok_creators_db import get_creators_connection
+                conn = get_creators_connection()
+                tbl_map = {
+                    "creators": "tiktok_creators",
+                    "creator_rankings": "tiktok_creator_rankings",
+                    "creator_videos": "tiktok_creator_videos",
+                    "creator_metrics": "tiktok_creator_metrics",
+                }
+                tbl = tbl_map.get(q_type, "tiktok_creators")
+            else:
+                conn = get_connection()
+                native_map = {
+                    "products": "products",
+                    "variants": "product_variants",
+                    "reviews": "product_reviews",
+                    "shops": "shops",
+                    "search_results": "search_results"
+                }
+                tbl = native_map.get(q_type, "products")
+
             cursor = conn.cursor()
-            table_map = {
-                "products": "products",
-                "variants": "product_variants",
-                "reviews": "product_reviews",
-                "shops": "shops"
-            }
-            tbl = table_map.get(q_type, "products")
-            cursor.execute(f"SELECT * FROM {tbl} LIMIT ?", (limit,))
+            if raw_sql and raw_sql.strip().upper().startswith("SELECT"):
+                cursor.execute(raw_sql)
+            else:
+                cursor.execute(f"SELECT * FROM {tbl} LIMIT ?", (limit,))
             rows = [dict(r) for r in cursor.fetchall()]
             conn.close()
-            return {"table": tbl, "results": rows, "count": len(rows)}
+            return {"database": db_name, "table": tbl, "results": rows, "count": len(rows)}
 
         elif name == "marketplace_doctor":
             return run_marketplace_doctor()
 
         elif name == "marketplace_repair":
             return run_marketplace_repair()
+
+        elif name == "get_category_trends":
+            region = args.get("region", "VN")
+            sort_by = args.get("sort_by", "growth")
+            limit = args.get("limit", 20)
+            rows = query_category_trends(limit=limit)
+            return {"region": region, "sort_by": sort_by, "categories": rows, "count": len(rows)}
+
+        elif name == "crawl_category_trends":
+            region = args.get("region", "VN")
+            pages = args.get("pages", 5)
+            start_page = args.get("start_page", 1)
+            return run_fastmoss_category_crawler(region=region, pages=pages, start_page=start_page)
+
+        elif name == "tikaff_status":
+            return check_creator_session_health()
+
+        elif name == "tikaff_doctor":
+            return check_creator_session_health()
+
+        elif name == "tikaff_rankings_list":
+            r_type = args.get("ranking_type") or args.get("rank_type", "best-selling")
+            ind = args.get("industry", "all")
+            per = args.get("period", "day")
+            lim = args.get("limit", 10)
+            pgs = args.get("pages", 1)
+            ro = args.get("report_only", False)
+            return crawl_tiktok_creator_rankings(
+                rank_type=r_type,
+                industry=ind,
+                period=per,
+                pages=pgs,
+                limit=lim,
+                report_only=ro,
+            )
+
+        elif name == "tikaff_creator_search":
+            q = args.get("query", "")
+            ind = args.get("industry", "all")
+            lim = args.get("limit", 10)
+            ro = args.get("report_only", False)
+            return search_tiktok_creators(
+                query=q,
+                industry=ind,
+                limit=lim,
+                report_only=ro,
+            )
+
+        elif name == "tikaff_creator_get":
+            cid = args.get("cid", "")
+            ro = args.get("report_only", False)
+            return get_tiktok_creator_detail(
+                cid=cid,
+                report_only=ro,
+            )
+
+        elif name == "tikaff_creator_videos":
+            cid = args.get("cid", "")
+            lim = args.get("limit", 10)
+            ro = args.get("report_only", False)
+            return get_tiktok_creator_videos(
+                cid=cid,
+                limit=lim,
+                report_only=ro,
+            )
+
+        elif name == "tikaff_rankings_export":
+            r_type = args.get("ranking_type") or args.get("rank_type", "best-selling")
+            ind = args.get("industry", "all")
+            per = args.get("period", "day")
+            lim = args.get("limit", 20)
+            res = crawl_tiktok_creator_rankings(
+                rank_type=r_type,
+                industry=ind,
+                period=per,
+                limit=lim,
+                report_only=True,
+            )
+            return {
+                "status": "SUCCESS",
+                "export_format": "json",
+                "rank_type": r_type,
+                "industry": ind,
+                "period": per,
+                "total_exported": len(res.get("rankings", [])),
+                "rankings": res.get("rankings", []),
+            }
+
+        elif name == "generate_creator_storyboard":
+            cid = args.get("cid", "")
+            p_name = args.get("product_name")
+            return generate_creator_hook_video_storyboard(
+                creator_cid=cid,
+                product_name=p_name,
+            )
 
         else:
             return {"error": f"Tool '{name}' not found."}
@@ -236,7 +597,7 @@ def run_mcp_server():
                         },
                         "serverInfo": {
                             "name": "affiliate-marketplace",
-                            "version": "1.1.0"
+                            "version": "1.2.0"
                         }
                     }
                 }
@@ -302,8 +663,5 @@ def run_mcp_server():
         except Exception as e:
             logging.error(f"Server loop error: {e}")
 
-def main():
-    run_mcp_server()
-
 if __name__ == "__main__":
-    main()
+    run_mcp_server()

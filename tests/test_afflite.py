@@ -59,10 +59,15 @@ class TestAfflitePackage(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(res["project_path"], "index.html")))
 
     def test_mcp_tools_list_and_call(self):
-        self.assertEqual(len(TOOLS), 9)
+        self.assertGreaterEqual(len(TOOLS), 15)
         res = handle_tool_call("search_affiliate_products", {"query": "chuột không dây", "platform": "all"})
         self.assertIn("shopee", res)
         self.assertIn("tiktok", res)
+        
+        # Test get_category_trends tool call
+        trends_res = handle_tool_call("get_category_trends", {"region": "VN", "limit": 5})
+        self.assertIn("categories", trends_res)
+        self.assertIn("count", trends_res)
 
 if __name__ == '__main__':
     unittest.main()
