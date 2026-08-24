@@ -24,12 +24,13 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
     conn = get_connection()
     cursor = conn.cursor()
     
-    # 1. Fetch Product
-    cursor.execute("SELECT * FROM products WHERE id = ?", (product_id,))
-    prod = cursor.fetchone()
+    # 1. Resolve Product from any URL, Name, or ID
+    from .resolver import resolve_product_in_db
+    prod = resolve_product_in_db(product_id)
     if not prod:
         conn.close()
         return {"error": f"Product '{product_id}' not found in SQLite."}
+    product_id = prod["id"]
         
     cursor.execute("SELECT * FROM ai_marketing_insights WHERE product_id = ?", (product_id,))
     insights = cursor.fetchone()
@@ -63,21 +64,27 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
         with open(os.path.join(assets_path, "hero.jpg"), "w") as f:
             f.write("")
 
-    # 4. Build 6-Scene Structure for VideoFactory
+    # 4. Evaluate Product Opportunity Lifecycle via Win Engine
+    from .win_engine import evaluate_product
+    eval_res = evaluate_product(dict(prod))
+
+    # 5. Build 6-Scene Structure for VideoFactory
     rev_quote = reviews[0]["review_text"] if reviews else "Chất lượng sản phẩm rất tuyệt vời, dùng cực kỳ ưng ý!"
     rev_user = reviews[0]["username"] if reviews else "khach_hang_tiktok"
+    
+    hook_voiceover = insights["hook_drama"] if (insights and insights["hook_drama"]) else eval_res["suggested_hook_line"]
     
     scenes = [
         {
             "id": "scene_1_hook",
             "sceneNumber": 1,
-            "name": "3s Viral Hook",
+            "name": f"3s Viral Hook ({eval_res['badge']})",
             "durationSec": 3.0,
-            "voiceover": insights["hook_drama"] if insights else "Dừng lại ngay nếu bạn đang gặp tình trạng này mỗi ngày!",
+            "voiceover": hook_voiceover,
             "visualPrompt": f"Extreme close-up shot of smartphone recording in poor unflattering room lighting, high contrast drama, cinematic 8k.",
             "asset": hero_asset_rel,
             "sfx": "whoosh_impact.mp3",
-            "caption": insights["hook_drama"] if insights else "CẢNH BÁO QUAN TRỌNG!"
+            "caption": f"[{eval_res['badge']}] {eval_res['market_insight'][:40]}..." if not insights else insights["hook_drama"]
         },
         {
             "id": "scene_2_problem",
@@ -136,7 +143,7 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
         }
     ]
 
-    # 5. Write meta.json (VideoFactory / AIEV standard schema)
+    # 6. Write meta.json & project.json (VideoFactory / AIEV standard schema)
     meta_json_data = {
         "id": prod_slug,
         "name": f"Affiliate Video: {prod['product_name'][:40]}",
@@ -156,6 +163,7 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
             "musicMode": "auto",
             "notes": f"Product ID: {product_id} | Price: {prod['sale_price_min']:,.0f}đ"
         },
+        "opportunity_evaluation": eval_res,
         "scenes": scenes,
         "audio": {
             "voiceEngine": "VieNeu-TTS",
@@ -169,7 +177,10 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
     with open(os.path.join(project_path, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta_json_data, f, indent=2, ensure_ascii=False)
 
-    # 6. Write hyperframes.json
+    with open(os.path.join(project_path, "project.json"), "w", encoding="utf-8") as f:
+        json.dump(meta_json_data, f, indent=2, ensure_ascii=False)
+
+    # 7. Write hyperframes.json
     hyperframes_data = {
         "version": "1.0.0",
         "project": prod_slug,
@@ -178,7 +189,7 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
     with open(os.path.join(project_path, "hyperframes.json"), "w", encoding="utf-8") as f:
         json.dump(hyperframes_data, f, indent=2)
 
-    # 7. Write index.html (HyperFrames boilerplate)
+    # 8. Write index.html (HyperFrames boilerplate)
     index_html_content = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -235,7 +246,7 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
     with open(os.path.join(project_path, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_html_content)
 
-    # 8. Write Full Transcript
+    # 9. Write Full Transcript
     transcript_text = "\n\n".join([f"[{s['name']} - {s['durationSec']}s]\n{s['voiceover']}" for s in scenes])
     with open(os.path.join(assets_path, "transcript_tts.txt"), "w", encoding="utf-8") as f:
         f.write(transcript_text)
@@ -247,6 +258,9 @@ def create_videofactory_project(product_id: str, vf_dir: str = VIDEOFACTORY_PROJ
         "web_ui_url": f"http://video.localhost:8989/videos/{prod_slug}",
         "product_name": prod["product_name"],
         "platform": prod["platform"],
+        "opportunity_badge": eval_res["badge"],
+        "opportunity_score": eval_res["opportunity_score"],
+        "market_insight": eval_res["market_insight"],
         "total_scenes": len(scenes),
         "total_duration": "45s"
     }

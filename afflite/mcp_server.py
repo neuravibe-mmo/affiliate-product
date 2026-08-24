@@ -309,6 +309,31 @@ TOOLS = [
             },
             "required": ["cid"]
         }
+    },
+    {
+        "name": "evaluate_product_opportunity",
+        "description": "Evaluate e-commerce product opportunity lifecycle (Vào ngay, Đang hot, Né ra, Đang giảm) using Datangon 8-pillar matrix, velocity ratio, ad spending assessment, and policy guard.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_id": {"type": "string", "description": "Product ID, URL, or search query"},
+                "platform": {"type": "string", "enum": ["shopee", "tiktok", "all"], "default": "all", "description": "Platform"}
+            },
+            "required": ["product_id"]
+        }
+    },
+    {
+        "name": "get_winning_recommendations",
+        "description": "Scan SQLite database and recommend top 'Vào ngay' / high-opportunity affiliate products filtered by category and minimum velocity.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "category": {"type": "string", "description": "Product category filter (e.g. Nhà cửa, Mỹ phẩm, Thời trang)"},
+                "status": {"type": "string", "enum": ["VÀO NGAY", "ĐANG HOT", "NÉ RA", "ĐANG GIẢM", "ALL"], "default": "VÀO NGAY", "description": "Opportunity status filter"},
+                "min_velocity": {"type": "number", "default": 1.1, "description": "Minimum growth velocity ratio"},
+                "limit": {"type": "integer", "default": 10, "description": "Maximum products to return"}
+            }
+        }
     }
 ]
 
@@ -555,6 +580,52 @@ def handle_tool_call(name: str, args: dict) -> dict:
                 creator_cid=cid,
                 product_name=p_name,
             )
+
+        elif name == "evaluate_product_opportunity":
+            from afflite.resolver import resolve_product_in_db
+            from afflite.win_engine import evaluate_product
+            prod_query = args.get("product_id", "")
+            prod = resolve_product_in_db(prod_query)
+            if not prod:
+                return {
+                    "status": "error",
+                    "error_code": "PRODUCT_NOT_FOUND",
+                    "message": f"Product '{prod_query}' not found in SQLite database. Run search or crawl first."
+                }
+            eval_res = evaluate_product(dict(prod))
+            return eval_res
+
+        elif name == "get_winning_recommendations":
+            from afflite.db import get_connection
+            from afflite.win_engine import evaluate_product
+            category = args.get("category")
+            status_filter = args.get("status", "VÀO NGAY")
+            min_v = float(args.get("min_velocity", 1.1))
+            limit = int(args.get("limit", 10))
+
+            conn = get_connection()
+            cursor = conn.cursor()
+            q = "SELECT * FROM products"
+            params = []
+            if category:
+                q += " WHERE category LIKE ?"
+                params.append(f"%{category}%")
+            q += " ORDER BY total_sold DESC LIMIT 200"
+            cursor.execute(q, params)
+            rows = cursor.fetchall()
+            conn.close()
+
+            results = []
+            for row in rows:
+                ev = evaluate_product(dict(row))
+                if status_filter != "ALL" and ev["badge"].upper() != status_filter.upper():
+                    continue
+                if ev["velocity_ratio"] < min_v:
+                    continue
+                results.append(ev)
+
+            results.sort(key=lambda x: x["opportunity_score"], reverse=True)
+            return {"total": len(results[:limit]), "status_filter": status_filter, "products": results[:limit]}
 
         else:
             return {"error": f"Tool '{name}' not found."}

@@ -6,6 +6,7 @@ import sys
 import os
 import argparse
 import json
+from pathlib import Path
 
 sys.path.insert(0, "/Volumes/Agency/Products")
 
@@ -203,6 +204,43 @@ def main():
     p_cr_sb.add_argument("cid", help="Creator CID or handle")
     p_cr_sb.add_argument("--product", type=str, default=None, help="Custom product name override for storyboard")
 
+    # 34. creator-intel (Creator Video Intelligence & Autoresearch Bridge)
+    p_intel = subparsers.add_parser("creator-intel", help="Creator Video Intelligence, AGY Keyframe Analysis, & Autoresearch Bridge")
+    p_intel.add_argument("action", choices=["list", "videos", "extract", "analyze", "export", "autoresearch", "seed", "stt", "script", "experience", "continuous", "dashboard", "ingest", "harvest-tab", "batch-ingest", "experiment-crawlers", "harvest-creator", "collect", "ingest-verified", "audit-verified", "export-verified", "research-summary", "list-patterns", "build-videofactory", "rag-build", "rag-search", "self-improve"], default="list", nargs="?", help="Action to execute")
+    p_intel.add_argument("--niche", choices=["all", "Tech", "Workspace", "SmartHome", "Cleaning", "FoodBeverage", "Food_FMCG", "Home_Cleaning", "Mini_Gadgets"], default="all", help="Filter by niche")
+    p_intel.add_argument("--query", default="bánh tráng sốt bơ", help="Search query for RAG retrieval")
+    p_intel.add_argument("--creator", default=None, help="Creator handle or ID")
+    p_intel.add_argument("--video", default=None, help="Video ID or file path")
+    p_intel.add_argument("--file", default=None, help="Path to local MP4 video file to ingest")
+    p_intel.add_argument("--dir", default="data/raw_videos", help="Directory of local MP4 video files to batch ingest")
+    p_intel.add_argument("--product", default="Bàn Phím Cơ Nhôm CNC", help="Product name for autoresearch / script / ingestion")
+    p_intel.add_argument("--price", type=float, default=499000.0, help="Product sale price in VND")
+    p_intel.add_argument("--price-tier", choices=["all", "Under_50k", "50k_150k", "150k_500k", "Over_500k"], default="all", help="Price tier filter for RAG")
+    p_intel.add_argument("--style", choices=["tech_teardown", "workspace_aesthetic", "smarthome_automator", "cleaning_satisfying", "food_barista"], default="workspace_aesthetic", help="Target scriptwriting style")
+    p_intel.add_argument("--epochs", type=int, default=5, help="Number of continuous AutoResearch epochs")
+    p_intel.add_argument("--output-dir", default=None, help="Directory to save export playbooks")
+    p_intel.add_argument("--manifest", default=None, help="Observed verified-video-manifest@1 JSON")
+    p_intel.add_argument("--analysis-json", default=None, help="Observed verified-video-analysis@1 JSON")
+    p_intel.add_argument("--queue", default=None, help="Observed creator-fit-research@1 JSON")
+    p_intel.add_argument("--brief", default=None, help="Evidence-gated VideoFactory brief JSON")
+    p_intel.add_argument("--verified-db", default="data/verified_creator_intelligence.db", help="Isolated verified SQLite database")
+
+    # 35. win-engine (Datangon-Style Product Opportunity & 4-State Lifecycle Engine)
+    p_we = subparsers.add_parser("win-engine", help="Datangon-style 8-pillar product opportunity engine (Vào ngay, Đang hot, Né ra, Đang giảm)")
+    p_we_sub = p_we.add_subparsers(dest="we_action", help="Win engine actions")
+    
+    p_we_audit = p_we_sub.add_parser("audit", help="Audit single product opportunity")
+    p_we_audit.add_argument("query", help="Product ID, name, or URL")
+    p_we_audit.add_argument("--json", action="store_true", help="Output JSON format")
+    
+    p_we_scan = p_we_sub.add_parser("scan", help="Scan and filter winning opportunities from database")
+    p_we_scan.add_argument("--category", default=None, help="Filter by category")
+    p_we_scan.add_argument("--status", choices=["VÀO NGAY", "ĐANG HOT", "NÉ RA", "ĐANG GIẢM", "ALL"], default="VÀO NGAY", help="Filter by opportunity status")
+    p_we_scan.add_argument("--min-velocity", type=float, default=1.0, help="Minimum velocity ratio (e.g. 1.1)")
+    p_we_scan.add_argument("--limit", type=int, default=15, help="Max results")
+
+    p_we_sub.add_parser("explain", help="Explain the 8-pillar scoring and 4-state classification logic")
+
     # 15. report
     subparsers.add_parser("report", help="Display multi-platform summary report")
 
@@ -212,6 +250,18 @@ def main():
         if args.command in ["setup", "setup-crawler"]:
             from afflite.setup_environment import run_full_setup
             run_full_setup()
+
+        elif args.command == "win-engine":
+            from afflite.win_engine import audit_product_cli, scan_opportunities_cli, explain_logic_cli
+            if args.we_action == "audit":
+                audit_product_cli(args.query, json_out=args.json)
+            elif args.we_action == "scan":
+                status_f = None if args.status == "ALL" else args.status
+                scan_opportunities_cli(category=args.category, status_filter=status_f, min_velocity=args.min_velocity, limit=args.limit)
+            elif args.we_action == "explain":
+                explain_logic_cli()
+            else:
+                p_we.print_help()
 
         elif args.command == "search":
             print(f"\n🔍 [AffLite Search] Query: '{args.query}' | Platform: {args.platform.upper()}\n")
@@ -658,7 +708,7 @@ def main():
                 growth_txt = f"+{r['growth_rate']}%" if r.get('growth_rate', 0) > 0 else f"{r.get('growth_rate', 0)}%"
                 print(f"#{r['rank_position']:<4} | {r['creator_name'][:26]:<28} | @{r['handle'][:18]:<19} | {r['top_category'][:20]:<22} | {flw_txt:>10} | {gmv_txt:>12} | {growth_txt:>10}")
             print("="*115)
-            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/tiktok_creators.db\n")
+            print("📁 Dữ liệu legacy lưu tại: /Volumes/Agency/Products/data/quarantine_mock/databases/tiktok_creators.db\n")
 
         elif args.command == "creator-search":
             from afflite.tiktok_creator_crawler import search_tiktok_creators
@@ -682,7 +732,7 @@ def main():
                 cat_str = ", ".join(cats) if isinstance(cats, list) else str(cats)
                 print(f"{c['cid'][:14]:<16} | {c['nickname'][:24]:<26} | @{c['handle'][:16]:<17} | {flw_txt:>9} | {tier_badge:<10} | {health_txt:>6} | {cat_str[:22]}")
             print("="*115)
-            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/tiktok_creators.db\n")
+            print("📁 Dữ liệu legacy lưu tại: /Volumes/Agency/Products/data/quarantine_mock/databases/tiktok_creators.db\n")
 
         elif args.command == "creator-detail":
             from afflite.tiktok_creator_crawler import get_tiktok_creator_detail
@@ -805,6 +855,491 @@ def main():
             print("="*105)
             print("💡 Sử dụng prompt này trong VideoFactory để render video chuyển đổi cao tự động.\n")
 
+        elif args.command == "creator-intel":
+            from afflite.creator_intelligence import (
+                get_all_creators,
+                get_top_videos_by_creator,
+                get_video_full_intelligence,
+                export_all_dossiers_and_playbooks,
+                run_autoresearch_evolution_cycle
+            )
+            from afflite.creator_intelligence.seed_data import populate_creator_intelligence_knowledge_base
+
+            action = args.action
+            if action in {"collect", "ingest-verified", "audit-verified", "export-verified"}:
+                from afflite.creator_intelligence.verified_pipeline import (
+                    MLXWhisperTranscriber,
+                    ManifestValidationError,
+                    VerifiedMediaProcessor,
+                    VerifiedRepository,
+                    export_verified_knowledge_base,
+                    load_analysis_file,
+                    load_manifest_file,
+                    load_media_ready_summary,
+                    probe_video,
+                )
+
+                project_root = Path(__file__).resolve().parents[1]
+                db_path = (project_root / args.verified_db).resolve()
+                try:
+                    db_path.relative_to(project_root)
+                except ValueError as exc:
+                    raise ManifestValidationError("--verified-db phải nằm trong workspace") from exc
+
+                if action == "collect":
+                    if not args.queue:
+                        raise ManifestValidationError(
+                            "collect dùng Browser MCP và yêu cầu --queue trỏ tới creator-fit-research@1"
+                        )
+                    from afflite.creator_intelligence.videofactory_skill import summarize_research_queue
+
+                    snapshot = summarize_research_queue(args.queue, project_root)
+                    print(
+                        json.dumps(
+                            {
+                                "status": "BROWSER_MCP_EVIDENCE_ACCEPTED",
+                                "summary": snapshot,
+                            },
+                            indent=2,
+                            ensure_ascii=False,
+                        )
+                    )
+
+                elif action == "ingest-verified":
+                    if not args.manifest:
+                        raise ManifestValidationError("ingest-verified yêu cầu --manifest")
+                    manifest = load_manifest_file(args.manifest, project_root)
+                    repository = VerifiedRepository(db_path)
+                    repository.initialize()
+                    repository.save_discovered(manifest)
+                    video_id = manifest["video_id"]
+                    current = repository.get_video(video_id)
+                    current_status = current["status"]
+                    if current_status == "DISCOVERED":
+                        media = VerifiedMediaProcessor(project_root, repository).process(manifest)
+                        current_status = "MEDIA_READY"
+                    elif current_status == "MEDIA_READY":
+                        media = load_media_ready_summary(repository, project_root, video_id)
+                    else:
+                        media = {
+                            "metadata": probe_video(project_root / manifest["mp4_path"]),
+                            "audio_path": f"data/audio_tracks/{video_id}_16k.wav",
+                        }
+
+                    transcript = None
+                    if current_status == "MEDIA_READY":
+                        audio_path = project_root / media["audio_path"]
+                        try:
+                            transcript = MLXWhisperTranscriber().transcribe(
+                                audio_path,
+                                media["metadata"]["duration_seconds"],
+                            )
+                        except ManifestValidationError as exc:
+                            print(
+                                json.dumps(
+                                    {
+                                        "status": "MEDIA_READY",
+                                        "video_id": video_id,
+                                        "error": str(exc),
+                                        "message": "Không sinh transcript thay thế. Cài mlx-whisper/model rồi chạy lại.",
+                                    },
+                                    indent=2,
+                                    ensure_ascii=False,
+                                )
+                            )
+                        else:
+                            repository.save_transcript(video_id, transcript)
+                            repository.transition(video_id, "COMMERCE_VERIFIED")
+                            current_status = "COMMERCE_VERIFIED"
+
+                    if current_status == "COMMERCE_VERIFIED":
+                        result = {
+                            "status": "COMMERCE_VERIFIED",
+                            "video_id": video_id,
+                        }
+                        if transcript is not None:
+                            result["uncertain_segments"] = transcript["uncertain_segments"]
+                        if args.analysis_json:
+                            analysis = load_analysis_file(
+                                args.analysis_json,
+                                project_root,
+                                video_id,
+                                media["metadata"]["duration_seconds"],
+                            )
+                            repository.save_analysis(video_id, analysis)
+                            repository.transition(video_id, "ANALYZED")
+                            repository.transition(video_id, "PUBLISHED")
+                            result["status"] = "PUBLISHED"
+                        else:
+                            result["missing"] = ["--analysis-json"]
+                        print(json.dumps(result, indent=2, ensure_ascii=False))
+                    elif current_status == "ANALYZED":
+                        repository.transition(video_id, "PUBLISHED")
+                        print(json.dumps({"status": "PUBLISHED", "video_id": video_id}, indent=2))
+                    elif current_status == "PUBLISHED":
+                        print(json.dumps({"status": "PUBLISHED", "video_id": video_id, "message": "Đã xuất bản trước đó"}, indent=2, ensure_ascii=False))
+
+                elif action == "audit-verified":
+                    repository = VerifiedRepository(db_path)
+                    repository.initialize()
+                    print(json.dumps(repository.audit(), indent=2, ensure_ascii=False))
+
+                elif action == "export-verified":
+                    output_dir = args.output_dir or "knowledge_base/verified"
+                    result = export_verified_knowledge_base(
+                        db_path=db_path,
+                        output_dir=output_dir,
+                        project_root=project_root,
+                        require_complete_dataset=True,
+                    )
+                    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+            elif action in {"research-summary", "list-patterns", "build-videofactory"}:
+                from afflite.creator_intelligence.videofactory_skill import (
+                    EvidenceGateError,
+                    build_videofactory_bundle,
+                    list_qualified_patterns,
+                    summarize_research_queue,
+                )
+
+                project_root = Path(__file__).resolve().parents[1]
+                db_path = (project_root / args.verified_db).resolve()
+                try:
+                    db_path.relative_to(project_root)
+                except ValueError as exc:
+                    raise EvidenceGateError("--verified-db phải nằm trong workspace") from exc
+
+                if action == "research-summary":
+                    if not args.queue:
+                        raise EvidenceGateError("research-summary yêu cầu --queue")
+                    result = summarize_research_queue(
+                        args.queue,
+                        project_root,
+                        args.output_dir,
+                    )
+                elif action == "list-patterns":
+                    niche = None if args.niche == "all" else args.niche
+                    result = {
+                        "qualified_patterns": list_qualified_patterns(db_path, niche),
+                    }
+                else:
+                    if not args.brief:
+                        raise EvidenceGateError("build-videofactory yêu cầu --brief")
+                    result = build_videofactory_bundle(
+                        args.brief,
+                        project_root,
+                        db_path,
+                        args.output_dir or "videofactory_projects/verified_generated",
+                    )
+                print(json.dumps(result, indent=2, ensure_ascii=False))
+
+            elif action == "seed":
+                print("\n🌱 [Creator Intel] Seeding Top Creators and 10 winning videos per creator...")
+                populate_creator_intelligence_knowledge_base()
+                print("✅ Successfully seeded 5 niches, 5 top male creators, and 50 top videos with full AGY intelligence!\n")
+
+            elif action == "list":
+                niche_filter = None if args.niche == "all" else args.niche
+                creators = get_all_creators(niche=niche_filter)
+                print("="*90)
+                print(f"👤 TÌNH BÁO TOP CREATOR BENCHMARK ({len(creators)} Creators | Niche: {args.niche})")
+                print("="*90)
+                for c in creators:
+                    print(f"  • @{c['handle']} ({c.get('nickname')}) | Ngách: [{c['niche_category']}]")
+                    print(f"    Followers: {c['followers_count']:,} | Ước tính GMV: {c['estimated_monthly_gmv']:,.0f}đ/tháng")
+                    print(f"    Phong cách: {c.get('video_style_tags')}\n")
+                print("="*90 + "\n")
+
+            elif action == "videos":
+                if not args.creator:
+                    print("❌ Vui lòng chỉ định --creator <handle/creator_id>")
+                else:
+                    creators = get_all_creators()
+                    target_c = None
+                    for c in creators:
+                        if args.creator in [c["creator_id"], c["handle"], f"@{c['handle']}"]:
+                            target_c = c
+                            break
+                    if not target_c:
+                        print(f"❌ Không tìm thấy creator '{args.creator}' trong cơ sở dữ liệu.")
+                    else:
+                        vids = get_top_videos_by_creator(target_c["creator_id"])
+                        print("="*100)
+                        print(f"🎬 TOP 10 VIDEO HIỆU SUẤT CAO NHẤT: @{target_c['handle']} ({target_c.get('nickname')})")
+                        print("="*100)
+                        for idx, v in enumerate(vids, 1):
+                            intel = get_video_full_intelligence(v["video_id"])
+                            h = intel.get("hook_intel") or {}
+                            s = intel.get("spatial_setup") or {}
+                            print(f"{idx}. {v['title']}")
+                            print(f"   👁️ Views: {v['view_count']:,} | ❤️ Likes: {v['like_count']:,} | 💰 GMV: {v['estimated_sales_gmv']:,.0f}đ")
+                            print(f"   📦 Sản phẩm: {v.get('linked_product_name')} ({v.get('linked_product_price', 0):,.0f}đ)")
+                            print(f"   🎯 Hook Archetype: {h.get('hook_archetype')} | 📐 Setup: {s.get('environment_type')}\n")
+                        print("="*100 + "\n")
+
+            elif action == "export":
+                print("\n📁 [Creator Intel] Exporting Playbooks & Niche Dossiers...")
+                res = export_all_dossiers_and_playbooks(kb_dir=args.output_dir)
+                print("✅ Export Completed Successfully!")
+                print("  📖 Playbooks:")
+                for p in res["playbooks"]:
+                    print(f"    - {p}")
+                print("  📑 Niche Dossiers:")
+                for d in res["niche_dossiers"]:
+                    print(f"    - {d}")
+                print()
+
+            elif action == "stt":
+                from afflite.creator_intelligence import reverse_engineer_stt_dialogue
+                handle = args.creator or "khang_tech_tips"
+                target_niche = args.niche if args.niche != "all" else "Tech"
+                res = reverse_engineer_stt_dialogue(
+                    video_title=args.product,
+                    niche=target_niche,
+                    creator_handle=handle,
+                    product_name=args.product
+                )
+                print("="*105)
+                print(f"🎙️ BÓC TÁCH LỜI THOẠI SPEECH-TO-TEXT (STT): @{res['creator_handle']} — '{res['product_name']}'")
+                print("="*105)
+                print(f"⏱️ Thời lượng: {res['duration_seconds']}s | 📝 Số từ: {res['word_count']} words | ⚡ Tốc độ nói: {res['speaking_wpm']} WPM")
+                print(f"🎯 Hook Line (3s đầu): \"{res['hook_line_3s']}\"")
+                print(f"👉 CTA Line (cuối video): \"{res['cta_line_final']}\"\n")
+                print("📜 BẢNG PHÂN TÁCH LỜI THOẠI 6 CẢNH CRO:")
+                print("-" * 105)
+                for s in res["scenes_breakdown"]:
+                    print(f"🎬 Scene {s['scene_num']} [{s['timecode']}] ({s['emotion']}):")
+                    print(f"  • Speaker: {s['speaker']}")
+                    print(f"  • Dialogue: \"{s['dialogue']}\"")
+                    print(f"  • SFX: [{s['sfx']}]\n")
+                print("="*105 + "\n")
+
+            elif action == "script":
+                from afflite.creator_intelligence import generate_cro_script_by_style, SCRIPT_STYLE_REGISTRY
+                st = generate_cro_script_by_style(
+                    product_name=args.product,
+                    price_vnd=args.price,
+                    style_id=args.style
+                )
+                print("="*105)
+                print(f"🎬 KỊCH BẢN 6 CẢNH CHUẨN CRO THEO PHONG CÁCH: {st['style_name']}")
+                print("="*105)
+                print(f"📦 Sản phẩm: {st['product_name']} | Giá: {st['price_vnd']:,.0f}đ | ASL: {st['optimal_asl_sec']}s/cắt")
+                print(f"🎵 BGM: {st['bgm_info']['genre']} ({st['bgm_info']['tempo_bpm']} BPM)")
+                print(f"💡 Ánh sáng: {st['spatial_lighting_specs']}")
+                print(f"📹 Góc máy: {st['camera_rig_specs']}\n")
+                print("📝 CHI TIẾT 6 CẢNH PROMPTS VEO 3.1 & OMNIVOICE TTS:")
+                print("-" * 105)
+                for s in st["scenes"]:
+                    print(f"🎬 CẢNH {s['scene_num']} ({s['duration_sec']}s | {s['shot_type']}):")
+                    print(f"  • Visual Prompt (Veo 3.1): {s['visual_prompt_veo']}")
+                    print(f"  • Voiceover (OmniVoice VI): \"{s['voiceover_vi']}\"")
+                    print(f"  • Caption / Text Overlay: [{s['caption']}]")
+                    print(f"  • Sound Effects (SFX): {s['sfx_cues']}\n")
+                print("="*105 + "\n")
+
+            elif action == "experience":
+                from afflite.creator_intelligence import (
+                    get_winning_heuristics,
+                    get_failed_anti_patterns,
+                    get_niche_meta_learnings
+                )
+                target_niche = None if args.niche == "all" else args.niche
+                heuristics = get_winning_heuristics(niche=target_niche)
+                anti_patterns = get_failed_anti_patterns(niche=target_niche)
+                meta_learnings = get_niche_meta_learnings(niche=target_niche)
+                print("="*105)
+                print(f"🧠 KHO TRI THỨC TÍCH LUỸ AUTORESEARCH (EXPERIENCE VAULT — Niche: {args.niche})")
+                print("="*105)
+                print(f"🏆 1. WINNING HEURISTICS ({len(heuristics)} Đã Tích Luỹ):")
+                for h in heuristics[:8]:
+                    print(f"  • [{h.get('domain_pillar')}] ({h.get('niche')}): {h.get('title')}")
+                    print(f"    Chi tiết: {h.get('description')} (Impact: +{h.get('score_impact')}, Verified: {h.get('times_validated')} lần)\n")
+
+                if anti_patterns:
+                    print(f"\n⚠️ 2. FAILED ANTI-PATTERNS ({len(anti_patterns)} Cần Tránh):")
+                    for a in anti_patterns[:5]:
+                        print(f"  • [{a.get('domain_pillar')}] ({a.get('niche')}): {a.get('title')} (Phạt: -{a.get('penalty_score')})")
+                        print(f"    Tránh: {a.get('avoidance_rule')}\n")
+
+                if meta_learnings:
+                    print(f"\n🌐 3. NICHE META-LEARNINGS:")
+                    for m in meta_learnings:
+                        print(f"  • [{m.get('niche')}] Best Win Index: {m.get('current_best_win_index')}/100")
+                        print(f"    Hook: {m.get('optimal_hook_formula')}")
+                        print(f"    Setup: {m.get('optimal_spatial_setup')}\n")
+                print("="*105 + "\n")
+
+            elif action == "continuous":
+                from afflite.creator_intelligence import run_continuous_autoresearch_evolution
+                target_niche = args.niche if args.niche != "all" else "Workspace"
+                print("="*105)
+                print(f"🧬 CHẠY TIẾN TRÌNH AUTORESEARCH LIÊN TỤC {args.epochs} EPOCHS (Niche: {target_niche})")
+                print("="*105)
+                res = run_continuous_autoresearch_evolution(
+                    niche=target_niche,
+                    epochs=args.epochs,
+                    target_product=args.product
+                )
+                print(f"🏁 Hoàn thành {args.epochs} Epochs!")
+                print(f"🏆 Final Best Win Index: {res['final_best_win_index']}/100")
+                print(f"📚 Số lượng Winning Heuristics đã tích luỹ: {len(res['accumulated_winning_heuristics'])}")
+                print("\n📜 Lịch sử tiến hoá qua từng Epoch:")
+                for e in res["evolution_history"]:
+                    print(f"  [Epoch {e['epoch']}] Hypothesis: '{e['hypothesis']['title'][:50]}...' -> Score: {e['evaluation']['win_index_score']} ({e['decision']})")
+                print("="*105 + "\n")
+
+            elif action == "dashboard":
+                from afflite.creator_intelligence import generate_intelligence_html_dashboard
+                out_file = generate_intelligence_html_dashboard(output_html_path=args.output_dir)
+                print("="*105)
+                print("🌐 CREATOR VIDEO INTELLIGENCE & AUTORESEARCH HTML DASHBOARD")
+                print("="*105)
+                print(f"✅ Giao diện HTML trực quan đã được xuất bản thành công tại:")
+                print(f"👉 {out_file}")
+                print(f"\n💡 Anh em có thể mở trực tiếp file này bằng trình duyệt Chrome hoặc Safari:")
+                print(f"   open \"{out_file}\"")
+                print("="*105 + "\n")
+
+            elif action == "ingest":
+                from afflite.creator_intelligence.tiktok_browser_downloader import ingest_local_video_file
+                if not args.file:
+                    print("❌ Vui lòng chỉ định đường dẫn tệp video: --file <path/to/video.mp4>")
+                else:
+                    target_niche = args.niche if args.niche != "all" else "Workspace"
+                    creator_h = args.creator or "creator_vietnam"
+                    print("="*105)
+                    print(f"📥 NẠP VIDEO MP4 THỰC TẾ: '{args.file}' -> Creator: @{creator_h} ({target_niche})")
+                    print("="*105)
+                    res = ingest_local_video_file(
+                        video_path=args.file,
+                        creator_handle=creator_h,
+                        niche=target_niche,
+                        product_name=args.product,
+                        product_price=args.price,
+                        video_url=args.video
+                    )
+                    print(f"✅ Nạp video thành công 100%!")
+                    print(f"  • Video ID: {res['video_id']}")
+                    print(f"  • Thời lượng thực: {res['duration_sec']}s ({res['file_size_bytes']:,} bytes)")
+                    print(f"  • 6 Khung hình thật đã cắt: {res['keyframes_extracted']} frames")
+                    print(f"  • Storyboard Contact Sheet: {res['contact_sheet']}")
+                    print(f"  • Âm thanh bóc tách (16kHz): {res['audio_extracted']}")
+                    print(f"  • Nhãn dữ liệu: [{res['source_type']}]")
+                    print("="*105 + "\n")
+
+            elif action == "harvest-tab":
+                from afflite.creator_intelligence.tiktok_browser_downloader import extract_tiktok_metadata_from_active_chrome
+                print("="*105)
+                print("🌐 CÀO DỮ LIỆU TIKTOK TỪ TAB CHROME ĐANG MỞ (OPENCLI BROWSER PATTERN)")
+                print("="*105)
+                meta = extract_tiktok_metadata_from_active_chrome()
+                print("Kết quả trích xuất từ trình duyệt:")
+                print(json.dumps(meta, indent=2, ensure_ascii=False))
+                print("="*105 + "\n")
+
+            elif action == "batch-ingest":
+                from afflite.creator_intelligence.tiktok_browser_downloader import batch_ingest_directory
+                target_dir = args.dir or "data/raw_videos"
+                target_niche = args.niche if args.niche != "all" else "Workspace"
+                creator_h = args.creator or "creator_vietnam"
+                print("="*105)
+                print(f"📂 NẠP TOÀN BỘ TỆP VIDEO TRONG THƯ MỤC: '{target_dir}'")
+                print("="*105)
+                batch_res = batch_ingest_directory(
+                    directory_path=target_dir,
+                    default_creator=creator_h,
+                    default_niche=target_niche
+                )
+                print(f"✅ Đã nạp thành công {len(batch_res)} video thực tế vào cơ sở dữ liệu!")
+                for r in batch_res:
+                    print(f"  • [{r.get('status')}] {r.get('video_id', r.get('file'))} -> {r.get('keyframes_extracted', 0)} frames ({r.get('duration_sec', 0)}s)")
+                print("="*105 + "\n")
+
+            elif action == "experiment-crawlers":
+                from afflite.creator_intelligence.crawl_experiment_runner import run_crawler_benchmark_experiments
+                print("="*105)
+                print("🛡️ CHẠY THỬ NGHIỆM ĐÁNH GIÁ 2 HƯỚNG CÀO DỮ LIỆU TIKTOK (ANTI-WAF & SPEED BENCHMARK)")
+                print("="*105)
+                exp = run_crawler_benchmark_experiments()
+                print(f"✅ Thử nghiệm hoàn tất! Báo cáo chi tiết đã được xuất bản tại:")
+                print(f"👉 {exp['benchmark_report']}")
+                print("\n📊 Kết Quả So Sánh Tóm Tắt:")
+                summary = exp["results"]["benchmark_summary"]
+                for k, v in summary.items():
+                    print(f"  • {v['name']}:")
+                    print(f"      - Tỷ lệ vượt WAF / Turnstile: {v['waf_bypass_rate']}")
+                    print(f"      - Điểm hành vi giống người: {v['human_likeness_score']}/100")
+                    print(f"      - Tốc độ xử lý: {v['throughput_per_minute']}")
+                    print(f"      - Khuyên dùng cho: {v['best_suited_for']}")
+                print("="*105 + "\n")
+
+            elif action == "harvest-creator":
+                from afflite.creator_intelligence.human_crawler_engine import DualEngineHarvester
+                creator_h = args.creator or "gear_vn_setup"
+                target_niche = args.niche if args.niche != "all" else "Workspace"
+                print("="*105)
+                print(f"🌐 THU THẬP KÊNH CREATOR BẰNG HUMAN BROWSER: @{creator_h} ({target_niche})")
+                print("="*105)
+                harvester = DualEngineHarvester()
+                h_res = harvester.harvest_creator_channel(
+                    creator_handle=creator_h,
+                    niche=target_niche,
+                    max_videos=5
+                )
+                print(f"✅ Thu thập hoàn tất {h_res['total_harvested']} video từ kênh @{creator_h}!")
+                print("="*105 + "\n")
+
+            elif action == "rag-build":
+                from afflite.creator_intelligence.rag_corpus_builder import build_full_rag_corpus
+                print("="*105)
+                print("📦 XÂY DỰNG TOÀN BỘ RAG KNOWLEDGE CORPUS & CHUNKS TỔNG HỢP")
+                print("="*105)
+                rag_res = build_full_rag_corpus(output_dir=args.output_dir or "knowledge_base/rag_corpus")
+                print(f"✅ Đã xây dựng hoàn tất {rag_res['total_modules']} modules RAG tri thức!")
+                print(f"👉 Thư mục RAG Corpus: {rag_res['output_directory']}")
+                print("="*105 + "\n")
+
+            elif action == "rag-search":
+                from afflite.creator_intelligence.rag_engine import CreatorIntelligenceRAGEngine
+                engine = CreatorIntelligenceRAGEngine(rag_dir=args.output_dir or "knowledge_base/rag_corpus")
+                niche_f = None if args.niche == "all" else args.niche
+                tier_f = None if args.price_tier == "all" else args.price_tier
+                print("="*105)
+                print(f"🔍 TRUY VẤN TRI THỨC RAG CORPUS: '{args.query}' (Ngách: {args.niche} | Giá: {args.price_tier})")
+                print("="*105)
+                s_res = engine.query(query_text=args.query, niche=niche_f, price_tier=tier_f, top_k=5)
+                print(f"🎯 Tìm thấy {s_res['total_matched_hooks']} Hooks & {s_res['total_matched_objections']} Kịch Bản Xử Lý Từ Chối:\n")
+                
+                print("--- 📌 TOP HOOKS 3S ĐẦU PHÙ HỢP NHẤT ---")
+                for idx, h in enumerate(s_res['top_hooks'], 1):
+                    print(f"{idx}. [{h['niche']}|{h['price_tier']}] {h['target_product']} ({h['hook_archetype']}):")
+                    print(f"   • Thoại 0-3s: \"{h['hook_dialogue_vi']}\"")
+                    print(f"   • Text Overlay: [{h['text_overlay']}]")
+                    print(f"   • Góc máy & SFX: {h['visual_framing']} | [{h['dopamine_sfx']}]\n")
+
+                if s_res['objections_handling']:
+                    print("--- 🛡️ KỊCH BẢN XỬ LÝ TỪ CHỐI (OBJECTION HANDLING) ---")
+                    for idx, obj in enumerate(s_res['objections_handling'], 1):
+                        print(f"{idx}. Nỗi sợ: \"{obj['consumer_fear']}\"")
+                        print(f"   • Chiến lược: {obj['koc_rebuttal_strategy']}")
+                        print(f"   • Thoại bẻ từ chối: \"{obj['rebuttal_script_vi']}\"")
+                        print(f"   • Hành động thị giác: {obj['visual_proof_action']}\n")
+
+                print("="*105 + "\n")
+
+            elif action == "self-improve":
+                from afflite.creator_intelligence.autoresearch_v2 import run_continuous_self_improvement
+                print("="*105)
+                print(f"🧠 CHẠY VÒNG LẶP AUTORESEARCH TỰ HOÀN THIỆN & HỌC MÁY ({args.epochs} EPOCHS)")
+                print("="*105)
+                evo_res = run_continuous_self_improvement(epochs=args.epochs)
+                latest = evo_res["latest_result"]
+                print(f"✅ Hoàn thành {evo_res['total_epochs']} Epochs tự học và tích lũy kinh nghiệm!")
+                print(f"🏆 Heuristics Chiến Thắng: {latest['total_winning_heuristics']} | ❌ Anti-Patterns Cấm: {latest['total_anti_patterns']}")
+                print(f"👉 Playbook Tự Động Cập Nhật: {latest['playbook_updated']}")
+                print("="*105 + "\n")
+
         elif args.command == "report":
             conn = get_connection()
             cursor = conn.cursor()
@@ -874,6 +1409,14 @@ def main():
         print(f"💡 Suggestion: {me.suggestion}\n", file=sys.stderr)
         sys.exit(1)
     except Exception as e:
+        if e.__class__.__module__.startswith("afflite.creator_intelligence."):
+            error_code = (
+                "PUBLICATION_BLOCKED"
+                if e.__class__.__name__ == "PublicationGateError"
+                else "EVIDENCE_BLOCKED"
+            )
+            print(f"\n❌ [{error_code}] {e}\n", file=sys.stderr)
+            sys.exit(1)
         print(f"\n❌ [Unexpected Error] {e}", file=sys.stderr)
         print("💡 Suggestion: Run 'afflite doctor' to diagnose system issues.\n", file=sys.stderr)
         sys.exit(1)
