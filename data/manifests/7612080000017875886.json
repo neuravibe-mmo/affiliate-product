@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7612080000017875886",
+  "canonical_url": "https://www.tiktok.com/@cuoc_song_tien_ich/video/7612080000017875886",
+  "caption_original": "Kẹp Khóa Miệng Túi Thực Phẩm Kèm Vòi Rót đỉnh chóp #cuoc_song_tien_ich #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7612080000017875886.mp4",
+  "mp4_sha256": "d114b7f2ca7cceacc1351f179f71a1d6f0c6ed021762a2a68ff0590b58a5bf3b",
+  "creator": {
+    "handle": "cuoc_song_tien_ich",
+    "profile_url": "https://www.tiktok.com/@cuoc_song_tien_ich",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6859580,
+    "like_count": 208541,
+    "gmv_vnd": 879403288.0,
+    "orders": 13444,
+    "has_yellow_cart": true,
+    "product_name": "Kẹp Khóa Miệng Túi Thực Phẩm Kèm Vòi Rót",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

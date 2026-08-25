@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7606070000017875882",
+  "canonical_url": "https://www.tiktok.com/@bep_me_su/video/7606070000017875882",
+  "caption_original": "Kéo Cắt Gà Cắt Xương Nhật Bản đỉnh chóp #bep_me_su #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7606070000017875882.mp4",
+  "mp4_sha256": "d4b04af375fb975104cac556d6a6eef6e0bf802ac1a6c0d8d191f56894c77653",
+  "creator": {
+    "handle": "bep_me_su",
+    "profile_url": "https://www.tiktok.com/@bep_me_su",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6545670,
+    "like_count": 200763,
+    "gmv_vnd": 143567701.0,
+    "orders": 7038,
+    "has_yellow_cart": true,
+    "product_name": "Kéo Cắt Gà Cắt Xương Nhật Bản",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "creator-fit-research@1",
+  "observed_at": "2026-08-24T18:14:29+07:00",
+  "last_updated_at": "2026-08-24T18:56:04+07:00",
+  "market": "VN",
+  "source": "FastMoss authenticated browser session",
+  "selection_profile": "introvert_tech",
+  "candidates": [
+    {
+      "handle": "him_zhen9",
+      "display_name": "HIM ở ‘thời-không’ khác ✨",
+      "profile_url": "https://www.tiktok.com/@him_zhen9",
+      "fastmoss_profile_url": "https://www.fastmoss.com/vi/influencer/detail/6778015103511102465",
+      "followers_snapshot": 54600,
+      "creator_evidence": {
+        "showcase_status": "Đã mở tính năng trưng bày sản phẩm",
+        "mcn_status": "Chưa ký hợp đồng",
+        "sales_trends": ["Thực phẩm", "Gia dụng", "Mỹ phẩm"],
+        "profile_gmv_video_vnd": 29710000000
+      },
+      "provisional_classification": "AFFILIATE_KOC_CANDIDATE",
+      "classification_reason": "Profile cá nhân, có showcase, bán nhiều nhóm sản phẩm và không ký MCN; chưa có dấu hiệu Brand Official hoặc gian hàng trong bằng chứng đã quan sát.",
+      "target_niche": "FOOD_FMCG_MALE",
+      "format_fit": {
+        "status": "NEEDS_MEDIA_REVIEW",
+        "reason": "TikTok trực tiếp mở đúng URL nhưng trình phát trả khung đen 00:00; chưa được phép kết luận vlog hay voiceover từ caption."
+      },
+      "status": "BLOCKED_MEDIA",
+      "commerce_period": {
+        "label": "180 ngày qua",
+        "start": "2026-02-25",
+        "end": "2026-08-23"
+      },
+      "videos": [
+        {
+          "video_id": "7611016523657809170",
+          "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7611016523657809170",
+          "caption_original": "Cả nhà cùng cuốnn =)) #himxngot #fyp",
+          "published_at": "2026-02-26 10:51:23",
+          "duration_sec": 41,
+          "orders": 14800,
+          "gmv_vnd": 972480000,
+          "plays": 16700000,
+          "engagement_rate_pct": 1.22,
+          "product": "Bánh Tráng Phơi Sương Catsky Food - combo đồ ăn vặt",
+          "media_status": "BLOCKED_MEDIA"
+        },
+        {
+          "video_id": "7621045436492696839",
+          "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7621045436492696839",
+          "caption_original": "Top 1 trong lòng #himxngot #fyp",
+          "published_at": "2026-03-25 11:28:47",
+          "duration_sec": 85,
+          "orders": 3870,
+          "gmv_vnd": 237410000,
+          "plays": 6410000,
+          "engagement_rate_pct": 0.8,
+          "product": "Bánh Tráng Phơi Sương Catsky Food - combo đồ ăn vặt",
+          "media_status": "BLOCKED_MEDIA"
+        },
+        {
+          "video_id": "7614508592963554568",
+          "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7614508592963554568",
+          "caption_original": "Tuyệt vời 😋😋 #himxngot #fyp",
+          "published_at": "2026-03-07 20:42:22",
+          "duration_sec": 92,
+          "orders": 3310,
+          "gmv_vnd": 194790000,
+          "plays": 950530,
+          "engagement_rate_pct": 1.49,
+          "product": "Xốt Phô Mai Tanzy Foods 500g",
+          "media_status": "BLOCKED_MEDIA"
+        }
+      ],
+      "evidence_paths": [
+        "data/evidence/fastmoss/him_zhen9/profile_180d_full.png",
+        "data/evidence/fastmoss/him_zhen9/profile_180d_dom.txt",
+        "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json",
+        "data/evidence/fastmoss/him_zhen9/profile_180d_page2_full.png",
+        "data/evidence/fastmoss/him_zhen9/profile_180d_page2_dom.txt",
+        "data/evidence/fastmoss/him_zhen9/profile_180d_page2_rows.json"
+      ],
+      "blocking_reasons": [
+        "Chưa lấy được MP4 thật từ FastMoss.",
+        "TikTok trực tiếp hiển thị đúng creator/caption/chỉ số công khai nhưng video không phát và báo 00:00.",
+        "Trang chi tiết FastMoss hiển thị danh sách sản phẩm hiện tại bằng 0 trong khi bảng lịch sử creator có doanh số/GMV; cần lưu cả hai nguồn khi ingest."
+      ]
+    },
+    {
+      "handle": "riviulv1",
+      "display_name": "Rì viu Lv1",
+      "profile_url": "https://www.tiktok.com/@riviulv1",
+      "fastmoss_profile_url": "https://www.fastmoss.com/vi/influencer/detail/7352814575836595218",
+      "followers_snapshot": 81640,
+      "creator_evidence": {
+        "profile_category": "IT & Cao Kỹ Thuật",
+        "showcase_status": "Đã mở tính năng trưng bày sản phẩm",
+        "mcn_status": "Chưa ký hợp đồng",
+        "sales_trends": ["Điện tử", "Gia dụng", "Thực phẩm"],
+        "livestreams_last_28d": 0,
+        "profile_gmv_video_vnd": 35480000000
+      },
+      "provisional_classification": "AFFILIATE_KOC_CANDIDATE",
+      "classification_reason": "Profile cá nhân chuyên IT, nhận job, có showcase, bán nhiều nhóm sản phẩm, không ký MCN và không livestream trong 28 ngày đã quan sát.",
+      "target_niche": "TECH_GADGETS",
+      "format_fit": {
+        "status": "OBSERVED_FACELESS_VOICEOVER",
+        "reason": "Ba MP4 thật cho thấy format quay tay/sản phẩm, macro, flat-lay và bối cảnh phòng ngủ/góc setup; lời dẫn thu liên tục, không phụ thuộc nói trực diện."
+      },
+      "status": "VERIFIED_3_OF_3",
+      "commerce_period": {
+        "label": "180 ngày qua",
+        "start": "2026-02-25",
+        "end": "2026-08-23"
+      },
+      "videos": [
+        {
+          "video_id": "7645330432937954578",
+          "canonical_url": "https://www.tiktok.com/@riviulv1/video/7645330432937954578",
+          "caption_original": "Cáp sạc nhanh 30W PD #riviulv1 #unbox #review #capsacnhanh #sacnhanh30w",
+          "published_at": "2026-05-29 22:06:52",
+          "duration_sec": 34,
+          "orders": 5790,
+          "gmv_vnd": 525850000,
+          "plays": 10800000,
+          "engagement_rate_pct": 0.29,
+          "product": "Cáp Sạc Nhanh PD 30W Trong Suốt Beguu",
+          "media_status": "PUBLISHED",
+          "ffprobe_duration_sec": 34.2,
+          "manifest_path": "data/manifests/7645330432937954578.json",
+          "analysis_path": "data/analyses/7645330432937954578.json",
+          "report_path": "knowledge_base/verified/videos/7645330432937954578.md"
+        },
+        {
+          "video_id": "7656047533231295752",
+          "canonical_url": "https://www.tiktok.com/@riviulv1/video/7656047533231295752",
+          "caption_original": "Cáp sạc Beguu 30W #riviulv1 #unbox #review #capsacnhanh30w #sacnhanh30w",
+          "published_at": "2026-06-27 19:14:45",
+          "duration_sec": 23,
+          "orders": 5500,
+          "gmv_vnd": 397890000,
+          "plays": 5100000,
+          "engagement_rate_pct": 0.25,
+          "product": "Cáp Sạc Nhanh PD 30W Trong Suốt Beguu",
+          "media_status": "PUBLISHED",
+          "ffprobe_duration_sec": 23.0,
+          "manifest_path": "data/manifests/7656047533231295752.json",
+          "analysis_path": "data/analyses/7656047533231295752.json",
+          "report_path": "knowledge_base/verified/videos/7656047533231295752.md"
+        },
+        {
+          "video_id": "7645640232489995527",
+          "canonical_url": "https://www.tiktok.com/@riviulv1/video/7645640232489995527",
+          "caption_original": "Cáp sạc nhanh Beguu #riviulv1 #unbox #review #capsacnhanh #sacnhanh30w",
+          "published_at": "2026-05-30 18:09:10",
+          "duration_sec": 31,
+          "orders": 5460,
+          "gmv_vnd": 486610000,
+          "plays": 6800000,
+          "engagement_rate_pct": 0.4,
+          "product": "Cáp Sạc Nhanh PD 30W Trong Suốt Beguu",
+          "media_status": "PUBLISHED",
+          "ffprobe_duration_sec": 31.1,
+          "manifest_path": "data/manifests/7645640232489995527.json",
+          "analysis_path": "data/analyses/7645640232489995527.json",
+          "report_path": "knowledge_base/verified/videos/7645640232489995527.md"
+        }
+      ],
+      "evidence_paths": [
+        "data/evidence/fastmoss/riviulv1/profile_180d_full.png",
+        "data/evidence/fastmoss/riviulv1/profile_180d_dom.txt",
+        "data/evidence/fastmoss/riviulv1/profile_180d_rows.json",
+        "data/evidence/fastmoss/riviulv1/7645330432937954578_detail_observation.json",
+        "data/evidence/fastmoss/riviulv1/7656047533231295752_detail_observation.json",
+        "data/evidence/fastmoss/riviulv1/7645640232489995527_detail_observation.json"
+      ],
+      "blocking_reasons": []
+    }
+  ],
+  "rejected": [
+    {
+      "handle": "taphoagiaze",
+      "status": "REJECTED_SELLER",
+      "reason": "Bio tự mô tả là kênh bán hàng, có livestream bán hàng dày và ký MCN PEWPEW."
+    },
+    {
+      "handle": "truongdoithuong16",
+      "status": "REJECTED_SELLER",
+      "reason": "Bio nhấn mạnh giá tận kho/tận xưởng và kiểm tra số lượng trước thanh toán, phù hợp vai trò gian hàng hơn KOC cá nhân."
+    },
+    {
+      "handle": "thanh.hng.shop4",
+      "status": "REJECTED_SELLER",
+      "reason": "Handle có vai trò shop, bio bán hàng trực tiếp và ký MCN Zocoby Group."
+    }
+  ]
+}

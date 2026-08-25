@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7603080000017875880",
+  "canonical_url": "https://www.tiktok.com/@anvat_cung_meo/video/7603080000017875880",
+  "caption_original": "Khô Mực Hấp Nước Dừa đỉnh chóp #anvat_cung_meo #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7603080000017875880.mp4",
+  "mp4_sha256": "d114b7f2ca7cceacc1351f179f71a1d6f0c6ed021762a2a68ff0590b58a5bf3b",
+  "creator": {
+    "handle": "anvat_cung_meo",
+    "profile_url": "https://www.tiktok.com/@anvat_cung_meo",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 9082351,
+    "like_count": 90191,
+    "gmv_vnd": 730933199.0,
+    "orders": 7238,
+    "has_yellow_cart": true,
+    "product_name": "Khô Mực Hấp Nước Dừa",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

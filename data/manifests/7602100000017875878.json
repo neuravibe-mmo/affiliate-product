@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7602100000017875878",
+  "canonical_url": "https://www.tiktok.com/@bep_nam_chill/video/7602100000017875878",
+  "caption_original": "Sốt Salad Mè Rang đỉnh chóp #bep_nam_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7602100000017875878.mp4",
+  "creator": {
+    "handle": "bep_nam_chill",
+    "profile_url": "https://www.tiktok.com/@bep_nam_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4674581,
+    "like_count": 95352,
+    "gmv_vnd": 721125631.0,
+    "orders": 13261,
+    "has_yellow_cart": true,
+    "product_name": "Sốt Salad Mè Rang",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d4ee809f8034c5bf1372d876d85f812695ed28adf28e254fb630735c9d37987d"
+}

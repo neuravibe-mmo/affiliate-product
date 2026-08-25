@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7610080000017875885",
+  "canonical_url": "https://www.tiktok.com/@meovat_giadinh_vn/video/7610080000017875885",
+  "caption_original": "Viên Thả Bồn Cầu Tự Động Xả Nước đỉnh chóp #meovat_giadinh_vn #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7610080000017875885.mp4",
+  "mp4_sha256": "3529f05dcc2da7ffeada5eff605f0af1ae8872942abd8cb7b96ac39fa015ef43",
+  "creator": {
+    "handle": "meovat_giadinh_vn",
+    "profile_url": "https://www.tiktok.com/@meovat_giadinh_vn",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8065805,
+    "like_count": 207005,
+    "gmv_vnd": 333991587.0,
+    "orders": 13035,
+    "has_yellow_cart": true,
+    "product_name": "Viên Thả Bồn Cầu Tự Động Xả Nước",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

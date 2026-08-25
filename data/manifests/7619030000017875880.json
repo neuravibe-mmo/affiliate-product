@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619030000017875880",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619030000017875880",
+  "caption_original": "Cáp Sạc Nhanh Beguu Chống Gãy Cổ đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619030000017875880.mp4",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7360706,
+    "like_count": 46354,
+    "gmv_vnd": 777629839.0,
+    "orders": 7366,
+    "has_yellow_cart": true,
+    "product_name": "Cáp Sạc Nhanh Beguu Chống Gãy Cổ",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "5cfcf073e245d45361b4de0ad7b0599bc4b34b054ca94364d6eedced42e31e76"
+}

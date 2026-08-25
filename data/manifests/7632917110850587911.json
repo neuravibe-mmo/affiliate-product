@@ -1,0 +1,38 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7632917110850587911",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7632917110850587911",
+  "caption_original": "Kẹo ngậm trái cây #riviulv1 #unbox #review #keongamtraicay #keongamthommieng ",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7632917110850587911.mp4",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png",
+      "data/evidence/fastmoss/riviulv1/profile_180d_dom.txt"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 10870486,
+    "like_count": 22317,
+    "gmv_vnd": 420000000.0,
+    "orders": 4100,
+    "has_yellow_cart": true,
+    "product_name": "Củ Sạc Nhanh GaN 65W Trong Suốt",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "755eaba1a8b1aa06e4c6aad672dc6b28a2cc3c82aa98d7e5d6f7a2de4e045f68"
+}

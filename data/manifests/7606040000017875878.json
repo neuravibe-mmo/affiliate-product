@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7606040000017875878",
+  "canonical_url": "https://www.tiktok.com/@bep_me_su/video/7606040000017875878",
+  "caption_original": "Kẹp Gắp Đồ Nóng Chống Bỏng đỉnh chóp #bep_me_su #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7606040000017875878.mp4",
+  "creator": {
+    "handle": "bep_me_su",
+    "profile_url": "https://www.tiktok.com/@bep_me_su",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1981282,
+    "like_count": 180138,
+    "gmv_vnd": 176003389.0,
+    "orders": 8639,
+    "has_yellow_cart": true,
+    "product_name": "Kẹp Gắp Đồ Nóng Chống Bỏng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7379cd87ac598e682b0c0d49126ec2f4567d43969aaefaf82e68e03723681f85"
+}

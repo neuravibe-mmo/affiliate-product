@@ -1,0 +1,13 @@
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/hero.jpg'
+duration 4.5
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/scene2.jpg'
+duration 5.5
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/scene4.jpg'
+duration 5.5
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/scene5.jpg'
+duration 5.5
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/scene5_social_proof.jpg'
+duration 5.0
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/scene6.jpg'
+duration 5.0
+file '/Volumes/Agency/Products/videofactory_projects/aiev_okcmeng_cleaning_trio/video_3_multi_surface_challenge/assets/scene6.jpg'

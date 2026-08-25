@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7612070000017875886",
+  "canonical_url": "https://www.tiktok.com/@cuoc_song_tien_ich/video/7612070000017875886",
+  "caption_original": "Dụng Cụ Bịt Góc Bàn Trẻ Em Chống Va Đập đỉnh chóp #cuoc_song_tien_ich #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7612070000017875886.mp4",
+  "mp4_sha256": "a733bc82104807241afcf5d9dbb797aaafa692bc867d85a68cc087bee249d1d3",
+  "creator": {
+    "handle": "cuoc_song_tien_ich",
+    "profile_url": "https://www.tiktok.com/@cuoc_song_tien_ich",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3536826,
+    "like_count": 45131,
+    "gmv_vnd": 389409513.0,
+    "orders": 3082,
+    "has_yellow_cart": true,
+    "product_name": "Dụng Cụ Bịt Góc Bàn Trẻ Em Chống Va Đập",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

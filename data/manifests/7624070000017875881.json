@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7624070000017875881",
+  "canonical_url": "https://www.tiktok.com/@desk_setup_chill/video/7624070000017875881",
+  "caption_original": "Bảng Ghim Ghi Chú Gỗ Bần Treo Tường đỉnh chóp #desk_setup_chill #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7624070000017875881.mp4",
+  "creator": {
+    "handle": "desk_setup_chill",
+    "profile_url": "https://www.tiktok.com/@desk_setup_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/desk_setup_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6399717,
+    "like_count": 183039,
+    "gmv_vnd": 849378250.0,
+    "orders": 10045,
+    "has_yellow_cart": true,
+    "product_name": "Bảng Ghim Ghi Chú Gỗ Bần Treo Tường",
+    "evidence_paths": [
+      "data/evidence/fastmoss/desk_setup_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "9ff1b2e6060857cfa6a907ff11291068caeb41de92c43e09a74c0f49cf3e132c"
+}

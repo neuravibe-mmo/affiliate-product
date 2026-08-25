@@ -1,0 +1,39 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7645330432937954578",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7645330432937954578",
+  "caption_original": "Cáp sạc nhanh 30W PD #riviulv1 #unbox #review #capsacnhanh #sacnhanh30w",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7645330432937954578.mp4",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân chuyên IT, có showcase, bán nhiều nhóm sản phẩm, không ký MCN và không livestream trong 28 ngày quan sát; không có dấu hiệu Brand Official hoặc shop bán lẻ.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png",
+      "data/evidence/fastmoss/riviulv1/profile_180d_dom.txt",
+      "data/evidence/fastmoss/riviulv1/7645330432937954578_detail_observation.json"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:56:04+07:00",
+    "window_days": 180,
+    "play_count": 10800000,
+    "like_count": 28200,
+    "gmv_vnd": 525850000,
+    "orders": 5790,
+    "has_yellow_cart": true,
+    "product_name": "Cáp Sạc Nhanh PD 30W Trong Suốt Beguu",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json",
+      "data/evidence/fastmoss/riviulv1/7645330432937954578_detail_observation.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

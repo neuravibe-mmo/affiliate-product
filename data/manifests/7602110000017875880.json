@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7602110000017875880",
+  "canonical_url": "https://www.tiktok.com/@bep_nam_chill/video/7602110000017875880",
+  "caption_original": "Sa Tế Tôm Cay Nồng đỉnh chóp #bep_nam_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7602110000017875880.mp4",
+  "mp4_sha256": "9cb23898d09ca7c665561a4104adbf65ffe968704f7abf62cac1749405b4a1cd",
+  "creator": {
+    "handle": "bep_nam_chill",
+    "profile_url": "https://www.tiktok.com/@bep_nam_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2437985,
+    "like_count": 61852,
+    "gmv_vnd": 164232218.0,
+    "orders": 2055,
+    "has_yellow_cart": true,
+    "product_name": "Sa Tế Tôm Cay Nồng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

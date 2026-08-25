@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7603020000017875878",
+  "canonical_url": "https://www.tiktok.com/@anvat_cung_meo/video/7603020000017875878",
+  "caption_original": "Khô Bò Sợi Cay Vắt Chanh đỉnh chóp #anvat_cung_meo #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7603020000017875878.mp4",
+  "creator": {
+    "handle": "anvat_cung_meo",
+    "profile_url": "https://www.tiktok.com/@anvat_cung_meo",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5154202,
+    "like_count": 20868,
+    "gmv_vnd": 413657376.0,
+    "orders": 9888,
+    "has_yellow_cart": true,
+    "product_name": "Khô Bò Sợi Cay Vắt Chanh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "9c5f1e60dcbfcf4988762263f8443aa0b5b22214bb6cf7755148a9d1101a873a"
+}

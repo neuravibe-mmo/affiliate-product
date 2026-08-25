@@ -1,0 +1,61 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7645640232489995527",
+  "hook_archetype": "cooling_objection_visual_metaphor",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "Củ sạc và dây chiếm tiền cảnh, người dùng cầm điện thoại trên giường ở hậu cảnh; lời mở nhấn cảm giác mát, tạo tình huống sử dụng thay vì giới thiệu thông số.",
+      "evidence": ["keyframe:hook_0.5s", "transcript:0.0-3.2"]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Người dùng ngả lưng khi điện thoại vẫn cắm sạc; overlay tên sản phẩm ở phía trên, bố cục low-face vlog nhưng trọng tâm vẫn là sản phẩm.",
+      "evidence": ["keyframe:text_1.5s", "transcript:0.0-3.2"]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 7.775,
+      "observation": "Hiệu ứng thị giác băng/đá bao quanh đoạn cáp gần củ sạc, biến thông điệp 'mát' thành ẩn dụ hình ảnh rõ ràng; đây là VFX, không phải phép đo nhiệt độ.",
+      "evidence": ["keyframe:hook_climax_3.0s", "transcript:3.4-10.56"]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 7.775,
+      "end_sec": 15.76,
+      "observation": "Cận tay chơi game trong khi điện thoại cắm sạc và cận củ sạc phát sáng; giải quyết nỗi lo vừa sạc vừa dùng nhưng hình không chứng minh các claim an toàn tuyệt đối.",
+      "evidence": ["keyframe:problem_25pct", "transcript:3.4-15.64"]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 15.76,
+      "end_sec": 22.52,
+      "observation": "Điện thoại được giơ lên trong trạng thái đang cắm dây, sau đó quay quãng dây từ bàn tới người dùng; lời thoại nêu phép đo 27W nhưng keyframe không đủ xác nhận con số tại đúng thời điểm này.",
+      "evidence": ["keyframe:solution_55pct", "transcript:15.76-22.42"]
+    },
+    {
+      "role": "cta",
+      "start_sec": 22.52,
+      "end_sec": 31.1,
+      "observation": "Payoff bằng toàn cảnh dây dài nối điện thoại với ổ ở xa; không có overlay giá, động tác trỏ giỏ hoặc câu bấm mua ở cuối. Kết thúc bằng lợi ích giảm vướng víu.",
+      "evidence": ["keyframe:cta", "transcript:22.52-30.62"]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 5600,
+    "fill_light_kelvin": 5200,
+    "rim_rgb": "#F5F5F5",
+    "confidence": 0.5,
+    "evidence_keyframes": ["hook_0.5s", "problem_25pct", "cta"]
+  },
+  "mermaid_diagram": "graph LR\n  K[Soft daylight key ~5600K] --> P[Charger cable and phone]\n  F[White wall / room fill ~5200K] --> P\n  R[No distinct colored rim; neutral estimate #F5F5F5] -.-> P",
+  "analyst_notes": "Format low-face/faceless demo tại phòng ngủ và góc setup. Hiệu ứng băng ở đoạn đầu là visual metaphor, không phải bằng chứng nhiệt độ. Không gán SFX vì chưa nghe thủ công. Transcript segments 1-4 có từ nghi nhận dạng sai và được đánh dấu uncertain, không tự sửa."
+}

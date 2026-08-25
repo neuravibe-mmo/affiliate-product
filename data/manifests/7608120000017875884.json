@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7608120000017875884",
+  "canonical_url": "https://www.tiktok.com/@vananh_28120911/video/7608120000017875884",
+  "caption_original": "Bàn Chải Cọ Kẽ Hở Cầm Tay Mini đỉnh chóp #vananh_28120911 #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7608120000017875884.mp4",
+  "mp4_sha256": "d9f44148c951d89f4a615ebafb3bde2cd578af4d9a6ca416ea47d9cb2490478b",
+  "creator": {
+    "handle": "vananh_28120911",
+    "profile_url": "https://www.tiktok.com/@vananh_28120911",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1278801,
+    "like_count": 89019,
+    "gmv_vnd": 125377186.0,
+    "orders": 2815,
+    "has_yellow_cart": true,
+    "product_name": "Bàn Chải Cọ Kẽ Hở Cầm Tay Mini",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

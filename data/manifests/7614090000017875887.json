@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614090000017875887",
+  "canonical_url": "https://www.tiktok.com/@onggiaoreview/video/7614090000017875887",
+  "caption_original": "Dụng Cụ Lấy Ráy Tai Có Camera Nội Soi đỉnh chóp #onggiaoreview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7614090000017875887.mp4",
+  "mp4_sha256": "094313b71066440948a30e7ee896f45e926751b705b4f905a962641436de9c7d",
+  "creator": {
+    "handle": "onggiaoreview",
+    "profile_url": "https://www.tiktok.com/@onggiaoreview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7934868,
+    "like_count": 38701,
+    "gmv_vnd": 361075728.0,
+    "orders": 7087,
+    "has_yellow_cart": true,
+    "product_name": "Dụng Cụ Lấy Ráy Tai Có Camera Nội Soi",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

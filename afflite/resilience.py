@@ -24,7 +24,7 @@ class MarketplaceError(Exception):
         super().__init__(message)
         self.message = message
         self.error_code = error_code
-        self.suggestion = suggestion or "Please run 'afflite doctor' or 'afflite repair' to diagnose and fix issues."
+        self.suggestion = suggestion or "Please run 'affiliate doctor' or 'affiliate repair' to diagnose and fix issues."
 
     def to_dict(self):
         return {
@@ -36,7 +36,7 @@ class MarketplaceError(Exception):
         }
 
 class DatabaseError(MarketplaceError):
-    def __init__(self, message: str, suggestion: str = "Check database file permissions or run 'afflite repair'"):
+    def __init__(self, message: str, suggestion: str = "Check database file permissions or run 'affiliate repair'"):
         super().__init__(message, error_code="DATABASE_ERROR", suggestion=suggestion)
 
 class BrowserExtractionError(MarketplaceError):

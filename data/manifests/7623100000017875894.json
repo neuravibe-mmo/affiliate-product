@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7623100000017875894",
+  "canonical_url": "https://www.tiktok.com/@duong_unbox/video/7623100000017875894",
+  "caption_original": "Dây Rút Dán Gọn Cáp Điện Tái Sử Dụng đỉnh chóp #duong_unbox #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7623100000017875894.mp4",
+  "mp4_sha256": "fb65529ffab2b5db0d1253fb0c4d62c08063bd36a7d97f281db658df4553aa48",
+  "creator": {
+    "handle": "duong_unbox",
+    "profile_url": "https://www.tiktok.com/@duong_unbox",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6405059,
+    "like_count": 157725,
+    "gmv_vnd": 654896209.0,
+    "orders": 9530,
+    "has_yellow_cart": true,
+    "product_name": "Dây Rút Dán Gọn Cáp Điện Tái Sử Dụng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

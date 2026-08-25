@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7606120000017875878",
+  "canonical_url": "https://www.tiktok.com/@bep_me_su/video/7606120000017875878",
+  "caption_original": "Muỗng Đong Lượng Gia Vị Inox đỉnh chóp #bep_me_su #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7606120000017875878.mp4",
+  "creator": {
+    "handle": "bep_me_su",
+    "profile_url": "https://www.tiktok.com/@bep_me_su",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7741719,
+    "like_count": 15534,
+    "gmv_vnd": 790877913.0,
+    "orders": 12466,
+    "has_yellow_cart": true,
+    "product_name": "Muỗng Đong Lượng Gia Vị Inox",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "8c2d3b23931d67d1ef3daa1ddd7ae856dfd3d2eb931baaf3270d7f6b937e4aad"
+}

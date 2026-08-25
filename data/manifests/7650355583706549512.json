@@ -1,0 +1,38 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7650355583706549512",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7650355583706549512",
+  "caption_original": "Dùng dưới nước không khác gì dùng trên bờ #himxngot #fyp ",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7650355583706549512.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png",
+      "data/evidence/fastmoss/him_zhen9/profile_180d_dom.txt"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 885031,
+    "like_count": 8281,
+    "gmv_vnd": 50440000.0,
+    "orders": 2450,
+    "has_yellow_cart": true,
+    "product_name": "Muỗng Xới Cơm Chống Dính Inochi Sendai",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "6890660dbfe4a55aee32e4227ed5d7ab3615c6f9daf1956b4357a4a61bcef49f"
+}

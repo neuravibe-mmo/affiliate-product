@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kịch bản 1: Cú Sốc Bọt Tuyết Sủi Bọt Thần Tốc (Shock Visual Problem/Solution)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .video-container {
+            position: relative;
+            width: 1080px;
+            height: 1920px;
+            background: #090d16;
+        }
+        .scene {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .scene.active { opacity: 1; }
+        .scene-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenburns 6s infinite alternate ease-in-out;
+        }
+        @keyframes kenburns {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.08); }
+        }
+        .gradient-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.85) 100%);
+        }
+        .badge-header {
+            position: absolute;
+            top: 80px; left: 50px; right: 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10;
+        }
+        .badge-pill {
+            background: linear-gradient(90deg, #ff0055, #ff5500);
+            color: #fff;
+            font-size: 32px;
+            font-weight: 900;
+            padding: 14px 28px;
+            border-radius: 40px;
+            box-shadow: 0 8px 24px rgba(255, 0, 85, 0.4);
+        }
+        .badge-roas {
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 40px;
+        }
+        .cro-caption-box {
+            position: absolute;
+            bottom: 120px; left: 50px; right: 50px;
+            background: rgba(10, 15, 29, 0.88);
+            border: 3px solid #ff0055;
+            backdrop-filter: blur(16px);
+            padding: 36px;
+            border-radius: 32px;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+        .cro-text {
+            color: #ffea00;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+        }
+        .voiceover-sub {
+            color: #ffffff;
+            font-size: 32px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        
+            <div class="scene" id="scene-1" style="animation-duration: 4.5s;">
+                <img src="../assets/scene1.jpg" class="scene-bg" alt="Shocking Problem Hook"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">🛑 ĐỪNG VỘI THAY BỒN CẦU MỚI!</h2>
+                    <p class="voiceover-sub">Đừng vội đập bỏ bồn cầu hay tốn tiền triệu thuê thợ chỉ vì vết ố đen cứng đầu này!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-2" style="animation-duration: 6.0s;">
+                <img src="../assets/scene2.jpg" class="scene-bg" alt="Snow Foam Active Dissolve"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">❄️ BỌT TUYẾT SỦI TAN MẢNG BÁM 30S</h2>
+                    <p class="voiceover-sub">Chỉ cần xịt một lớp bọt tuyết OKCMENG đậm đặc, bọt sủi thông minh sẽ tự động bóc tách cặn vôi chỉ sau 30 giây mà không cần tốn sức chà xát!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-3" style="animation-duration: 6.0s;">
+                <img src="../assets/scene3.jpg" class="scene-bg" alt="Sparkling Clean Reveal"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">✨ SÁNG BÓNG NHƯ MỚI - 0% TRẦY MEN</h2>
+                    <p class="voiceover-sub">Nhìn này! Xối nhẹ nước là trôi sạch bong kin kít, sáng bóng như bồn cầu khách sạn 5 sao, không hề trầy xước men sứ.</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-4" style="animation-duration: 5.0s;">
+                <img src="../assets/scene4.jpg" class="scene-bg" alt="Multi-surface Demo Glass"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">🚿 TẨY CẶN CANXI VÁCH KÍNH TRONG SUỐT</h2>
+                    <p class="voiceover-sub">Không chỉ bồn cầu, vách kính tắm đọng cặn canxi hay gạch men ố vàng xịt vào cũng sáng trong vắt!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-5" style="animation-duration: 5.0s;">
+                <img src="../assets/hero.jpg" class="scene-bg" alt="Social Proof & Safety"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">⭐ 8.400+ ĐÁNH GIÁ 5 SAO - HƯƠNG DỊU NHẸ</h2>
+                    <p class="voiceover-sub">Hơn 8.400 gia đình đã kiểm chứng, hương cam dịu nhẹ không nồng hắc, an toàn cho da tay.</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-6" style="animation-duration: 5.5s;">
+                <img src="../assets/scene6.jpg" class="scene-bg" alt="Flash Sale CTA"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">🎁 MUA 2 TẶNG 1 - TỪ 63K 👉 BẤM GIỎ HÀNG</h2>
+                    <p class="voiceover-sub">Duy nhất hôm nay Flash Sale MUA 2 TẶNG 1 chỉ từ 63k, nhấp ngay giỏ hàng góc trái đặt liền nhé!</p>
+                </div>
+            </div>
+            
+    </div>
+    <script>
+        // Automatic Scene Carousel Driver
+        const scenes = document.querySelectorAll('.scene');
+        let cur = 0;
+        if (scenes.length > 0) scenes[0].classList.add('active');
+        
+        function nextScene() {
+            scenes[cur].classList.remove('active');
+            cur = (cur + 1) % scenes.length;
+            scenes[cur].classList.add('active');
+        }
+        setInterval(nextScene, 5000);
+    </script>
+</body>
+</html>

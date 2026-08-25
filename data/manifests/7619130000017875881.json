@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619130000017875881",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619130000017875881",
+  "caption_original": "Bút Cảm Ứng Chống Tỳ Đè Cho iPad đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619130000017875881.mp4",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1987659,
+    "like_count": 75832,
+    "gmv_vnd": 617922010.0,
+    "orders": 12590,
+    "has_yellow_cart": true,
+    "product_name": "Bút Cảm Ứng Chống Tỳ Đè Cho iPad",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "094313b71066440948a30e7ee896f45e926751b705b4f905a962641436de9c7d"
+}

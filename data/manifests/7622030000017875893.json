@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7622030000017875893",
+  "canonical_url": "https://www.tiktok.com/@trainghiemso/video/7622030000017875893",
+  "caption_original": "Cáp Sạc Từ Tính Hít Nam Châm Xoay 540 đỉnh chóp #trainghiemso #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7622030000017875893.mp4",
+  "mp4_sha256": "094313b71066440948a30e7ee896f45e926751b705b4f905a962641436de9c7d",
+  "creator": {
+    "handle": "trainghiemso",
+    "profile_url": "https://www.tiktok.com/@trainghiemso",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6918681,
+    "like_count": 189074,
+    "gmv_vnd": 576104012.0,
+    "orders": 6000,
+    "has_yellow_cart": true,
+    "product_name": "Cáp Sạc Từ Tính Hít Nam Châm Xoay 540",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

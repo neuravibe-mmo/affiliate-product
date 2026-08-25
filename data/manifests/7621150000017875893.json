@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7621150000017875893",
+  "canonical_url": "https://www.tiktok.com/@gear_vn_setup/video/7621150000017875893",
+  "caption_original": "Khay Đựng Bút Kim Loại Tối Giản đỉnh chóp #gear_vn_setup #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7621150000017875893.mp4",
+  "mp4_sha256": "d4b04af375fb975104cac556d6a6eef6e0bf802ac1a6c0d8d191f56894c77653",
+  "creator": {
+    "handle": "gear_vn_setup",
+    "profile_url": "https://www.tiktok.com/@gear_vn_setup",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 9462044,
+    "like_count": 75896,
+    "gmv_vnd": 161357994.0,
+    "orders": 11017,
+    "has_yellow_cart": true,
+    "product_name": "Khay Đựng Bút Kim Loại Tối Giản",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

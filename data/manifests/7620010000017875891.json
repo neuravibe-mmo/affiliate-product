@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620010000017875891",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620010000017875891",
+  "caption_original": "Tai Nghe Bluetooth TWS Khử Tiếng Ồn ANC <200k đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620010000017875891.mp4",
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8213688,
+    "like_count": 58327,
+    "gmv_vnd": 806236825.0,
+    "orders": 5803,
+    "has_yellow_cart": true,
+    "product_name": "Tai Nghe Bluetooth TWS Khử Tiếng Ồn ANC <200k",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

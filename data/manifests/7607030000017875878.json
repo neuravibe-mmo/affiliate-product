@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7607030000017875878",
+  "canonical_url": "https://www.tiktok.com/@home_smart_life/video/7607030000017875878",
+  "caption_original": "Viên Tẩy Bồn Cầu Khử Khuẩn 4 Mùi đỉnh chóp #home_smart_life #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7607030000017875878.mp4",
+  "creator": {
+    "handle": "home_smart_life",
+    "profile_url": "https://www.tiktok.com/@home_smart_life",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7413964,
+    "like_count": 42703,
+    "gmv_vnd": 553267977.0,
+    "orders": 1453,
+    "has_yellow_cart": true,
+    "product_name": "Viên Tẩy Bồn Cầu Khử Khuẩn 4 Mùi",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "fa1b9623d9f628171f48bd4c048d39ad1e2afde144dc9b6bcd0316bf84ae34cf"
+}

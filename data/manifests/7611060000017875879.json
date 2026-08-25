@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7611060000017875879",
+  "canonical_url": "https://www.tiktok.com/@giat_la_thom_tho/video/7611060000017875879",
+  "caption_original": "Nước Xả Vải Đậm Đặc Khô Nhanh đỉnh chóp #giat_la_thom_tho #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7611060000017875879.mp4",
+  "creator": {
+    "handle": "giat_la_thom_tho",
+    "profile_url": "https://www.tiktok.com/@giat_la_thom_tho",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 485957,
+    "like_count": 110921,
+    "gmv_vnd": 571517982.0,
+    "orders": 12436,
+    "has_yellow_cart": true,
+    "product_name": "Nước Xả Vải Đậm Đặc Khô Nhanh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d4b04af375fb975104cac556d6a6eef6e0bf802ac1a6c0d8d191f56894c77653"
+}

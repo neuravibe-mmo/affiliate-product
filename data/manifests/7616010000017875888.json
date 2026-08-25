@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7616010000017875888",
+  "canonical_url": "https://www.tiktok.com/@ngoc.decor.home/video/7616010000017875888",
+  "caption_original": "Đèn Cảm Ứng Tự Động Sáng Khi Có Người đỉnh chóp #ngoc.decor.home #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7616010000017875888.mp4",
+  "mp4_sha256": "b1a8de34460eb5953cef6a5159fa56e8f81d97ea9ae5cd40bfba16e3afaea17a",
+  "creator": {
+    "handle": "ngoc.decor.home",
+    "profile_url": "https://www.tiktok.com/@ngoc.decor.home",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 560607,
+    "like_count": 95254,
+    "gmv_vnd": 922276763.0,
+    "orders": 2944,
+    "has_yellow_cart": true,
+    "product_name": "Đèn Cảm Ứng Tự Động Sáng Khi Có Người",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

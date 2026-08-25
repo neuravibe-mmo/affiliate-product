@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7618040000017875890",
+  "canonical_url": "https://www.tiktok.com/@nghien_nha_decor/video/7618040000017875890",
+  "caption_original": "Đèn LED Dây Dán Bàn Gaming RGB Nháy Theo Nhạc đỉnh chóp #nghien_nha_decor #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7618040000017875890.mp4",
+  "mp4_sha256": "ea7ed9244c5ba1f79dcd02f82f6f6ac3ac464831a9064c72205a053ca3bb2b23",
+  "creator": {
+    "handle": "nghien_nha_decor",
+    "profile_url": "https://www.tiktok.com/@nghien_nha_decor",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 813378,
+    "like_count": 180735,
+    "gmv_vnd": 788404283.0,
+    "orders": 5998,
+    "has_yellow_cart": true,
+    "product_name": "Đèn LED Dây Dán Bàn Gaming RGB Nháy Theo Nhạc",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

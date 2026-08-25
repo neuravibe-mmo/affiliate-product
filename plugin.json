@@ -8,7 +8,7 @@
   "mcp": {
     "server": "bin/affiliate-marketplace-mcp",
     "protocol": "stdio",
-    "tools_count": 38
+    "tools_count": 25
   },
   "skills": [
     "skills/afflite-master",
@@ -32,7 +32,8 @@
     "skills/shopee-product",
     "skills/tiktok-search",
     "skills/tiktok-seller",
-    "skills/tiktok-product"
+    "skills/tiktok-product",
+    "skills/verified-koc-videofactory"
   ],
   "dependencies": {
     "python": ">=3.9",

@@ -1,0 +1,62 @@
+[
+  {
+    "niche_key": "Tech",
+    "niche_display_name": "Ngành Hàng Tech (Persona Nam Giới)",
+    "target_persona": "Nam giới yêu thích Tech, lối sống hiện đại, năng động và thực tế",
+    "top_hook_archetypes": "[\"Curiosity-Gap\", \"Problem-Agitate\", \"ASMR-Trigger\", \"Mistake-Warning\"]",
+    "dominant_lighting": "Cinematic Dual-Tone RGB / 4000K Softbox",
+    "dominant_camera_angle": "45° Over-The-Shoulder / Macro Close-Up",
+    "optimal_asl_sec": 1.2,
+    "top_selling_product_types": "[135000000.0, 98000000.0, 168000000.0, 84000000.0, 92000000.0]",
+    "avg_video_duration_sec": 45.0,
+    "updated_at": "2026-08-24 06:01:11"
+  },
+  {
+    "niche_key": "Workspace",
+    "niche_display_name": "Ngành Hàng Workspace (Persona Nam Giới)",
+    "target_persona": "Nam giới yêu thích Workspace, lối sống hiện đại, năng động và thực tế",
+    "top_hook_archetypes": "[\"Curiosity-Gap\", \"Problem-Agitate\", \"ASMR-Trigger\", \"Mistake-Warning\"]",
+    "dominant_lighting": "Cinematic Dual-Tone RGB / 4000K Softbox",
+    "dominant_camera_angle": "45° Over-The-Shoulder / Macro Close-Up",
+    "optimal_asl_sec": 1.2,
+    "top_selling_product_types": "[162000000.0, 105000000.0, 198000000.0, 78000000.0, 255000000.0]",
+    "avg_video_duration_sec": 45.0,
+    "updated_at": "2026-08-24 06:01:13"
+  },
+  {
+    "niche_key": "SmartHome",
+    "niche_display_name": "Ngành Hàng SmartHome (Persona Nam Giới)",
+    "target_persona": "Nam giới yêu thích SmartHome, lối sống hiện đại, năng động và thực tế",
+    "top_hook_archetypes": "[\"Curiosity-Gap\", \"Problem-Agitate\", \"ASMR-Trigger\", \"Mistake-Warning\"]",
+    "dominant_lighting": "Cinematic Dual-Tone RGB / 4000K Softbox",
+    "dominant_camera_angle": "45° Over-The-Shoulder / Macro Close-Up",
+    "optimal_asl_sec": 1.2,
+    "top_selling_product_types": "[210000000.0, 340000000.0, 145000000.0, 172000000.0, 98000000.0]",
+    "avg_video_duration_sec": 45.0,
+    "updated_at": "2026-08-24 06:01:15"
+  },
+  {
+    "niche_key": "Cleaning",
+    "niche_display_name": "Ngành Hàng Cleaning (Persona Nam Giới)",
+    "target_persona": "Nam giới yêu thích Cleaning, lối sống hiện đại, năng động và thực tế",
+    "top_hook_archetypes": "[\"Curiosity-Gap\", \"Problem-Agitate\", \"ASMR-Trigger\", \"Mistake-Warning\"]",
+    "dominant_lighting": "Cinematic Dual-Tone RGB / 4000K Softbox",
+    "dominant_camera_angle": "45° Over-The-Shoulder / Macro Close-Up",
+    "optimal_asl_sec": 1.2,
+    "top_selling_product_types": "[225000000.0, 122000000.0, 189000000.0, 56000000.0, 142000000.0]",
+    "avg_video_duration_sec": 45.0,
+    "updated_at": "2026-08-24 06:01:17"
+  },
+  {
+    "niche_key": "FoodBeverage",
+    "niche_display_name": "Ngành Hàng FoodBeverage (Persona Nam Giới)",
+    "target_persona": "Nam giới yêu thích FoodBeverage, lối sống hiện đại, năng động và thực tế",
+    "top_hook_archetypes": "[\"Curiosity-Gap\", \"Problem-Agitate\", \"ASMR-Trigger\", \"Mistake-Warning\"]",
+    "dominant_lighting": "Cinematic Dual-Tone RGB / 4000K Softbox",
+    "dominant_camera_angle": "45° Over-The-Shoulder / Macro Close-Up",
+    "optimal_asl_sec": 1.2,
+    "top_selling_product_types": "[172000000.0, 151000000.0, 116000000.0, 95000000.0, 69000000.0]",
+    "avg_video_duration_sec": 45.0,
+    "updated_at": "2026-08-24 06:01:19"
+  }
+]

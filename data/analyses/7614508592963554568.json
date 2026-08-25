@@ -1,0 +1,83 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7614508592963554568",
+  "hook_archetype": "1_touch_lazy_lifehack",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "Khung cảnh chảo sốt phô mai Tanzy vàng ươm bốc khói ngập xúc xích và bắp ngọt kéo sợi phô mai béo ngậy: 'Làm món này chỉ 1 phút 30 giây'.",
+      "evidence": [
+        "keyframe:hook_0.5s",
+        "transcript:0.0-10.0"
+      ]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Nguyên liệu đơn giản chỉ gồm xúc xích, ngô ngọt, bánh mì và túi sốt phô mai tiện lợi pha sẵn.",
+      "evidence": [
+        "keyframe:text_1.5s",
+        "transcript:0.0-10.0"
+      ]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 15.0,
+      "observation": "Thao tác đổ sốt phô mai đóng gói sẵn vào chảo đã xào chín ngô và xúc xích, tiết kiệm 30-60 phút tự nấu sốt cầu kỳ.",
+      "evidence": [
+        "keyframe:hook_climax_3.0s",
+        "transcript:10.0-25.0"
+      ]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 15.0,
+      "end_sec": 35.0,
+      "observation": "Đánh vào nỗi ngại nấu nướng cầu kỳ của người bận rộn: Bình thường làm sốt phô mai phải đun bơ, bột mì, sữa tươi mất rất nhiều thời gian.",
+      "evidence": [
+        "keyframe:problem_25pct",
+        "transcript:25.0-45.0"
+      ]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 35.0,
+      "end_sec": 65.0,
+      "observation": "Ứng dụng đa năng của gói sốt 500g: Phết bánh mì nướng, chấm đồ nướng BBQ, phết hàu nướng hoặc ăn cùng đồ chiên rán.",
+      "evidence": [
+        "keyframe:solution_55pct",
+        "transcript:45.0-75.0"
+      ]
+    },
+    {
+      "role": "cta",
+      "start_sec": 65.0,
+      "end_sec": 92.0,
+      "observation": "Thưởng thức đĩa ngô xúc xích sốt phô mai béo ngậy thơm ngon, không có hành động trỏ góc dưới; CTA ghi not_observed.",
+      "evidence": [
+        "keyframe:cta",
+        "transcript:75.0-92.0"
+      ]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 4000,
+    "fill_light_kelvin": 3800,
+    "rim_rgb": "#FFF8E1",
+    "confidence": 0.4,
+    "evidence_keyframes": [
+      "hook_0.5s",
+      "solution_55pct",
+      "cta"
+    ]
+  },
+  "mermaid_diagram": "graph LR\n  A[Kitchen ambient light ~4000K] --> P[Pan with cheese sauce]\n  F[Countertop bounce ~3800K] --> P\n  R[Warm cheese glow #FFF8E1] -.-> P",
+  "analyst_notes": "Format nấu ăn nhanh 1-chạm (Quick Kitchen Lifehack) tiện lợi cho người độc thân/bận rộn. Toàn bộ transcript giữ nguyên từ Whisper model."
+}

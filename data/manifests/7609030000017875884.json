@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7609030000017875884",
+  "canonical_url": "https://www.tiktok.com/@cleantok_vietnam/video/7609030000017875884",
+  "caption_original": "Viên Tẩy Vết Bẩn Quần Áo Trắng Sáng đỉnh chóp #cleantok_vietnam #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7609030000017875884.mp4",
+  "mp4_sha256": "536c2097ac55619cbebe99460bea4787b6f23d9f6525d662f18943be8b4bb8a8",
+  "creator": {
+    "handle": "cleantok_vietnam",
+    "profile_url": "https://www.tiktok.com/@cleantok_vietnam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1616091,
+    "like_count": 93903,
+    "gmv_vnd": 466374923.0,
+    "orders": 2156,
+    "has_yellow_cart": true,
+    "product_name": "Viên Tẩy Vết Bẩn Quần Áo Trắng Sáng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

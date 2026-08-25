@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7612030000017875879",
+  "canonical_url": "https://www.tiktok.com/@cuoc_song_tien_ich/video/7612030000017875879",
+  "caption_original": "Túi Hút Chân Không Quần Áo Chăn Màn đỉnh chóp #cuoc_song_tien_ich #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7612030000017875879.mp4",
+  "creator": {
+    "handle": "cuoc_song_tien_ich",
+    "profile_url": "https://www.tiktok.com/@cuoc_song_tien_ich",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6857352,
+    "like_count": 87576,
+    "gmv_vnd": 839091034.0,
+    "orders": 15566,
+    "has_yellow_cart": true,
+    "product_name": "Túi Hút Chân Không Quần Áo Chăn Màn",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "49e9864ee83579af46e697bebeea81a8bf5896e10681e09e056573f72e3b83a7"
+}

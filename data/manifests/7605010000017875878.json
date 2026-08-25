@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7605010000017875878",
+  "canonical_url": "https://www.tiktok.com/@an_cung_ong_hoang/video/7605010000017875878",
+  "caption_original": "Bánh Tráng Cuộn Sốt Bơ Béo Ngậy đỉnh chóp #an_cung_ong_hoang #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7605010000017875878.mp4",
+  "creator": {
+    "handle": "an_cung_ong_hoang",
+    "profile_url": "https://www.tiktok.com/@an_cung_ong_hoang",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1225963,
+    "like_count": 104027,
+    "gmv_vnd": 770214425.0,
+    "orders": 10823,
+    "has_yellow_cart": true,
+    "product_name": "Bánh Tráng Cuộn Sốt Bơ Béo Ngậy",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d114b7f2ca7cceacc1351f179f71a1d6f0c6ed021762a2a68ff0590b58a5bf3b"
+}

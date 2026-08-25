@@ -1,0 +1,55 @@
+{
+  "voice_profile": "OmniVoice_VN_South_Female_Warm_Energy",
+  "speaking_rate": 1.15,
+  "pitch": "+0Hz",
+  "segments": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 5.0,
+      "text_vietnamese": "Bạn vẫn đang chịu đựng mùi nước tẩy nồng nặc và còng lưng chà bồn cầu mỗi tuần?",
+      "subtitle": "❌ DỪNG NGAY CÁCH CỌ RỬA CŨ MỆT MỎI!",
+      "sfx": "battle_alert"
+    },
+    {
+      "scene": 2,
+      "start": 5.0,
+      "end": 10.0,
+      "text_vietnamese": "Đổi ngay sang chai xịt bọt tuyết OKCMENG: bọt bám chặt trên thành đứng, tự ăn mòn vết bẩn 100%.",
+      "subtitle": "🔬 CÔNG NGHỆ BỌT BÁM ĐỨNG CHUYÊN DỤNG",
+      "sfx": "satisfying_chemical_reaction"
+    },
+    {
+      "scene": 3,
+      "start": 10.0,
+      "end": 15.5,
+      "text_vietnamese": "Vách kính tắm xỉn màu mấy năm chỉ cần gạt một đường là trong veo thấy rõ cả phòng tắm!",
+      "subtitle": "🪞 GẠT 1 ĐƯỜNG LÀ TRONG VEO NHƯ PHA LÊ",
+      "sfx": "crystal_squeak"
+    },
+    {
+      "scene": 4,
+      "start": 15.5,
+      "end": 20.5,
+      "text_vietnamese": "Vòi Inox rỉ sét xịt vào là sáng choang soi gương được luôn, không hề ăn mòn lớp mạ.",
+      "subtitle": "🚿 VÒI SEN INOX SÁNG BÓNG NHƯ GƯƠNG",
+      "sfx": "shine_ding"
+    },
+    {
+      "scene": 5,
+      "start": 20.5,
+      "end": 25.0,
+      "text_vietnamese": "Mùi hương thanh mát dịu nhẹ, nhà có trẻ nhỏ hay người lớn tuổi đều an tâm tuyệt đối.",
+      "subtitle": "🌿 HƯƠNG DỊU AN TOÀN CHO CẢ GIA ĐÌNH",
+      "sfx": "zen_fresh_breeze"
+    },
+    {
+      "scene": 6,
+      "start": 25.0,
+      "end": 30.0,
+      "text_vietnamese": "Combo 2 chai đang trợ giá cực sâu, bấm ngay góc trái để nhận ưu đãi hôm nay!",
+      "subtitle": "🛒 GIÁ TRỢ GIÁ TỐT NHẤT 👉 NHẤP VÀO GIỎ HÀNG",
+      "sfx": "click_buy_bell"
+    }
+  ]
+}

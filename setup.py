@@ -14,6 +14,7 @@ setup(
     packages=find_packages(include=["afflite*", "shopee_research*", "tiktok_research*", "scripts*"]),
     entry_points={
         "console_scripts": [
+            "affiliate = afflite.cli:main",
             "afflite = afflite.cli:main",
             "affiliate-marketplace-mcp = afflite.mcp_server:main",
             "shopee-cli = shopee_cli:main",

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7605110000017875882",
+  "canonical_url": "https://www.tiktok.com/@an_cung_ong_hoang/video/7605110000017875882",
+  "caption_original": "Bánh Tráng Nướng Mắm Ruốc đỉnh chóp #an_cung_ong_hoang #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7605110000017875882.mp4",
+  "mp4_sha256": "bde23a4d60067ae0f3f8cf7e604c9d7937e88804e0ce9b30748d204120799b6b",
+  "creator": {
+    "handle": "an_cung_ong_hoang",
+    "profile_url": "https://www.tiktok.com/@an_cung_ong_hoang",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6363289,
+    "like_count": 35104,
+    "gmv_vnd": 490822815.0,
+    "orders": 1622,
+    "has_yellow_cart": true,
+    "product_name": "Bánh Tráng Nướng Mắm Ruốc",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

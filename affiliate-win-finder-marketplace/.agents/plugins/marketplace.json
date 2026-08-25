@@ -1,0 +1,20 @@
+{
+  "name": "affiliate-win-finder-local",
+  "interface": {
+    "displayName": "Affiliate Win Finder Local"
+  },
+  "plugins": [
+    {
+      "name": "affiliate-win-finder",
+      "source": {
+        "source": "local",
+        "path": "./plugins/affiliate-win-finder"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

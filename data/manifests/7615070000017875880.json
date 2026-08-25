@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7615070000017875880",
+  "canonical_url": "https://www.tiktok.com/@chubereview/video/7615070000017875880",
+  "caption_original": "Máy Bắt Ruồi Tự Động Xoay Đĩa Thức Ăn đỉnh chóp #chubereview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7615070000017875880.mp4",
+  "creator": {
+    "handle": "chubereview",
+    "profile_url": "https://www.tiktok.com/@chubereview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4078168,
+    "like_count": 162238,
+    "gmv_vnd": 540570283.0,
+    "orders": 2787,
+    "has_yellow_cart": true,
+    "product_name": "Máy Bắt Ruồi Tự Động Xoay Đĩa Thức Ăn",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a"
+}

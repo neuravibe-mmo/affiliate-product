@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614080000017875887",
+  "canonical_url": "https://www.tiktok.com/@onggiaoreview/video/7614080000017875887",
+  "caption_original": "Kính Lúp Phóng Đại Màn Hình Điện Thoại đỉnh chóp #onggiaoreview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7614080000017875887.mp4",
+  "mp4_sha256": "9ff1b2e6060857cfa6a907ff11291068caeb41de92c43e09a74c0f49cf3e132c",
+  "creator": {
+    "handle": "onggiaoreview",
+    "profile_url": "https://www.tiktok.com/@onggiaoreview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6298079,
+    "like_count": 22415,
+    "gmv_vnd": 621620048.0,
+    "orders": 16888,
+    "has_yellow_cart": true,
+    "product_name": "Kính Lúp Phóng Đại Màn Hình Điện Thoại",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

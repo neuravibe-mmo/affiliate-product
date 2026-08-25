@@ -93,3 +93,15 @@ afflite validate "1736384311671555227"
 * `fastmoss_affiliate_viability`: Chứa tỷ lệ shop tự bán, tỷ lệ tập trung Top KOC, số KOC ra đơn.
 * `fastmoss_sku_analytics`: Chứa chi tiết mẫu mã, giá bán, kho hàng, % đóng góp doanh số.
 * `fastmoss_related_graph`: Chứa đồ thị sản phẩm liên quan kèm điểm tương quan %.
+
+---
+
+## 🔗 6. Nguyên Tắc Bắt Buộc: Xác Minh Link Video Thật (Anti-Fake Link & Verification Gate)
+
+1. **BẮT BUỘC KÈM LINK VIDEO THẬT ĐỂ DOUBLE-CHECK**:
+   - Mọi video benchmark trích xuất từ FastMoss/TikTok phải trả về URL video gốc có thể click được (`https://www.tiktok.com/@{handle}/video/{video_id}` hoặc link FastMoss canonical).
+2. **TỰ ĐỘNG KIỂM TRA ĐỘ TỒN TẠI TRƯỚC KHI TRẢ VỀ (PROACTIVE LINK VERIFICATION)**:
+   - Hệ thống/Agent phải chủ động kiểm tra trạng thái HTTP 200 / Video ID 19 chữ số trong cơ sở dữ liệu `fastmoss_products.db` hoặc từ Active Chrome Tab DOM.
+   - Nếu video bị gỡ (404), ẩn (private) hoặc khóa: Phải ghi rõ trạng thái `[Video đã ẩn/xóa/private - ID: {id}]`.
+3. **NGHIÊM CẤM TỰ BỊA LINK ẢO (ZERO-FAKE LINK POLICY)**:
+   - Tuyệt đối không sinh ra URL giả định dạng ngẫu nhiên. Nếu chưa có link video thật được xác minh, phải nêu rõ: *"Chưa có link video trực tiếp được xác thực; chỉ có phân tích dựa trên dữ liệu ngành/tổng hợp từ sản phẩm"*.

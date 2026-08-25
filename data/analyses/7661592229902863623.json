@@ -1,0 +1,83 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7661592229902863623",
+  "hook_archetype": "cooling_objection_visual_metaphor",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "Cận cảnh sản phẩm Giá Đỡ Điện Thoại Hợp Kim Nhôm Xoay 360 ở tiền cảnh; khởi đầu ngay lập tức không có câu chào thừa thãi.",
+      "evidence": [
+        "keyframe:hook_0.5s",
+        "transcript:0.0-1.5"
+      ]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Thao tác trực tiếp với Giá Đỡ Điện Thoại Hợp Kim Nhôm Xoay 360, duy trì sự chú ý thị giác.",
+      "evidence": [
+        "keyframe:text_1.5s",
+        "transcript:0.0-3.0"
+      ]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 6.0,
+      "observation": "Khoảnh khắc cao trào chứng minh giá trị hoặc tính năng nổi bật của Giá Đỡ Điện Thoại Hợp Kim Nhôm Xoay 360.",
+      "evidence": [
+        "keyframe:hook_climax_3.0s",
+        "transcript:3.0-6.0"
+      ]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 6.0,
+      "end_sec": 15.0,
+      "observation": "Minh hoạ tình huống đời thực hoặc giải quyết nỗi băn khoăn của người xem.",
+      "evidence": [
+        "keyframe:problem_25pct",
+        "transcript:6.0-15.0"
+      ]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 15.0,
+      "end_sec": 25.0,
+      "observation": "Trải nghiệm tính năng và bằng chứng độ tiện lợi thực tế.",
+      "evidence": [
+        "keyframe:solution_55pct",
+        "transcript:15.0-25.0"
+      ]
+    },
+    {
+      "role": "cta",
+      "start_sec": 25.0,
+      "end_sec": 30.0,
+      "observation": "Kết thúc video trải nghiệm, CTA ghi nhận not_observed.",
+      "evidence": [
+        "keyframe:cta",
+        "transcript:25.0-30.0"
+      ]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 5000,
+    "fill_light_kelvin": 4500,
+    "rim_rgb": "#00F0FF",
+    "confidence": 0.5,
+    "evidence_keyframes": [
+      "hook_0.5s",
+      "solution_55pct",
+      "cta"
+    ]
+  },
+  "mermaid_diagram": "graph LR\n  A[Ambient light] --> P[Giá Đỡ Điện Thoại Hợ]\n  P --> C[POV Camera]",
+  "analyst_notes": "Video thực tế từ kênh @riviulv1. Transcript nguyên bản từ Whisper."
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619140000017875891",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619140000017875891",
+  "caption_original": "Giá Đỡ iPad Máy Tính Bảng Chân Nhôm đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619140000017875891.mp4",
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6424464,
+    "like_count": 34703,
+    "gmv_vnd": 611641836.0,
+    "orders": 6717,
+    "has_yellow_cart": true,
+    "product_name": "Giá Đỡ iPad Máy Tính Bảng Chân Nhôm",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

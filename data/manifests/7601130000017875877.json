@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7601130000017875877",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7601130000017875877",
+  "caption_original": "Trà Đào Túi Lọc Hòa Tan đỉnh chóp #him_zhen9 #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7601130000017875877.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5493259,
+    "like_count": 153187,
+    "gmv_vnd": 629261622.0,
+    "orders": 2251,
+    "has_yellow_cart": true,
+    "product_name": "Trà Đào Túi Lọc Hòa Tan",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d1a8d0d435782d3dccd619137102537da5349b528ffa4fc2c361b6e9cc1b5f15"
+}

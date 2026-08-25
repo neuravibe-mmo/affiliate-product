@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619090000017875890",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619090000017875890",
+  "caption_original": "Hub Chuyển Đổi Type-C 6in1 Cho Macbook đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619090000017875890.mp4",
+  "mp4_sha256": "1daee54b4ab5c0083350f426a9578c00ae432db9e73aa05a08224d7acfe25859",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2072037,
+    "like_count": 192618,
+    "gmv_vnd": 748102829.0,
+    "orders": 6138,
+    "has_yellow_cart": true,
+    "product_name": "Hub Chuyển Đổi Type-C 6in1 Cho Macbook",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

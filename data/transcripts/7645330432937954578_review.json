@@ -1,0 +1,18 @@
+{
+  "schema_version": "verified-transcript-review@1",
+  "provenance_type": "MANUAL_SEMANTIC_REVIEW",
+  "video_id": "7645330432937954578",
+  "reviewed_at": "2026-08-24T18:56:04+07:00",
+  "model": "mlx-community/whisper-large-v3-turbo",
+  "policy": "Chỉ đánh dấu đoạn nghi sai; không sửa hoặc tự điền từ chưa nghe đối chứng.",
+  "flags": [
+    {
+      "segment_index": 0,
+      "reason": "Cụm 'sạc nhanh tầng 30W' có dấu hiệu nhận dạng sai một từ; số 30W và giá được đối chiếu bằng overlay nhưng raw text vẫn giữ nguyên."
+    },
+    {
+      "segment_index": 3,
+      "reason": "Tên công nghệ 'IORI' chưa đối chiếu được với hình hoặc nguồn spec; không dùng làm claim sản phẩm."
+    }
+  ]
+}

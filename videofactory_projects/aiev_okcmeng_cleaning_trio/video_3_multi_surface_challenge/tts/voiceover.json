@@ -1,0 +1,55 @@
+{
+  "voice_profile": "OmniVoice_VN_South_Female_Warm_Energy",
+  "speaking_rate": 1.15,
+  "pitch": "+0Hz",
+  "segments": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 4.5,
+      "text_vietnamese": "Thử thách dọn sạch bóng cả nhà tắm trong đúng 5 phút chỉ với DUY NHẤT một chai xịt này!",
+      "subtitle": "⚡ THỬ THÁCH DỌN SẠCH NHÀ TẮM 5 PHÚT!",
+      "sfx": "countdown_tick_energetic"
+    },
+    {
+      "scene": 2,
+      "start": 4.5,
+      "end": 10.0,
+      "text_vietnamese": "Khu vực 1: Bồn cầu ố vàng - xịt bọt tuyết 30 giây rồi xả nước, trắng tinh tươm không tì vết!",
+      "subtitle": "1️⃣ BỒN CẦU Ố VÀNG ➔ TRẮNG SẠCH 30S",
+      "sfx": "whoosh_success"
+    },
+    {
+      "scene": 3,
+      "start": 10.0,
+      "end": 15.5,
+      "text_vietnamese": "Khu vực 2: Vách kính tắm đóng cặn vôi lâu năm - lau nhẹ một lượt là trong vắt như không có kính!",
+      "subtitle": "2️⃣ VÁCH KÍNH CẶN VÔI ➔ TRONG SUỐT PHA LÊ",
+      "sfx": "shine_magic_chime"
+    },
+    {
+      "scene": 4,
+      "start": 15.5,
+      "end": 21.0,
+      "text_vietnamese": "Khu vực 3: Sen vòi Inox và sàn gạch ố mốc - phủ bọt xả nước là bóng loáng soi gương được luôn!",
+      "subtitle": "3️⃣ SEN VÒI INOX ➔ BÓNG LOÁNG SOI GƯƠNG",
+      "sfx": "water_splash_bright"
+    },
+    {
+      "scene": 5,
+      "start": 21.0,
+      "end": 26.0,
+      "text_vietnamese": "Khỏi cần mua 4 5 loại chai lọ lỉnh kỉnh tốn kém, 1 chai OKCMENG là giải quyết tất cả.",
+      "subtitle": "💡 1 CHAI THAY THẾ 5 LOẠI TẨY RỬA KHÁC",
+      "sfx": "success_tada"
+    },
+    {
+      "scene": 6,
+      "start": 26.0,
+      "end": 31.0,
+      "text_vietnamese": "Mua combo 2 chai nhận ngay quà tặng và freeship tận nhà, bấm giỏ hàng đặt ngay nhé!",
+      "subtitle": "🔥 FREESHIP + QUÀ TẶNG 👉 ĐẶT NGAY TẠI GIỎ HÀNG",
+      "sfx": "urgent_bell_call"
+    }
+  ]
+}

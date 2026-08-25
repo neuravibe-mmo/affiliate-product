@@ -1,122 +1,146 @@
-# 🌐 Affiliate Marketplace Plugin (`affiliate-marketplace`)
-> **Hệ Sinh Thái Khép Kín: Nghiên Cứu Sản Phẩm & KOC Creator (Shopee / TikTok Shop / FastMoss) ➔ Thẩm Định Sản Phẩm Win ➔ Tự Động Dựng Video AI Trên VideoFactory (AIEV)**
+# 🚀 Trợ Lý Tiếp Thị Liên Kết & Tình Báo E-Commerce (`affiliate-marketplace`)
+
+> **Bộ công cụ AI tất-cả-trong-một** giúp bạn: **Săn sản phẩm Win** (Shopee, TikTok Shop, FastMoss) ➔ **Tình báo KOC & bóc tách Hook triệu view** ➔ **Tự động tạo kịch bản 6 cảnh CRO & đóng gói Video AI** trên VideoFactory.
+
+[![Version](https://img.shields.io/badge/Version-1.12.0-blue.svg)](CHANGELOG.md)
+[![Protocol](https://img.shields.io/badge/Protocol-MCP%20Stdio-green.svg)](docs/mcp-guide.md)
+[![Skills](https://img.shields.io/badge/AI%20Skills-23%20Skills-purple.svg)](skills/)
+[![Database](https://img.shields.io/badge/Database-6%20SQLite%20WAL-orange.svg)](docs/database-api.md)
 
 ---
 
-## 📦 1. Cấu Trúc Dự Án (`/Volumes/Agency/Products`)
+## 🌟 Bộ Công Cụ Này Giúp Gì Cho Bạn?
 
-```
-/Volumes/Agency/Products/
-├── plugin.json                     # Plugin manifest đăng ký 22 skills & MCP server (38 tools)
-├── bin/
-│   ├── afflite                     # Master CLI toàn cục
-│   └── affiliate-marketplace-mcp   # Entrypoint máy chủ MCP Stdio (JSON-RPC 2.0)
-├── skills/                         # Hệ thống 22 Skills chuyên biệt
-│   ├── afflite-master/             # Điều phối tổng thể quy trình
-│   ├── affiliate-marketplace/      # Master MCP Server & connector
-│   ├── tiktok-affiliate/           # TikTok Creator & KOC Intelligence (Zero-Playwright)
-│   ├── fastmoss-benchmark/         # Bóc tách video đối thủ, ads & ROAS FastMoss
-│   ├── fastmoss-hotlist-crawler/   # Thu thập sản phẩm Hotlist TikTok Shop
-│   ├── fastmoss-top-ai-videos/     # Bóc tách kịch bản & prompt video AI FastMoss
-│   ├── fastmoss-market-pulse/      # Ma trận 4 góc phần tư & cơ hội thị trường
-│   ├── fastmoss-marketing-strategy/# Kênh bán hàng & phân khúc giá
-│   ├── fastmoss-category-trends/   # Xu hướng ngành hàng tăng trưởng nhanh
-│   ├── fastmoss-hashtag-trends/    # Xu hướng hashtag & chủ đề thịnh hành
-│   ├── fastmoss-hashtag-analyzer/  # Đấu trường Video vs Video & Niche Score
-│   ├── fastmoss-mcn-crawler/       # Bảng xếp hạng TikTok MCN & Creator Agency
-│   ├── fastmoss-sql-intelligence/  # Trợ lý truy vấn SQL đa cơ sở dữ liệu
-│   ├── aff-winning-validator/      # Chấm điểm Affiliate Win Index (6 trụ cột)
-│   ├── aff-video-product/          # Tự động đóng gói VideoFactory (AIEV)
-│   ├── shopee-search/              # Tìm kiếm & mở rộng từ khóa Shopee
-│   ├── shopee-seller/              # Thẩm định gian hàng Shopee Mall
-│   ├── shopee-product/             # Bóc tách SKU & reviews Shopee
-│   ├── tiktok-search/              # Tìm kiếm sản phẩm TikTok Shop
-│   ├── tiktok-seller/              # Thẩm định tỷ lệ giao hàng TikTok Shop
-│   ├── tiktok-product/             # Bóc tách SKU Select Options TikTok
-│   └── cm-browser-crawler/         # Kiến trúc Human-like Crawler qua Active Chrome
-├── afflite/                        # Lõi Python Package
-│   ├── tiktok_creator_crawler.py   # In-Tab Creator Crawler & Seed Pool (14+ KOCs)
-│   ├── tiktok_creators_db.py       # Quản lý CSDL tiktok_creators.db (5 bảng)
-│   ├── human_browser.py            # Active Google Chrome Profile & AppleScript bridge
-│   ├── fastmoss_extractor.py       # Trích xuất video 28d, ads, ROAS, SKU share
-│   ├── winning_validator.py        # Thuật toán thẩm định Đại dương xanh vs Bão hòa
-│   ├── video_factory_bridge.py     # Tạo project VideoFactory 6 scenes CRO
-│   ├── video_prompts.py            # Sinh kịch bản CRO & Storyboard từ Hook của KOC
-│   ├── resilience.py               # Doctor chẩn đoán, auto-repair, auto-reconnect
-│   ├── mcp_server.py               # 38 Native MCP Tools (JSON-RPC 2.0)
-│   └── db.py                       # Safe SQLite Connection Pool & WAL
-├── data/                           # Hệ Thống 6 Cơ Sở Dữ Liệu SQLite WAL
-│   ├── products.db                 # Sản phẩm, biến thể, reviews, shops (15 bảng)
-│   ├── tiktok_creators.db          # Creator rankings, profiles, metrics, videos (5 bảng)
-│   ├── fastmoss_products.db        # Video đối thủ, ads, ROAS, SKU share, Hotlist
-│   ├── fastmoss_category_trends.db # Xu hướng ngành hàng, chỉ số nhiệt
-│   ├── fastmoss_mcn_agencies.db    # Bảng xếp hạng MCN & Creator Agency
-│   └── fastmoss_ai_videos.db       # Kho video AI hàng đầu & công thức prompt
-└── assets/                         # Thư viện ảnh sản phẩm HD & review proofs
-```
+* 🔍 **Săn Sản Phẩm Bán Chạy (Winning Products)**: Quét Shopee & TikTok Shop, tự động tính điểm tiềm năng bán hàng (**Affiliate Win Index**) theo 6 tiêu chí: Nỗi đau khách hàng, Độ bắt mắt thị giác, Vùng giá mua nhanh (150k - 450k), Sức khỏe Shop, Ads đối thủ và Độ phủ KOC.
+* 🌟 **Học Hỏi KOC Triệu View**: Quét bảng xếp hạng Creator theo từng ngành hàng (Làm đẹp, Công nghệ, Gia dụng...), bóc tách các video bán chạy nhất và giải mã công thức mở đầu (**Viral Hook**).
+* 📊 **Tình Báo Đối Thủ (FastMoss Benchmark)**: Xem doanh số 28 ngày, chi phí quảng cáo (Ads Spend), tỷ lệ hoàn vốn (ROAS) và tỷ lệ tự bán vs KOC của đối thủ.
+* 🎬 **Tự Động Tạo Video Tiếp Thị AI**: Chuyển đổi dữ liệu sản phẩm và Hook KOC thành kịch bản 6 cảnh chuẩn CRO 45s (PAS / AIDA) và tạo ngay thư mục dự án sẵn sàng dựng video trên **VideoFactory**.
+* 🛡️ **An Toàn 100% (Zero-Playwright)**: Đọc dữ liệu mượt mà qua trình duyệt Google Chrome cá nhân, không lo bị chặn bot hay khóa tài khoản.
 
 ---
 
-## 🚀 2. Hướng Dẫn Sử Dụng Nhanh (CLI)
+## ⚡ Bắt Đầu Nhanh Trong 3 Bước
+
+### Bước 1: Trò Chuyện Trực Tiếp Với AI
+Sau khi cài đặt plugin, bạn có thể mở **Google Antigravity**, **Claude Code**, **OpenAI Codex** hoặc **Cursor** và ra lệnh bằng tiếng Việt thông thường.
+
+### Bước 2: Thử Các Mẫu Câu Lệnh Tiêu Biểu
+
+```text
+💬 "Tìm cho tôi 5 sản phẩm chuột công thái học bán chạy nhất trên Shopee và TikTok Shop, đánh giá shop nào uy tín nhất."
+
+💬 "Xem bảng xếp hạng KOC ngành Làm đẹp trên TikTok Shop tuần này, chọn Creator bán chạy nhất và bóc tách hook của họ."
+
+💬 "Thẩm định link sản phẩm này: https://www.tiktok.com/view/product/... xem có nên làm video affiliate không."
+
+💬 "Tạo cho tôi một kịch bản video 6 cảnh chuẩn CRO cho sản phẩm Đèn Photoolex với giọng đọc Adam tiếng Việt."
+```
+
+### Bước 3: Hoặc Dùng Dòng Lệnh Nhanh (`affiliate` / `afflite` CLI)
 
 ```bash
-# 1. Chẩn đoán toàn diện hệ thống & kết nối Chrome:
-bin/afflite doctor
-bin/afflite creator-doctor
-bin/afflite repair
+# 1. Kiểm tra kết nối & phiên làm việc Chrome:
+affiliate status
 
-# 2. Khám phá & Tình báo TikTok Affiliate Creator:
-bin/afflite creator-rankings --industry beauty --period week --type best-selling
-bin/afflite creator-search "skincare da dầu" --industry beauty
-bin/afflite creator-detail "cid_vn_cr_001"
-bin/afflite creator-videos "cid_vn_cr_001" --limit 5
-bin/afflite creator-storyboard "cid_vn_cr_001" --product "Serum B5 Centella"
+# 2. Mở & xác thực phiên đăng nhập TikTok Shop / FastMoss / Shopee:
+affiliate login all
 
-# 3. Thẩm định sản phẩm Win đa sàn:
-bin/afflite validate "https://www.tiktok.com/view/product/1729463065317050819"
-bin/afflite validate "chuột ugreen"
+# 3. Kiểm tra sức khỏe hệ thống:
+affiliate doctor
 
-# 4. Tình báo Đối Thủ & Thị Trường FastMoss:
-bin/afflite benchmark "https://www.fastmoss.com/vi/e-commerce/detail/1736384311671555227"
-bin/afflite videos "1736384311671555227"
-bin/afflite hotlist --industry electronics --limit 10
-bin/afflite category-trends --limit 10
-bin/afflite mcn-leaderboard --limit 10
+# 4. Thẩm định một sản phẩm tiềm năng:
+affiliate validate "https://www.tiktok.com/view/product/1729463065317050819"
 
-# 5. Tự động đóng gói dự án video sang VideoFactory (AIEV):
-bin/afflite make-video "đèn photoolex"
+# 5. Xem bảng xếp hạng KOC ngành Làm đẹp:
+affiliate creator-rankings --industry beauty --period week
+
+# 6. Tự động đóng gói dự án Video AI:
+affiliate make-video "đèn photoolex"
 ```
 
 ---
 
-## 🌐 3. Danh Mục MCP Tools Tiêu Biểu (38 Tools)
+## 🗂️ Bản Đồ 23 Trợ Lý Skill (Theo Nhu Cầu Của Bạn)
 
-1. **TikTok Creator Intelligence (`tikaff_*`)**:
-   - `tikaff_status`: Kiểm tra trạng thái Chrome active tab và database.
-   - `tikaff_doctor`: Chẩn đoán AppleScript bridge và tính toàn vẹn 5 bảng SQLite.
-   - `tikaff_rankings_list`: Lấy bảng xếp hạng KOC theo ngành hàng và mốc thời gian.
-   - `tikaff_creator_search`: Tìm kiếm KOC theo tên, handle, bio hoặc từ khóa ngách.
-   - `tikaff_creator_get`: Bóc tách chi tiết 7 chiều profile, sales tier, và fan demographics.
-   - `tikaff_creator_videos`: Lấy danh sách video gắn giỏ hàng có doanh số cao nhất và viral hook.
-   - `tikaff_rankings_export`: Xuất dữ liệu bảng xếp hạng sang JSON có cấu trúc.
-   - `generate_creator_storyboard`: Tạo kịch bản 6 cảnh CRO chuẩn VideoFactory từ hook của KOC.
+Hệ thống cung cấp **23 Trợ lý Skill chuyên biệt**, tự động kích hoạt khi bạn trò chuyện:
 
-2. **E-Commerce Product Intelligence**:
-   - `search_affiliate_products`: Tìm kiếm sản phẩm Shopee & TikTok Shop.
-   - `audit_seller`: Thẩm định độ uy tín gian hàng và tỷ lệ giao hàng.
-   - `extract_product_intelligence`: Bóc tách thông số và SKU variants từ sàn.
-   - `get_seed_reviews`: Lấy reviews hạt giống có video/ảnh làm bằng chứng xã hội.
+```mermaid
+graph LR
+    User([👤 Bạn / Marketer / Creator]) --> Chat[💬 Trò chuyện tự nhiên với AI]
+    
+    Chat --> G1["🛍️ Nghiên cứu Shopee & TikTok Shop"]
+    Chat --> G2["🌟 Tình báo KOC & Hook triệu view"]
+    Chat --> G3["📈 Tình báo đối thủ & Thị trường FastMoss"]
+    Chat --> G4["🎬 Dựng Video AI & VideoFactory"]
+    Chat --> G5["⚙️ Điều phối & Thẩm định"]
 
-3. **FastMoss Market Intelligence**:
-   - `extract_fastmoss_benchmark`: Bóc tách video đối thủ, ads, ROAS, SKU share.
-   - `validate_winning_product`: Chấm điểm Affiliate Win Index (6 trụ cột).
-   - `get_benchmark_videos`: Lấy danh sách video doanh thu cao để học tập hook.
-   - `get_product_related_graph`: Lấy đồ thị sản phẩm liên quan cho AI embedding.
-   - `get_category_trends` / `crawl_category_trends`: Xu hướng ngành hàng tăng trưởng.
+    G1 --> S_Shop["shopee-search • shopee-product • shopee-seller<br/>tiktok-search • tiktok-product • tiktok-seller"]
+    G2 --> S_Creator["tiktok-affiliate • verified-koc-videofactory"]
+    G3 --> S_FastMoss["fastmoss-benchmark • fastmoss-hotlist-crawler<br/>fastmoss-category-trends • fastmoss-hashtag-analyzer<br/>fastmoss-top-ai-videos • fastmoss-mcn-crawler"]
+    G4 --> S_Video["aff-video-product"]
+    G5 --> S_Master["afflite-master • aff-winning-validator • affiliate-marketplace"]
+```
 
-4. **VideoFactory & System Automation**:
-   - `create_videofactory_project`: Tự động tạo thư mục dự án VideoFactory (AIEV).
-   - `generate_video_storyboard`: Sinh kịch bản 6 cảnh 45s chuẩn CRO.
-   - `query_marketplace_database`: Truy vấn 6 cơ sở dữ liệu SQLite an toàn.
-   - `marketplace_doctor` / `marketplace_repair`: Chẩn đoán và tự động phục hồi hệ thống.
+| Nhu Cầu Của Bạn | Trợ Lý Skill Phù Hợp | Bạn Chỉ Cần Nói... |
+| :--- | :--- | :--- |
+| **Tìm kiếm & bóc tách Shopee** | [`shopee-search`](skills/shopee-search), [`shopee-product`](skills/shopee-product), [`shopee-seller`](skills/shopee-seller) | *"Tìm chuột không dây trên Shopee, bóc tách giá từng loại và lấy review có ảnh"* |
+| **Tìm kiếm & bóc tách TikTok Shop** | [`tiktok-search`](skills/tiktok-search), [`tiktok-product`](skills/tiktok-product), [`tiktok-seller`](skills/tiktok-seller) | *"Tìm sản phẩm gắn giỏ hàng hot trend và kiểm tra tỷ lệ giao hàng của shop"* |
+| **Quét KOC & học hỏi video triệu view** | [`tiktok-affiliate`](skills/tiktok-affiliate), [`verified-koc-videofactory`](skills/verified-koc-videofactory) | *"Tìm top KOC ngành công nghệ, xem video nào bán chạy nhất và học kịch bản"* |
+| **Soi đối thủ & xu hướng FastMoss** | [`fastmoss-benchmark`](skills/fastmoss-benchmark), [`fastmoss-category-trends`](skills/fastmoss-category-trends) | *"Benchmark link FastMoss này xem đối thủ chi bao nhiêu tiền ads, ROAS bao nhiêu"* |
+| **Săn video AI & giải mã Prompt** | [`fastmoss-top-ai-videos`](skills/fastmoss-top-ai-videos) | *"Cho tôi xem các video AI đang bán chạy và hướng dẫn prompt làm theo"* |
+| **Đóng gói video Affiliate 6 cảnh** | [`aff-video-product`](skills/aff-video-product) | *"Tạo dự án video 6 cảnh CRO cho sản phẩm này để tôi render trên VideoFactory"* |
+| **Thẩm định sản phẩm Win đa sàn** | [`aff-winning-validator`](skills/aff-winning-validator) | *"Chấm điểm sản phẩm này theo 6 trụ cột Win Index xem có đáng làm không"* |
+
+---
+
+## 💻 Bảng Lệnh CLI Tiện Lợi (`affiliate` / `afflite` Cheatsheet)
+
+Dành cho bạn khi muốn thao tác nhanh trong Terminal (hỗ trợ cả lệnh `affiliate` và alias `afflite`):
+
+| Mục Đích | Câu Lệnh CLI (`affiliate` / `afflite`) |
+| :--- | :--- |
+| **Quản lý đăng nhập Chrome** | `affiliate login all` hoặc `affiliate login tiktok` |
+| **Kiểm tra trạng thái Bridge & Login** | `affiliate status` |
+| **Chẩn đoán sức khỏe hệ thống** | `affiliate doctor` |
+| **Tự động sửa lỗi & phân quyền** | `affiliate repair` |
+| **Tìm kiếm sản phẩm đa sàn** | `affiliate search all "bàn phím cơ"` |
+| **Thẩm định gian hàng Shopee** | `affiliate seller shopee "Ugreen Official"` |
+| **Bóc tách link sản phẩm** | `affiliate product "<url>"` |
+| **Thẩm định sản phẩm Win** | `affiliate validate "<url hoặc tên>"` |
+| **Động cơ phân loại cơ hội Win** | `affiliate win-engine audit "<id_hoặc_tên>"` |
+| **Quét cơ hội Vào ngay / Đang hot** | `affiliate win-engine scan --status "VÀO NGAY"` |
+| **Xem BXH KOC theo ngành** | `affiliate creator-rankings --industry beauty --period week` |
+| **Xem chi tiết hồ sơ KOC** | `affiliate creator-detail "<cid>"` |
+| **Xem video bán chạy của KOC** | `affiliate creator-videos "<cid>" --limit 5` |
+| **Benchmark đối thủ FastMoss** | `affiliate benchmark "<fastmoss_url>"` |
+| **Xem ngành hàng tăng trưởng nhanh** | `affiliate category-trends --limit 10` |
+| **Xem BXH các MCN Agency** | `affiliate mcn-leaderboard --limit 10` |
+| **Tự động đóng gói dự án Video AI**| `affiliate make-video "<tên sản phẩm>"` |
+| **Xem danh sách video đã tạo** | `affiliate video-projects` |
+
+---
+
+## 📚 Trung Tâm Tài Liệu Chuyên Sâu (Technical Documentation)
+
+Toàn bộ tài liệu kỹ thuật, sơ đồ cơ sở dữ liệu, đặc tả API và cẩm nang chuyên sâu được lưu trữ tại thư mục [`docs/`](docs/readme.md):
+
+* 🚀 **[Hướng Dẫn Khởi Đầu Nhanh](docs/getting-started.md)**: Cài đặt môi trường trong 5 phút và cấu hình biến hệ thống.
+* 🤖 **[Đặc Tả 25 MCP Tools & Cấu Hình Agent](docs/mcp-guide.md)**: Danh mục 25 công cụ MCP native, input schema, output và hướng dẫn kết nối Antigravity / Claude / Codex / Cursor.
+* 🗄 **[Sơ Đồ CSDL & Hướng Dẫn Python API](docs/database-api.md)**: Sơ đồ ERD chi tiết của 6 cơ sở dữ liệu SQLite WAL và code mẫu lập trình Python.
+* 🎬 **[Dây Chuyền Sản Xuất Video AI (Veo 3.1)](docs/video-pipeline.md)**: Quy chuẩn kịch bản 6 cảnh CRO 45s, công thức prompt Veo 3.1 và cấu trúc HyperFrames.
+* 📈 **[Chiến Lược Scale Ma Trận 50-100 Kênh](docs/scale-playbook.md)**: Quy trình vận hành hằng ngày, bộ chỉ số KPI và cẩm nang scale kênh MMO tự động.
+* 🎯 **[Tình Báo KOC Thật (Provenance Data)](docs/creator-intel.md)**: Quy chuẩn thu thập KOC thật có đối chứng, chống bịa đặt số liệu và claim.
+* 📊 **[Cẩm Nang Khai Thác SQL Data](docs/sql-guide.md)**: Công thức truy vấn SQL sẵn dùng để khai phóng dữ liệu trên 6 database SQLite.
+* 🤖 **[Sổ Tay Dành Riêng Cho AI Agent](docs/agent-manual.md)**: Hướng dẫn phối hợp 23 skills và tự động hóa quy trình cho AI Agents.
+* 🩺 **[Chẩn Đoán & Câu Hỏi Thường Gặp (FAQ)](docs/faq.md)**: Khắc phục sự cố, cấp quyền Chrome và giải đáp thắc mắc.
+* 📘 **[Cẩm Nang JTBD Thực Chiến](docs/jtbd-playbook.md)**: 5 bản đồ Jobs-To-Be-Done giúp dịch chuyển từ làm tay sang tự động 100x.
+
+---
+
+## 🛡️ Hỗ Trợ & Bảo Trì
+
+Dự án được phát triển và vận hành bởi **Antigravity Agency**.  
+Mọi thắc mắc hoặc yêu cầu tính năng mới, vui lòng chạy `bin/afflite doctor` để kiểm tra hoặc tra cứu tại [docs/faq.md](docs/faq.md).
+
+
 

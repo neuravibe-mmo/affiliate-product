@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7602050000017875878",
+  "canonical_url": "https://www.tiktok.com/@bep_nam_chill/video/7602050000017875878",
+  "caption_original": "Bột Chiên Gà Giòn KFC đỉnh chóp #bep_nam_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7602050000017875878.mp4",
+  "creator": {
+    "handle": "bep_nam_chill",
+    "profile_url": "https://www.tiktok.com/@bep_nam_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4180022,
+    "like_count": 62296,
+    "gmv_vnd": 505823460.0,
+    "orders": 8963,
+    "has_yellow_cart": true,
+    "product_name": "Bột Chiên Gà Giòn KFC",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "01551487818a8671834661c9f169782abb41120a5a0349f5b69b483c0dc51c86"
+}

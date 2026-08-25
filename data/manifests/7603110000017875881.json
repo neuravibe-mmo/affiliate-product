@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7603110000017875881",
+  "canonical_url": "https://www.tiktok.com/@anvat_cung_meo/video/7603110000017875881",
+  "caption_original": "Trái Cây Sấy Dẻo Thập Cẩm đỉnh chóp #anvat_cung_meo #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7603110000017875881.mp4",
+  "mp4_sha256": "ad90d97a932fad63c83e3d5853c918ff6a92ffcf3d4076a2bf3d4c433177fc5f",
+  "creator": {
+    "handle": "anvat_cung_meo",
+    "profile_url": "https://www.tiktok.com/@anvat_cung_meo",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1085280,
+    "like_count": 200002,
+    "gmv_vnd": 833132611.0,
+    "orders": 4978,
+    "has_yellow_cart": true,
+    "product_name": "Trái Cây Sấy Dẻo Thập Cẩm",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

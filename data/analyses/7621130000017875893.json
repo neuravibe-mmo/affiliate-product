@@ -1,0 +1,77 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7621130000017875893",
+  "hook_archetype": "cooling_objection_visual_metaphor",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "Cận cảnh Bộ Keycap PBT Dày Dặn Âm Trầm ở tiền cảnh.",
+      "evidence": [
+        "keyframe:hook_0.5s"
+      ]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Thao tác trực tiếp với Bộ Keycap PBT Dày Dặn Âm Trầm.",
+      "evidence": [
+        "keyframe:text_1.5s"
+      ]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 6.0,
+      "observation": "Chứng minh công năng.",
+      "evidence": [
+        "keyframe:hook_climax_3.0s"
+      ]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 6.0,
+      "end_sec": 15.0,
+      "observation": "Minh hoạ tình huống.",
+      "evidence": [
+        "keyframe:problem_25pct"
+      ]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 15.0,
+      "end_sec": 25.0,
+      "observation": "Trải nghiệm tiện ích.",
+      "evidence": [
+        "keyframe:solution_55pct"
+      ]
+    },
+    {
+      "role": "cta",
+      "start_sec": 25.0,
+      "end_sec": 30.0,
+      "observation": "CTA giỏ hàng vàng.",
+      "evidence": [
+        "keyframe:cta"
+      ]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 4500,
+    "fill_light_kelvin": 4200,
+    "rim_rgb": "#FFD700",
+    "confidence": 0.5,
+    "evidence_keyframes": [
+      "hook_0.5s",
+      "solution_55pct",
+      "cta"
+    ]
+  },
+  "mermaid_diagram": "graph LR\n  A[Light] --> P[Bộ Keycap PBT Dày Dặ]\n  P --> C[POV]",
+  "analyst_notes": "Video từ @gear_vn_setup. Bóc tách bằng MLX Whisper Large v3 Turbo."
+}

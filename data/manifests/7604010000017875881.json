@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7604010000017875881",
+  "canonical_url": "https://www.tiktok.com/@tiem_tra_chill/video/7604010000017875881",
+  "caption_original": "Cà Phê Cold Brew Túi Lọc Arabica đỉnh chóp #tiem_tra_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7604010000017875881.mp4",
+  "mp4_sha256": "0f1fa8dfd238a09327ea54a505068cf573f68b669ec15077b3856bba2c00cb4e",
+  "creator": {
+    "handle": "tiem_tra_chill",
+    "profile_url": "https://www.tiktok.com/@tiem_tra_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7869803,
+    "like_count": 199755,
+    "gmv_vnd": 306727887.0,
+    "orders": 2603,
+    "has_yellow_cart": true,
+    "product_name": "Cà Phê Cold Brew Túi Lọc Arabica",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

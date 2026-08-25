@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7603040000017875880",
+  "canonical_url": "https://www.tiktok.com/@anvat_cung_meo/video/7603040000017875880",
+  "caption_original": "Thạch Zai Zai Trái Cây đỉnh chóp #anvat_cung_meo #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7603040000017875880.mp4",
+  "mp4_sha256": "9cb23898d09ca7c665561a4104adbf65ffe968704f7abf62cac1749405b4a1cd",
+  "creator": {
+    "handle": "anvat_cung_meo",
+    "profile_url": "https://www.tiktok.com/@anvat_cung_meo",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8020989,
+    "like_count": 24226,
+    "gmv_vnd": 481385220.0,
+    "orders": 9249,
+    "has_yellow_cart": true,
+    "product_name": "Thạch Zai Zai Trái Cây",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

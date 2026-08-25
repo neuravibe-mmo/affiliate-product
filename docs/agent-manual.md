@@ -50,7 +50,7 @@ graph TD
     end
 
     subgraph TẦNG 7: GIAO TIẾP ĐA TÁC NHÂN (MULTI-AGENT INTERFACE)
-        G2 & G3 --> H1["CLI Entrypoint: bin/afflite"]
+        G2 & G3 --> H1["CLI Entrypoint: bin/affiliate (alias: afflite)"]
         G2 & G3 --> H2["30 MCP Tools (JSON-RPC)"]
         G2 & G3 --> H3["21 Skills (Claude, Codex, Antigravity, Cursor)"]
     end
@@ -318,7 +318,7 @@ Khi một AI Agent nhận nhiệm vụ tạo chiến dịch bán hàng tiếp th
 ## 🧪 CHƯƠNG 7: BẰNG CHỨNG NGHIỆM THU & KIỂM THỬ (100% PASSED)
 
 * **Bộ Kiểm Thử Tự Động (Unit Test Suite)**: **33/33 tests OK** (25 core tests + 8 plugin tests).
-* **Kiểm Tra Sức Khỏe Toàn Diện (`bin/afflite doctor`)**:
+* **Kiểm Tra Sức Khỏe Toàn Diện (`affiliate doctor`)**:
   ```
   Overall Health: ✅ OPTIMAL_HEALTH (5/5 checks passed)
     ✅ [PASS] Native Database Integrity & WAL (products.db) (1.2ms)
@@ -327,7 +327,7 @@ Khi một AI Agent nhận nhiệm vụ tạo chiến dịch bán hàng tiếp th
     ✅ [PASS] Chrome Automation & UI Stream (85.0ms)
     ✅ [PASS] Multi-Agent MCP Registries (1.9ms)
   ```
-* **Báo Cáo Phân Tầng Dữ Liệu (`bin/afflite report`)**:
+* **Báo Cáo Phân Tầng Dữ Liệu (`affiliate report`)**:
   ```
   1. KHO DỮ LIỆU SẢN PHẨM E-COMMERCE GỐC (NATIVE PRODUCTS.DB — ZERO CLUTTER):
      🛒 [TikTokShop] PHOTOOLEX Đèn RGB Mini Nam Châm 360°... (Win: 9.4/10)

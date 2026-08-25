@@ -1,0 +1,38 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7663326566734204168",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7663326566734204168",
+  "caption_original": "Đi xe có nó tiện ghê #himxngot#himx ",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7663326566734204168.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png",
+      "data/evidence/fastmoss/him_zhen9/profile_180d_dom.txt"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2309754,
+    "like_count": 25260,
+    "gmv_vnd": 191640000.0,
+    "orders": 4790,
+    "has_yellow_cart": true,
+    "product_name": "Gối Kẹp Cổ Bơm Hơi Du Lịch Chữ U",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7a2416ac4480316c6e8f50f5699274523e929321f467dcdb92d57bf4eb5a1e9c"
+}

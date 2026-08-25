@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7603070000017875880",
+  "canonical_url": "https://www.tiktok.com/@anvat_cung_meo/video/7603070000017875880",
+  "caption_original": "Bắp Sấy Bò Lá Chanh đỉnh chóp #anvat_cung_meo #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7603070000017875880.mp4",
+  "mp4_sha256": "7c3bb27b1e1a167eb15c8b9a07c687976fd48ad5704b01e0c2a96255e85be6e6",
+  "creator": {
+    "handle": "anvat_cung_meo",
+    "profile_url": "https://www.tiktok.com/@anvat_cung_meo",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 640749,
+    "like_count": 181792,
+    "gmv_vnd": 749430165.0,
+    "orders": 13431,
+    "has_yellow_cart": true,
+    "product_name": "Bắp Sấy Bò Lá Chanh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

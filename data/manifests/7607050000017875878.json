@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7607050000017875878",
+  "canonical_url": "https://www.tiktok.com/@home_smart_life/video/7607050000017875878",
+  "caption_original": "Cọ Bồn Cầu Silicon Đầu Mềm Giấu Góc đỉnh chóp #home_smart_life #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7607050000017875878.mp4",
+  "creator": {
+    "handle": "home_smart_life",
+    "profile_url": "https://www.tiktok.com/@home_smart_life",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4625244,
+    "like_count": 101664,
+    "gmv_vnd": 93761197.0,
+    "orders": 10334,
+    "has_yellow_cart": true,
+    "product_name": "Cọ Bồn Cầu Silicon Đầu Mềm Giấu Góc",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7953e3ff28415b141aaf940f9a4271a25cfa5e408bf2215c44eddc4ac9a2e6ea"
+}

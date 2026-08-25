@@ -1,0 +1,26 @@
+{
+  "schema_version": "verified-transcript-review@1",
+  "provenance_type": "MANUAL_SEMANTIC_REVIEW",
+  "video_id": "7645640232489995527",
+  "reviewed_at": "2026-08-24T18:56:04+07:00",
+  "model": "mlx-community/whisper-large-v3-turbo",
+  "policy": "Chỉ đánh dấu đoạn nghi sai; không sửa hoặc tự điền từ chưa nghe đối chứng.",
+  "flags": [
+    {
+      "segment_index": 1,
+      "reason": "Từ 'em cắp' có dấu hiệu nhận dạng sai; giữ nguyên raw text."
+    },
+    {
+      "segment_index": 2,
+      "reason": "Tên công nghệ 'IOR Ice' chưa đối chiếu được với hình hoặc nguồn spec; không dùng làm claim."
+    },
+    {
+      "segment_index": 3,
+      "reason": "Các cụm 'Bữa có vợ nào' và 'sợi cắp' có dấu hiệu nhận dạng sai từ; giữ nguyên raw text."
+    },
+    {
+      "segment_index": 4,
+      "reason": "Cụm 'trần ái' có dấu hiệu nhận dạng sai từ; giữ nguyên raw text."
+    }
+  ]
+}

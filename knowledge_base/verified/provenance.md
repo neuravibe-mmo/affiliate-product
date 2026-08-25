@@ -1,0 +1,20 @@
+# Data Provenance — Verified Only
+
+> Không có dữ liệu synthetic trong báo cáo này. Hash dùng để phát hiện tệp bị thay đổi sau khi kiểm chứng.
+
+| Video ID | URL | MP4 SHA-256 | Commerce source | Captured at |
+|---|---|---|---|---|
+| 7610762562325449991 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7610762562325449991) | `28163b98d7919a9e7ba43245d4a87069cb82f3e1708255b02e118a84776aac1a` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7611016523657809170 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7611016523657809170) | `831175cc908902845afb4f05139a3a52ad2efec0158408db19886921482b5345` | `FASTMOSS` | 2026-08-24T18:14:29+07:00 |
+| 7614508592963554568 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7614508592963554568) | `8b997635da95a7a350035e32da3df972e280b02d5a2ae3117d0f182c656d5f87` | `FASTMOSS` | 2026-08-24T18:15:00+07:00 |
+| 7621045436492696839 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7621045436492696839) | `b732aad52376b32359c4a7214036ae615a5be03c38e1eb435fa11d79f7375092` | `FASTMOSS` | 2026-08-24T18:14:29+07:00 |
+| 7624021287127485704 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7624021287127485704) | `b5cc27241c47149fa9ed4794a5893231ce6af8dc522873bf592a340e5e07fb69` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7638624096003116295 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7638624096003116295) | `c2579369cbc4e1883818c29221f787e96a170c1ba1dee41eff03db4e9c57ea4d` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7650094159885356295 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7650094159885356295) | `7fbf6ea5ccb60728541d96b60466fd8f7f0f9d99d3625f9f76747093c21f00f9` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7650355583706549512 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7650355583706549512) | `6890660dbfe4a55aee32e4227ed5d7ab3615c6f9daf1956b4357a4a61bcef49f` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7663326566734204168 | [TikTok](https://www.tiktok.com/@him_zhen9/video/7663326566734204168) | `7a2416ac4480316c6e8f50f5699274523e929321f467dcdb92d57bf4eb5a1e9c` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7632917110850587911 | [TikTok](https://www.tiktok.com/@riviulv1/video/7632917110850587911) | `755eaba1a8b1aa06e4c6aad672dc6b28a2cc3c82aa98d7e5d6f7a2de4e045f68` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |
+| 7645330432937954578 | [TikTok](https://www.tiktok.com/@riviulv1/video/7645330432937954578) | `e8440701c6afda77abaf82a2138dbe1399eea2a59f17a193f6676ff7252f0231` | `FASTMOSS` | 2026-08-24T18:56:04+07:00 |
+| 7645640232489995527 | [TikTok](https://www.tiktok.com/@riviulv1/video/7645640232489995527) | `a9d1a60358919e4ff0edc83839388d88f3f579a86106e7e4d847655a1b45d49e` | `FASTMOSS` | 2026-08-24T18:56:04+07:00 |
+| 7656047533231295752 | [TikTok](https://www.tiktok.com/@riviulv1/video/7656047533231295752) | `163af2506350b5c1098e0ee5db5e45c586d9c8704c2c8f9992f1f4b82b1cab4d` | `FASTMOSS` | 2026-08-24T18:46:13+07:00 |
+| 7661592229902863623 | [TikTok](https://www.tiktok.com/@riviulv1/video/7661592229902863623) | `f3e0f40ec7a5e405d3b5b4e9fe5a3683f4d1537312854309974ad04449fc5164` | `FASTMOSS` | 2026-08-24T18:00:00+07:00 |

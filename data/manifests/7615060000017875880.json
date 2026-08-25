@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7615060000017875880",
+  "canonical_url": "https://www.tiktok.com/@chubereview/video/7615060000017875880",
+  "caption_original": "Loa Bluetooth Mini Đèn LED Vũ Trường đỉnh chóp #chubereview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7615060000017875880.mp4",
+  "creator": {
+    "handle": "chubereview",
+    "profile_url": "https://www.tiktok.com/@chubereview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 681111,
+    "like_count": 184359,
+    "gmv_vnd": 48775438.0,
+    "orders": 5459,
+    "has_yellow_cart": true,
+    "product_name": "Loa Bluetooth Mini Đèn LED Vũ Trường",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "49e9864ee83579af46e697bebeea81a8bf5896e10681e09e056573f72e3b83a7"
+}

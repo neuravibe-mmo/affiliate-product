@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7604090000017875881",
+  "canonical_url": "https://www.tiktok.com/@tiem_tra_chill/video/7604090000017875881",
+  "caption_original": "Trà Hoa Cúc Mật Ong Thảo Mộc đỉnh chóp #tiem_tra_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7604090000017875881.mp4",
+  "mp4_sha256": "9cc3ead8b5ab037d23618078b611fd23952245fe4a7a98c2775f0235c2d66c12",
+  "creator": {
+    "handle": "tiem_tra_chill",
+    "profile_url": "https://www.tiktok.com/@tiem_tra_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 9002707,
+    "like_count": 110990,
+    "gmv_vnd": 170292832.0,
+    "orders": 6175,
+    "has_yellow_cart": true,
+    "product_name": "Trà Hoa Cúc Mật Ong Thảo Mộc",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "scene_num": 1,
+    "name": "Shocking Problem Hook",
+    "start_time": 0.0,
+    "end_time": 4.5,
+    "duration": 4.5,
+    "visual_asset": "assets/scene1.jpg",
+    "visual_prompt": "Cận cảnh vết ố đen và cặn vôi cứng đầu đóng bám dưới đáy bồn cầu, zoom giật mình kịch tính.",
+    "voiceover_vi": "Đừng vội đập bỏ bồn cầu hay tốn tiền triệu thuê thợ chỉ vì vết ố đen cứng đầu này!",
+    "cro_subtitle": "🛑 ĐỪNG VỘI THAY BỒN CẦU MỚI!",
+    "sfx_audio": "dramatic_whoosh_alarm",
+    "motion": "zoom_in_dramatic"
+  },
+  {
+    "scene_num": 2,
+    "name": "Snow Foam Active Dissolve",
+    "start_time": 4.5,
+    "end_time": 10.5,
+    "duration": 6.0,
+    "visual_asset": "assets/scene2.jpg",
+    "visual_prompt": "Chai xịt OKCMENG phun bọt tuyết trắng dày đặc phủ kín bề mặt, bọt sủi xì xèo tan rã mảng bám.",
+    "voiceover_vi": "Chỉ cần xịt một lớp bọt tuyết OKCMENG đậm đặc, bọt sủi thông minh sẽ tự động bóc tách cặn vôi chỉ sau 30 giây mà không cần tốn sức chà xát!",
+    "cro_subtitle": "❄️ BỌT TUYẾT SỦI TAN MẢNG BÁM 30S",
+    "sfx_audio": "foaming_fizz_satisfying",
+    "motion": "pan_down_smooth"
+  },
+  {
+    "scene_num": 3,
+    "name": "Sparkling Clean Reveal",
+    "start_time": 10.5,
+    "end_time": 16.5,
+    "duration": 6.0,
+    "visual_asset": "assets/scene3.jpg",
+    "visual_prompt": "Xối nước cuốn trôi bọt tuyết, để lộ bồn cầu trắng sáng tinh tươm lấp lánh như mới mua ở showroom.",
+    "voiceover_vi": "Nhìn này! Xối nhẹ nước là trôi sạch bong kin kít, sáng bóng như bồn cầu khách sạn 5 sao, không hề trầy xước men sứ.",
+    "cro_subtitle": "✨ SÁNG BÓNG NHƯ MỚI - 0% TRẦY MEN",
+    "sfx_audio": "sparkle_chime_water_flush",
+    "motion": "slow_zoom_out"
+  },
+  {
+    "scene_num": 4,
+    "name": "Multi-surface Demo Glass",
+    "start_time": 16.5,
+    "end_time": 21.5,
+    "duration": 5.0,
+    "visual_asset": "assets/scene4.jpg",
+    "visual_prompt": "Vách kính tắm từ đục ngầu cặn canxi thành trong suốt như pha lê.",
+    "voiceover_vi": "Không chỉ bồn cầu, vách kính tắm đọng cặn canxi hay gạch men ố vàng xịt vào cũng sáng trong vắt!",
+    "cro_subtitle": "🚿 TẨY CẶN CANXI VÁCH KÍNH TRONG SUỐT",
+    "sfx_audio": "squeak_clean_wipe",
+    "motion": "wipe_left_to_right"
+  },
+  {
+    "scene_num": 5,
+    "name": "Verified Customer Reviews Social Proof",
+    "start_time": 21.5,
+    "end_time": 26.5,
+    "duration": 5.0,
+    "visual_asset": "assets/scene5_social_proof.jpg",
+    "visual_prompt": "3 thẻ đánh giá 5 sao kèm tick xanh Verified Buyer của khách hàng thật trên nền nhà tắm sáng bóng.",
+    "voiceover_vi": "Hơn 8.400 gia đình đã kiểm chứng, hương cam dịu nhẹ không nồng hắc, an toàn cho da tay.",
+    "cro_subtitle": "⭐ 8.400+ KHÁCH HÀNG ĐÁNH GIÁ 5 SAO",
+    "sfx_audio": "positive_review_ding",
+    "motion": "floating_badge"
+  },
+  {
+    "scene_num": 6,
+    "name": "Flash Sale CTA",
+    "start_time": 26.5,
+    "end_time": 32.0,
+    "duration": 5.5,
+    "visual_asset": "assets/scene6.jpg",
+    "visual_prompt": "Combo 2 chai OKCMENG kèm quà tặng găng tay và khăn lau, nút Mua ngay trên TikTok Shop nhấp nháy.",
+    "voiceover_vi": "Duy nhất hôm nay Flash Sale MUA 2 TẶNG 1 chỉ từ 63k, nhấp ngay giỏ hàng góc trái đặt liền nhé!",
+    "cro_subtitle": "🎁 MUA 2 TẶNG 1 - TỪ 63K 👉 BẤM GIỎ HÀNG",
+    "sfx_audio": "cashier_urgency_bell",
+    "motion": "pulse_cta_button"
+  }
+]

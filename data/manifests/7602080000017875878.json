@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7602080000017875878",
+  "canonical_url": "https://www.tiktok.com/@bep_nam_chill/video/7602080000017875878",
+  "caption_original": "Hạt Nêm Nấm Hương Tự Nhiên đỉnh chóp #bep_nam_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7602080000017875878.mp4",
+  "creator": {
+    "handle": "bep_nam_chill",
+    "profile_url": "https://www.tiktok.com/@bep_nam_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5978682,
+    "like_count": 42809,
+    "gmv_vnd": 77783338.0,
+    "orders": 10125,
+    "has_yellow_cart": true,
+    "product_name": "Hạt Nêm Nấm Hương Tự Nhiên",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "fb65529ffab2b5db0d1253fb0c4d62c08063bd36a7d97f281db658df4553aa48"
+}

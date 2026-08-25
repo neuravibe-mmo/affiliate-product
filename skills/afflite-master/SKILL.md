@@ -54,37 +54,68 @@ graph TD
 
 ---
 
-## 💻 3. Các Lệnh CLI Thông Dụng (`afflite`)
+## 💻 3. Các Lệnh CLI Thông Dụng (`affiliate` / `afflite`)
 
 ```bash
+# 0. Quản lý phiên đăng nhập & Kiểm tra Bridge:
+affiliate status
+affiliate login all
+affiliate login tiktok
+
 # 1. Tìm kiếm sản phẩm tiềm năng đa sàn:
-bin/afflite search all "chuột công thái học"
-bin/afflite search shopee "bàn phím cơ"
-bin/afflite search tiktok "đèn quay tiktok"
+affiliate search all "chuột công thái học"
+affiliate search shopee "bàn phím cơ"
+affiliate search tiktok "đèn quay tiktok"
 
 # 2. Thẩm định gian hàng / nhà bán hàng:
-bin/afflite seller shopee "Ugreen Official Mall"
-bin/afflite seller tiktok "Photoolex Official Store"
+affiliate seller shopee "Ugreen Official Mall"
+affiliate seller tiktok "Photoolex Official Store"
 
 # 3. Khám phá & phân tích KOC / Creator TikTok Affiliate:
-bin/afflite creator-rankings --industry beauty --period week
-bin/afflite creator-search "skincare da dầu" --industry beauty
-bin/afflite creator-detail "cid_vn_cr_001"
-bin/afflite creator-videos "cid_vn_cr_001"
-bin/afflite creator-storyboard "cid_vn_cr_001" --product "Serum Centella B5"
+affiliate creator-rankings --industry beauty --period week
+affiliate creator-search "skincare da dầu" --industry beauty
+affiliate creator-detail "cid_vn_cr_001"
+affiliate creator-videos "cid_vn_cr_001"
+affiliate creator-storyboard "cid_vn_cr_001" --product "Serum Centella B5"
 
 # 4. Thẩm định sản phẩm Win & Tình báo FastMoss:
-bin/afflite validate "https://www.tiktok.com/view/product/1729463065317050819"
-bin/afflite benchmark "https://www.fastmoss.com/vi/e-commerce/detail/1736384311671555227"
-bin/afflite hotlist --industry beauty --limit 10
-bin/afflite category-trends --limit 10
+affiliate validate "https://www.tiktok.com/view/product/1729463065317050819"
+affiliate win-engine audit "chuột ugreen"
+affiliate win-engine scan --status "VÀO NGAY"
+affiliate benchmark "https://www.fastmoss.com/vi/e-commerce/detail/1736384311671555227"
+affiliate hotlist --limit 10
+affiliate category-trends --limit 10
 
 # 5. Tự động đóng gói dự án video sang VideoFactory (AIEV):
-bin/afflite make-video "chuột công thái học ugreen"
+affiliate make-video "chuột công thái học ugreen"
+affiliate video-projects
 
 # 6. Chẩn đoán hệ thống & Báo cáo:
-bin/afflite doctor
-bin/afflite creator-doctor
-bin/afflite report
+affiliate doctor
+affiliate repair
+affiliate creator-doctor
+affiliate report
 ```
+
+---
+
+## 📱 4. Tiêu Chuẩn Báo Cáo Mobile-First (Bắt Buộc)
+
+Khi xuất kết quả nghiên cứu Sản phẩm hoặc Creator cho người dùng:
+1. **Executive Summary Đầu Trang**: 3 dòng tóm tắt đắt giá nhất (Vị thế, Hiệu suất thực tế, Vũ khí chuyển đổi).
+2. **Không Lạm Dụng Bảng Rộng**: Thay thế bằng Bullet Points in đậm, thẻ card ngắn gọn, vừa vặn khung hình điện thoại.
+3. **Bóc Tách Lời Thoại Đắt Giá**: Trích dẫn câu hook và câu xử lý từ chối bóc tách từ MLX Whisper.
+4. **Proactive Follow-up Prompts**: Luôn kết thúc bằng 3 câu hỏi gợi ý hành động nghiên cứu tiếp theo.
+
+---
+
+## 🔗 5. Nguyên Tắc Bắt Buộc: Xác Minh Link Video Thật (Anti-Fake Link & Verification Gate)
+
+1. **BẮT BUỘC KÈM LINK VIDEO GỐC ĐỂ DOUBLE-CHECK**:
+   - Khi phân tích, trích xuất hoặc đề xuất video mẫu (KOC / đối thủ / top GMV), **BẮT BUỘC** phải đính kèm URL video thật có thể click được (TikTok canonical URL: `https://www.tiktok.com/@{handle}/video/{video_id}` hoặc Shopee/FastMoss URL).
+2. **TỰ ĐỘNG KIỂM TRA ĐỘ TỒN TẠI TRƯỚC KHI GỬI (PROACTIVE EXISTENCE CHECK)**:
+   - Phải tự động kiểm tra trạng thái HTTP 200 hoặc đối chiếu Video ID 19 chữ số có thật trong cơ sở dữ liệu đã verify (`verified_creator_intelligence.db`, `fastmoss_products.db`, `tiktok_creators.db`).
+   - Nếu video bị xóa (404), ẩn (private) hoặc khóa: Phải ghi rõ trạng thái `[Video đã ẩn/xóa/private - ID: {id}]`.
+3. **NGHIÊM CẤM TỰ BỊA LINK ẢO (ZERO-FAKE LINK POLICY)**:
+   - Tuyệt đối không sinh ra URL giả lập ngẫu nhiên. Nếu chưa có link video thật được xác minh, phải nêu rõ: *"Chưa có link video trực tiếp được xác thực; chỉ có phân tích dựa trên dữ liệu ngành/tổng hợp từ sản phẩm"*.
 

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7615120000017875888",
+  "canonical_url": "https://www.tiktok.com/@chubereview/video/7615120000017875888",
+  "caption_original": "Gối Massage Cổ Vai Gáy Hồng Ngoại đỉnh chóp #chubereview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7615120000017875888.mp4",
+  "mp4_sha256": "97bbf7e91e5053c422d69bcfb089a4c31bc659cdb51652ce250472d754db045a",
+  "creator": {
+    "handle": "chubereview",
+    "profile_url": "https://www.tiktok.com/@chubereview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4965318,
+    "like_count": 130609,
+    "gmv_vnd": 596238811.0,
+    "orders": 15352,
+    "has_yellow_cart": true,
+    "product_name": "Gối Massage Cổ Vai Gáy Hồng Ngoại",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

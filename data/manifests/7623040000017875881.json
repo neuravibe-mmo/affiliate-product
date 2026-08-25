@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7623040000017875881",
+  "canonical_url": "https://www.tiktok.com/@duong_unbox/video/7623040000017875881",
+  "caption_original": "Bộ Vệ Sinh Bàn Phím Máy Tính 7in1 đỉnh chóp #duong_unbox #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7623040000017875881.mp4",
+  "creator": {
+    "handle": "duong_unbox",
+    "profile_url": "https://www.tiktok.com/@duong_unbox",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1526402,
+    "like_count": 76962,
+    "gmv_vnd": 208983999.0,
+    "orders": 10029,
+    "has_yellow_cart": true,
+    "product_name": "Bộ Vệ Sinh Bàn Phím Máy Tính 7in1",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d114b7f2ca7cceacc1351f179f71a1d6f0c6ed021762a2a68ff0590b58a5bf3b"
+}

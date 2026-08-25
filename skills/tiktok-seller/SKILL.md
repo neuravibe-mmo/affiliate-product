@@ -27,7 +27,7 @@ description: Use when auditing TikTok Shop merchants/sellers, evaluating on-time
 ## 🏗️ Lệnh Thực Thi & Truy Vấn
 
 ```bash
-python3 ~/.gemini/config/plugins/tiktok-affiliate/skills/tiktok-seller/scripts/tiktok_seller_auditor.py "Photoolex Official Store"
+python3 scripts/tiktok_seller_auditor.py "Photoolex Official Store"
 ```
 
 ```sql

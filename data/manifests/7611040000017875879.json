@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7611040000017875879",
+  "canonical_url": "https://www.tiktok.com/@giat_la_thom_tho/video/7611040000017875879",
+  "caption_original": "Sáp Thơm Treo Tủ Quần Áo Chống Mốc đỉnh chóp #giat_la_thom_tho #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7611040000017875879.mp4",
+  "creator": {
+    "handle": "giat_la_thom_tho",
+    "profile_url": "https://www.tiktok.com/@giat_la_thom_tho",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4559133,
+    "like_count": 89628,
+    "gmv_vnd": 575401312.0,
+    "orders": 2592,
+    "has_yellow_cart": true,
+    "product_name": "Sáp Thơm Treo Tủ Quần Áo Chống Mốc",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7611030000017875885",
+  "canonical_url": "https://www.tiktok.com/@giat_la_thom_tho/video/7611030000017875885",
+  "caption_original": "Xịt Khử Mùi Vải Nano Kháng Khuẩn đỉnh chóp #giat_la_thom_tho #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7611030000017875885.mp4",
+  "mp4_sha256": "015192d705a99040ca1eec4a7e53e92d4b41086b449d2daf5e42a86792261983",
+  "creator": {
+    "handle": "giat_la_thom_tho",
+    "profile_url": "https://www.tiktok.com/@giat_la_thom_tho",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4978562,
+    "like_count": 105000,
+    "gmv_vnd": 675561009.0,
+    "orders": 16584,
+    "has_yellow_cart": true,
+    "product_name": "Xịt Khử Mùi Vải Nano Kháng Khuẩn",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

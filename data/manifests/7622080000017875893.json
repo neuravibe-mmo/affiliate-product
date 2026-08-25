@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7622080000017875893",
+  "canonical_url": "https://www.tiktok.com/@trainghiemso/video/7622080000017875893",
+  "caption_original": "Gậy Chụp Ảnh Tripod Bluetooth 1m6 đỉnh chóp #trainghiemso #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7622080000017875893.mp4",
+  "mp4_sha256": "1f7ed2ec46405d38bed499d0dabe81969d9aee0c560663dee6d8324483ccfa1c",
+  "creator": {
+    "handle": "trainghiemso",
+    "profile_url": "https://www.tiktok.com/@trainghiemso",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 764025,
+    "like_count": 59242,
+    "gmv_vnd": 418176406.0,
+    "orders": 8911,
+    "has_yellow_cart": true,
+    "product_name": "Gậy Chụp Ảnh Tripod Bluetooth 1m6",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

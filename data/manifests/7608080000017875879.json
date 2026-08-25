@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7608080000017875879",
+  "canonical_url": "https://www.tiktok.com/@vananh_28120911/video/7608080000017875879",
+  "caption_original": "Bình Xịt Tẩy Mốc Tường Vách Ron Gạch đỉnh chóp #vananh_28120911 #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7608080000017875879.mp4",
+  "creator": {
+    "handle": "vananh_28120911",
+    "profile_url": "https://www.tiktok.com/@vananh_28120911",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6804100,
+    "like_count": 180897,
+    "gmv_vnd": 465766889.0,
+    "orders": 1443,
+    "has_yellow_cart": true,
+    "product_name": "Bình Xịt Tẩy Mốc Tường Vách Ron Gạch",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7379cd87ac598e682b0c0d49126ec2f4567d43969aaefaf82e68e03723681f85"
+}

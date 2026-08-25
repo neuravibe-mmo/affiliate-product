@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7624100000017875881",
+  "canonical_url": "https://www.tiktok.com/@desk_setup_chill/video/7624100000017875881",
+  "caption_original": "Đồng Hồ Để Bàn Lật Số Flip Clock đỉnh chóp #desk_setup_chill #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7624100000017875881.mp4",
+  "creator": {
+    "handle": "desk_setup_chill",
+    "profile_url": "https://www.tiktok.com/@desk_setup_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/desk_setup_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3065519,
+    "like_count": 75921,
+    "gmv_vnd": 313314132.0,
+    "orders": 2336,
+    "has_yellow_cart": true,
+    "product_name": "Đồng Hồ Để Bàn Lật Số Flip Clock",
+    "evidence_paths": [
+      "data/evidence/fastmoss/desk_setup_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "0cabdee80a8132d42b64e17b30a554f14204adb19efbfb09aa5c33149f03a798"
+}

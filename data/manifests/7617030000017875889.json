@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7617030000017875889",
+  "canonical_url": "https://www.tiktok.com/@review_co_tam/video/7617030000017875889",
+  "caption_original": "Hộp Cơm Giữ Nhiệt 3 Tầng Inox 304 đỉnh chóp #review_co_tam #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7617030000017875889.mp4",
+  "mp4_sha256": "3ee1192f9138fa20ce0f16e9f0d1e4813adccf293b97c635e5dfbcb21bed8664",
+  "creator": {
+    "handle": "review_co_tam",
+    "profile_url": "https://www.tiktok.com/@review_co_tam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/review_co_tam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1655164,
+    "like_count": 128555,
+    "gmv_vnd": 290460342.0,
+    "orders": 16828,
+    "has_yellow_cart": true,
+    "product_name": "Hộp Cơm Giữ Nhiệt 3 Tầng Inox 304",
+    "evidence_paths": [
+      "data/evidence/fastmoss/review_co_tam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

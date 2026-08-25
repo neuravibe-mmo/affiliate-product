@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614100000017875887",
+  "canonical_url": "https://www.tiktok.com/@onggiaoreview/video/7614100000017875887",
+  "caption_original": "Bộ Tua Vít Đa Năng 24 Đầu Thép S2 đỉnh chóp #onggiaoreview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7614100000017875887.mp4",
+  "mp4_sha256": "49e9864ee83579af46e697bebeea81a8bf5896e10681e09e056573f72e3b83a7",
+  "creator": {
+    "handle": "onggiaoreview",
+    "profile_url": "https://www.tiktok.com/@onggiaoreview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7308044,
+    "like_count": 204498,
+    "gmv_vnd": 834401622.0,
+    "orders": 14369,
+    "has_yellow_cart": true,
+    "product_name": "Bộ Tua Vít Đa Năng 24 Đầu Thép S2",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

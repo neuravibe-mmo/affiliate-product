@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619050000017875890",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619050000017875890",
+  "caption_original": "Kính Cường Lực Trợ Dán Tự Động đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619050000017875890.mp4",
+  "mp4_sha256": "ca71b0932a63bab7bb7c46b8871fe633eb364b95572ef04dec3d0a18c3e413c6",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4672229,
+    "like_count": 152083,
+    "gmv_vnd": 886724425.0,
+    "orders": 4108,
+    "has_yellow_cart": true,
+    "product_name": "Kính Cường Lực Trợ Dán Tự Động",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

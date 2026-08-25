@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7609080000017875884",
+  "canonical_url": "https://www.tiktok.com/@cleantok_vietnam/video/7609080000017875884",
+  "caption_original": "Dung Dịch Lau Kính Ô Tô Chống Bám Bụi đỉnh chóp #cleantok_vietnam #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7609080000017875884.mp4",
+  "mp4_sha256": "accf65ab19e64f783fe2333f750bb6336e3017632ffecd0ab341948c32146ba1",
+  "creator": {
+    "handle": "cleantok_vietnam",
+    "profile_url": "https://www.tiktok.com/@cleantok_vietnam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1361654,
+    "like_count": 136185,
+    "gmv_vnd": 271804622.0,
+    "orders": 10457,
+    "has_yellow_cart": true,
+    "product_name": "Dung Dịch Lau Kính Ô Tô Chống Bám Bụi",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7604070000017875878",
+  "canonical_url": "https://www.tiktok.com/@tiem_tra_chill/video/7604070000017875878",
+  "caption_original": "Syrup Đường Đen Pha Trà Sữa đỉnh chóp #tiem_tra_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7604070000017875878.mp4",
+  "creator": {
+    "handle": "tiem_tra_chill",
+    "profile_url": "https://www.tiktok.com/@tiem_tra_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5565024,
+    "like_count": 129682,
+    "gmv_vnd": 344587585.0,
+    "orders": 12157,
+    "has_yellow_cart": true,
+    "product_name": "Syrup Đường Đen Pha Trà Sữa",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a"
+}

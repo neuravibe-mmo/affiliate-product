@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7603100000017875878",
+  "canonical_url": "https://www.tiktok.com/@anvat_cung_meo/video/7603100000017875878",
+  "caption_original": "Đậu Phộng Tỏi Ớt Giòn Cay đỉnh chóp #anvat_cung_meo #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7603100000017875878.mp4",
+  "creator": {
+    "handle": "anvat_cung_meo",
+    "profile_url": "https://www.tiktok.com/@anvat_cung_meo",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2266395,
+    "like_count": 97381,
+    "gmv_vnd": 761488213.0,
+    "orders": 1203,
+    "has_yellow_cart": true,
+    "product_name": "Đậu Phộng Tỏi Ớt Giòn Cay",
+    "evidence_paths": [
+      "data/evidence/fastmoss/anvat_cung_meo/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "9038a6996efa29f9de87794f913df15a4133555516df6a5fad53aa58151faba5"
+}

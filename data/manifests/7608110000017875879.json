@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7608110000017875879",
+  "canonical_url": "https://www.tiktok.com/@vananh_28120911/video/7608110000017875879",
+  "caption_original": "Dung Dịch Vệ Sinh Sofa Vải Nỉ đỉnh chóp #vananh_28120911 #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7608110000017875879.mp4",
+  "creator": {
+    "handle": "vananh_28120911",
+    "profile_url": "https://www.tiktok.com/@vananh_28120911",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8409159,
+    "like_count": 21001,
+    "gmv_vnd": 595298972.0,
+    "orders": 12360,
+    "has_yellow_cart": true,
+    "product_name": "Dung Dịch Vệ Sinh Sofa Vải Nỉ",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a"
+}

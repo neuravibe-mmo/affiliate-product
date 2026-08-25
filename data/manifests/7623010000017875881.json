@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7623010000017875881",
+  "canonical_url": "https://www.tiktok.com/@duong_unbox/video/7623010000017875881",
+  "caption_original": "Đo Dòng Điện USB Tester Kỹ Thuật Số đỉnh chóp #duong_unbox #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7623010000017875881.mp4",
+  "creator": {
+    "handle": "duong_unbox",
+    "profile_url": "https://www.tiktok.com/@duong_unbox",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4298983,
+    "like_count": 54946,
+    "gmv_vnd": 706314484.0,
+    "orders": 7870,
+    "has_yellow_cart": true,
+    "product_name": "Đo Dòng Điện USB Tester Kỹ Thuật Số",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d4b04af375fb975104cac556d6a6eef6e0bf802ac1a6c0d8d191f56894c77653"
+}

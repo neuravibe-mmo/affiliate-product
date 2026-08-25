@@ -1,0 +1,61 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7645330432937954578",
+  "hook_archetype": "discount_deadline_plus_distance_demo",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "POV cầm đầu cáp ở tiền cảnh với dây kéo tới điện thoại trên giường; lời thoại mở bằng thúc giục thời gian trong khi overlay tên sản phẩm hiện cố định. Dòng miễn trừ giá xuất hiện ở mép trên.",
+      "evidence": ["keyframe:hook_0.5s", "transcript:0.0-9.1"]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Giữ đầu cáp sát camera và làm rõ quãng dây dài; overlay 'Cáp sạc nhanh 30W PD / UNBOXING / REVIEW' tiếp tục, không lộ mặt.",
+      "evidence": ["keyframe:text_1.5s", "transcript:0.0-9.1"]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 8.55,
+      "observation": "Hai tay gom và bung bó cáp bọc dù, chuyển từ lời hứa chiều dài sang cận cảnh chất liệu; chuyển động tay nhanh giữ nhịp mà không cần nói trực diện.",
+      "evidence": ["keyframe:hook_climax_3.0s", "transcript:0.0-9.1"]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 8.55,
+      "end_sec": 15.96,
+      "observation": "Flat-lay cáp, củ sạc và điện thoại kèm overlay thương mại '-63% Từ 58.999đ' và giá gạch 158.000đ. Đây là CTA giá giữa video; chỉ số là snapshot trong video, không phải giá hiện tại vĩnh viễn.",
+      "evidence": ["keyframe:problem_25pct", "transcript:9.24-15.86"]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 15.96,
+      "end_sec": 26.7,
+      "observation": "Demo sạc và màn hình đo công suất được quay macro, sau đó chuyển sang cảnh dùng điện thoại khi đang cắm. Hình xác nhận có phép đo trực quan nhưng không đủ để xác nhận tên công nghệ trong transcript.",
+      "evidence": ["keyframe:solution_55pct", "transcript:15.96-26.7"]
+    },
+    {
+      "role": "cta",
+      "start_sec": 26.7,
+      "end_sec": 34.2,
+      "observation": "Kết bằng thử nghiệm khoảng cách từ bàn tới điện thoại ở tiền cảnh. Không thấy trỏ góc dưới trái hoặc câu bấm mua ở đoạn cuối; cơ chế chuyển đổi chính đã được đặt ở hook khẩn cấp và overlay giá giữa video.",
+      "evidence": ["keyframe:cta", "transcript:26.7-33.26"]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 5600,
+    "fill_light_kelvin": 5200,
+    "rim_rgb": "#F5F5F5",
+    "confidence": 0.55,
+    "evidence_keyframes": ["hook_0.5s", "problem_25pct", "cta"]
+  },
+  "mermaid_diagram": "graph LR\n  K[Large softbox / daylight key ~5600K] --> P[Product and hands]\n  F[Room bounce fill ~5200K] --> P\n  R[Neutral edge light estimate #F5F5F5] -.-> P",
+  "analyst_notes": "Format faceless product demo: tay, flat-lay, macro và một phần thân người; không cần nói trực diện. Overlay giá trong video được ghi như snapshot quan sát, không dùng làm giá hiện tại cho VideoFactory. Không gán SFX vì chưa nghe thủ công. Transcript segments 0 và 3 được đánh dấu uncertain, không tự sửa."
+}

@@ -1,0 +1,55 @@
+{
+  "voice_profile": "OmniVoice_VN_South_Female_Warm_Energy",
+  "speaking_rate": 1.15,
+  "pitch": "+0Hz",
+  "segments": [
+    {
+      "scene": 1,
+      "start": 0.0,
+      "end": 4.5,
+      "text_vietnamese": "Đừng vội đập bỏ bồn cầu hay tốn tiền triệu thuê thợ chỉ vì vết ố đen cứng đầu này!",
+      "subtitle": "🛑 ĐỪNG VỘI THAY BỒN CẦU MỚI!",
+      "sfx": "dramatic_whoosh_alarm"
+    },
+    {
+      "scene": 2,
+      "start": 4.5,
+      "end": 10.5,
+      "text_vietnamese": "Chỉ cần xịt một lớp bọt tuyết OKCMENG đậm đặc, bọt sủi thông minh sẽ tự động bóc tách cặn vôi chỉ sau 30 giây mà không cần tốn sức chà xát!",
+      "subtitle": "❄️ BỌT TUYẾT SỦI TAN MẢNG BÁM 30S",
+      "sfx": "foaming_fizz_satisfying"
+    },
+    {
+      "scene": 3,
+      "start": 10.5,
+      "end": 16.5,
+      "text_vietnamese": "Nhìn này! Xối nhẹ nước là trôi sạch bong kin kít, sáng bóng như bồn cầu khách sạn 5 sao, không hề trầy xước men sứ.",
+      "subtitle": "✨ SÁNG BÓNG NHƯ MỚI - 0% TRẦY MEN",
+      "sfx": "sparkle_chime_water_flush"
+    },
+    {
+      "scene": 4,
+      "start": 16.5,
+      "end": 21.5,
+      "text_vietnamese": "Không chỉ bồn cầu, vách kính tắm đọng cặn canxi hay gạch men ố vàng xịt vào cũng sáng trong vắt!",
+      "subtitle": "🚿 TẨY CẶN CANXI VÁCH KÍNH TRONG SUỐT",
+      "sfx": "squeak_clean_wipe"
+    },
+    {
+      "scene": 5,
+      "start": 21.5,
+      "end": 26.5,
+      "text_vietnamese": "Hơn 8.400 gia đình đã kiểm chứng, hương cam dịu nhẹ không nồng hắc, an toàn cho da tay.",
+      "subtitle": "⭐ 8.400+ ĐÁNH GIÁ 5 SAO - HƯƠNG DỊU NHẸ",
+      "sfx": "positive_review_ding"
+    },
+    {
+      "scene": 6,
+      "start": 26.5,
+      "end": 32.0,
+      "text_vietnamese": "Duy nhất hôm nay Flash Sale MUA 2 TẶNG 1 chỉ từ 63k, nhấp ngay giỏ hàng góc trái đặt liền nhé!",
+      "subtitle": "🎁 MUA 2 TẶNG 1 - TỪ 63K 👉 BẤM GIỎ HÀNG",
+      "sfx": "cashier_urgency_bell"
+    }
+  ]
+}

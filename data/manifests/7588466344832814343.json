@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7588466344832814343",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7588466344832814343",
+  "caption_original": "Con Milu đang om sòm ở bên bển #himxngot",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7588466344832814343.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1167807,
+    "like_count": 156803,
+    "gmv_vnd": 841838233.0,
+    "orders": 5548,
+    "has_yellow_cart": true,
+    "product_name": "Con Milu đang om sòm ở bên bển #himxngot",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "0d44f4a478d1de823bc82f388c8b911b93655645c6e1c621461d3b69a4d47204"
+}

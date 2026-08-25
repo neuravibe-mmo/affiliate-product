@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7609120000017875879",
+  "canonical_url": "https://www.tiktok.com/@cleantok_vietnam/video/7609120000017875879",
+  "caption_original": "Găng Tay Cao Su Vệ Sinh Gai Silicon đỉnh chóp #cleantok_vietnam #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7609120000017875879.mp4",
+  "creator": {
+    "handle": "cleantok_vietnam",
+    "profile_url": "https://www.tiktok.com/@cleantok_vietnam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6939332,
+    "like_count": 162781,
+    "gmv_vnd": 478451682.0,
+    "orders": 8604,
+    "has_yellow_cart": true,
+    "product_name": "Găng Tay Cao Su Vệ Sinh Gai Silicon",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "8be79111c891ebaf3f825719c2c1fd153fe54e4b0185fc358d8a92c5ae522678"
+}

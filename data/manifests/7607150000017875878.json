@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7607150000017875878",
+  "canonical_url": "https://www.tiktok.com/@home_smart_life/video/7607150000017875878",
+  "caption_original": "Miếng Dán Khử Mùi Bồn Cầu Hoạt Tính đỉnh chóp #home_smart_life #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7607150000017875878.mp4",
+  "creator": {
+    "handle": "home_smart_life",
+    "profile_url": "https://www.tiktok.com/@home_smart_life",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2434995,
+    "like_count": 80191,
+    "gmv_vnd": 729119209.0,
+    "orders": 3715,
+    "has_yellow_cart": true,
+    "product_name": "Miếng Dán Khử Mùi Bồn Cầu Hoạt Tính",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d4b04af375fb975104cac556d6a6eef6e0bf802ac1a6c0d8d191f56894c77653"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7604080000017875878",
+  "canonical_url": "https://www.tiktok.com/@tiem_tra_chill/video/7604080000017875878",
+  "caption_original": "Trà Mãng Cầu Tươi Đậm Vị đỉnh chóp #tiem_tra_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7604080000017875878.mp4",
+  "creator": {
+    "handle": "tiem_tra_chill",
+    "profile_url": "https://www.tiktok.com/@tiem_tra_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3976899,
+    "like_count": 136891,
+    "gmv_vnd": 461812907.0,
+    "orders": 14640,
+    "has_yellow_cart": true,
+    "product_name": "Trà Mãng Cầu Tươi Đậm Vị",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "0eaa875290ed16f06a3ea8d586adcb2c8a510b463c3ff236d4ccfe0ad3bc7d4b"
+}

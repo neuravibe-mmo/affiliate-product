@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7615100000017875888",
+  "canonical_url": "https://www.tiktok.com/@chubereview/video/7615100000017875888",
+  "caption_original": "Khay Đựng Bút Xoay 360 Để Bàn Tiện Lợi đỉnh chóp #chubereview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7615100000017875888.mp4",
+  "mp4_sha256": "a72c238860cfd4fad985539b0827d6b021a88f34dc89e3778bfc03d9a4934599",
+  "creator": {
+    "handle": "chubereview",
+    "profile_url": "https://www.tiktok.com/@chubereview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6112749,
+    "like_count": 141182,
+    "gmv_vnd": 570925664.0,
+    "orders": 16079,
+    "has_yellow_cart": true,
+    "product_name": "Khay Đựng Bút Xoay 360 Để Bàn Tiện Lợi",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

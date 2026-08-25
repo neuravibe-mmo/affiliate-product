@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7616030000017875888",
+  "canonical_url": "https://www.tiktok.com/@ngoc.decor.home/video/7616030000017875888",
+  "caption_original": "Kệ Dán Tường Nhà Tắm Không Cần Khoan đỉnh chóp #ngoc.decor.home #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7616030000017875888.mp4",
+  "mp4_sha256": "01aec08681f30962993d99fbb7aaa2ae6b1a00ed610627e5dba929b8530f8f52",
+  "creator": {
+    "handle": "ngoc.decor.home",
+    "profile_url": "https://www.tiktok.com/@ngoc.decor.home",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6658786,
+    "like_count": 101301,
+    "gmv_vnd": 503927644.0,
+    "orders": 8717,
+    "has_yellow_cart": true,
+    "product_name": "Kệ Dán Tường Nhà Tắm Không Cần Khoan",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

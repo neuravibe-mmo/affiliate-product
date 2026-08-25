@@ -36,7 +36,7 @@ flowchart TD
 
 ### Bước 1: Trích xuất chỉ số gian hàng
 ```bash
-python3 ~/.gemini/config/plugins/shopee-research/skills/shopee-seller/scripts/seller_auditor.py
+python3 scripts/seller_auditor.py
 ```
 
 ### Bước 2: Bảng Tiêu Chí Điểm Sức Khỏe Shop (AI Health Score / 100)

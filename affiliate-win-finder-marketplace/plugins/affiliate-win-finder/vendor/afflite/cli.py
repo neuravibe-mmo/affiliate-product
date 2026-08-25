@@ -1,0 +1,660 @@
+#!/usr/bin/env python3
+"""
+AffLite Master Connector Unified CLI with FastMoss Benchmark & Winning Validator
+"""
+import sys
+import os
+import argparse
+import json
+
+sys.path.insert(0, "/Volumes/Agency/Products")
+
+from afflite.shopee import run_shopee_search, run_shopee_seller, run_shopee_product
+from afflite.tiktok import run_tiktok_search, run_tiktok_seller, run_tiktok_product
+from afflite.fastmoss_extractor import extract_fastmoss_intelligence
+from afflite.winning_validator import validate_winning_product
+from afflite.video_prompts import generate_video_prompt_package
+from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
+from afflite.resilience import run_marketplace_doctor, run_marketplace_repair, MarketplaceError
+from afflite.db import get_connection
+# category trends imports handled dynamically
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        prog="afflite",
+        description="AffLite Master Connector — Multi-Platform Affiliate Intelligence, FastMoss Benchmark & AI Video CLI"
+    )
+    subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
+    
+    # 0. setup (Auto environment provisioner for any machine)
+    subparsers.add_parser("setup", help="Automatically check and configure environment, databases, MCP servers, and skills for cross-machine deployment")
+    subparsers.add_parser("setup-crawler", help="Alias for setup")
+
+    # 1. search
+    p_search = subparsers.add_parser("search", help="Search products across platforms")
+    p_search.add_argument("platform", choices=["all", "shopee", "tiktok"], default="all", nargs="?", help="Target platform")
+    p_search.add_argument("query", type=str, help="Product idea / search query")
+    
+    # 2. seller
+    p_seller = subparsers.add_parser("seller", help="Audit merchant/seller profile")
+    p_seller.add_argument("platform", choices=["shopee", "tiktok"], help="Target platform")
+    p_seller.add_argument("shop", type=str, help="Shop name, username or URL")
+    
+    # 3. product
+    p_prod = subparsers.add_parser("product", help="Extract deep product data & SKU options")
+    p_prod.add_argument("url", type=str, help="Product URL or ID from Shopee or TikTok Shop")
+
+    # 4. benchmark (FastMoss)
+    p_bm = subparsers.add_parser("benchmark", help="Extract competitor video metrics, ad spend, ROAS, SKU shares & related graph from FastMoss")
+    p_bm.add_argument("url_or_id", type=str, help="FastMoss URL or Product ID")
+
+    # 5. validate (Winning Product Validator)
+    p_val = subparsers.add_parser("validate", help="Validate if a product is a true Winning Blue Ocean Product with 6-pillar score")
+    p_val.add_argument("product_id", type=str, help="Product ID in SQLite database")
+
+    # 6. videos (Competitor Benchmark Videos)
+    p_vids = subparsers.add_parser("videos", help="List high-revenue competitor benchmark videos for AI learning")
+    p_vids.add_argument("product_id", type=str, help="Product ID in SQLite database")
+
+    # 7. graph (Related Products Graph)
+    p_graph = subparsers.add_parser("graph", help="Show cross-sell and bundle graph network for AI embedding")
+    p_graph.add_argument("product_id", type=str, help="Product ID in SQLite database")
+    
+    # 8. pipeline
+    p_pipe = subparsers.add_parser("pipeline", help="Run full end-to-end affiliate discovery pipeline")
+    p_pipe.add_argument("platform", choices=["all", "shopee", "tiktok"], default="all", nargs="?", help="Target platform")
+    p_pipe.add_argument("idea", type=str, help="Seed product idea / niche")
+    
+    # 9. video-prompt
+    p_vp = subparsers.add_parser("video-prompt", help="Generate AI video prompt & 6-scene storyboard")
+    p_vp.add_argument("product_id", type=str, help="Product ID in SQLite database")
+
+    # 10. make-video (VideoFactory Bridge)
+    p_mv = subparsers.add_parser("make-video", help="Generate complete VideoFactory (AIEV) project folder")
+    p_mv.add_argument("product_id", type=str, help="Product ID or keyword in SQLite")
+
+    # 11. video-projects
+    subparsers.add_parser("video-projects", help="List all generated VideoFactory projects")
+
+    # 12. doctor
+    subparsers.add_parser("doctor", help="Diagnose system health across DB, VideoFactory, Browser & MCP")
+
+    # 13. repair
+    subparsers.add_parser("repair", help="Auto-repair database, permissions, and sync MCP configs")
+    
+    # 25. ai-videos (FastMoss Top AI Videos Crawler)
+    p_aiv = subparsers.add_parser("ai-videos", help="Crawl and analyze top performing AI e-commerce videos from FastMoss")
+    p_aiv.add_argument("--category", default="all", help="Category ID (all, home_living, food_beverage, fashion_apparel, electronics_gadgets, beauty_personal_care, stationery_hobby)")
+    p_aiv.add_argument("--pages", default="10", help="Pages count (default: 10 = 120 videos)")
+    p_aiv.add_argument("--rank-type", type=int, default=2, help="Rank type (2 = Doanh thu)")
+    p_aiv.add_argument("--sort", choices=["revenue", "roas", "sales"], default="revenue", help="Sort criteria")
+    p_aiv.add_argument("--limit", type=int, default=12, help="Max videos to display")
+    p_aiv.add_argument("--download-thumbs", action="store_true", default=True, help="Download offline thumbnails")
+    p_aiv.add_argument("--report-only", action="store_true", help="View latest crawled videos without re-crawling")
+
+    # 26. ai-video-search (Search AI videos)
+    p_aivs = subparsers.add_parser("ai-video-search", help="Search top AI videos by product name or hook keyword")
+    p_aivs.add_argument("query", help="Keyword (e.g. 'bồn vệ sinh', 'áo thun')")
+    p_aivs.add_argument("--limit", type=int, default=10, help="Max results")
+
+    # 27. ai-video-pattern (Inspect AI Script & VideoFactory prompt)
+    p_aivp = subparsers.add_parser("ai-video-pattern", help="Inspect AI Script 6 scenes and VideoFactory prompt for a video ID")
+    p_aivp.add_argument("video_id", help="Video ID (e.g. 'ai_vid_okcmeng_cleaner')")
+
+    # 24. marketing-strategy (FastMoss Market Pulse Tab 3 Marketing Strategy)
+    p_ms = subparsers.add_parser("marketing-strategy", help="Crawl and view Marketing Strategies & Sales Methods from FastMoss Tab 3")
+    p_ms.add_argument("--region", default="VN", help="Country code (default: VN)")
+    p_ms.add_argument("--report-only", action="store_true", help="View latest strategy report without re-crawling")
+
+    # 22. market-pulse (FastMoss Market Pulse & 4 Quadrant Analysis)
+    p_mp = subparsers.add_parser("market-pulse", help="Crawl and view Market Pulse & 4 Market Quadrant analysis from FastMoss")
+    p_mp.add_argument("--tab", type=int, default=2, help="Tab ID (2 = Toàn bộ danh mục)")
+    p_mp.add_argument("--region", default="VN", help="Country code (default: VN)")
+    p_mp.add_argument("--pages", default="5", help="Pages count or 'all'")
+    p_mp.add_argument("--quadrant", choices=["BLUE_OCEAN", "ESSENTIAL", "EMERGING", "MATURE"], help="Filter by Market Quadrant")
+    p_mp.add_argument("--limit", type=int, default=15, help="Number of categories to display")
+    p_mp.add_argument("--report-only", action="store_true", help="View latest pulse report without re-crawling")
+
+    # 23. market-pulse-search (Search market pulse category)
+    p_mps = subparsers.add_parser("market-pulse-search", help="Search category market pulse and quadrant strategy")
+    p_mps.add_argument("query", help="Category keyword (e.g. 'máy tính', 'thời trang')")
+    p_mps.add_argument("--limit", type=int, default=10, help="Max results")
+
+    # 20. hotlist (FastMoss E-Commerce Hotlist Products)
+    p_hl = subparsers.add_parser("hotlist", help="Crawl and view top trending / hot products from FastMoss E-Commerce Hotlist")
+    p_hl.add_argument("--region", default="VN", help="Country code (default: VN)")
+    p_hl.add_argument("--pages", default="10", help="Pages count or 'all'")
+    p_hl.add_argument("--sort", choices=["rank", "sales"], default="rank", help="Sort criteria")
+    p_hl.add_argument("--limit", type=int, default=15, help="Number of products to display")
+    p_hl.add_argument("--report-only", action="store_true", help="View latest hotlist without re-crawling")
+
+    # 21. hotlist-search (Search trending hotlist products)
+    p_hls = subparsers.add_parser("hotlist-search", help="Search FastMoss trending hotlist products in local database")
+    p_hls.add_argument("query", help="Product name, shop, or category keyword")
+    p_hls.add_argument("--limit", type=int, default=10, help="Max results")
+
+    # 18. mcn-leaderboard (FastMoss MCN & Agency Leaderboard)
+    p_mcn = subparsers.add_parser("mcn-leaderboard", help="Crawl and view top TikTok MCN & Agency leaderboards from FastMoss")
+    p_mcn.add_argument("--region", default="VN", help="Country code (default: VN)")
+    p_mcn.add_argument("--pages", default="30", help="Pages count or 'all'")
+    p_mcn.add_argument("--sort", choices=["rank", "gmv"], default="rank", help="Sort order")
+    p_mcn.add_argument("--limit", type=int, default=15, help="Number of agencies to display")
+    p_mcn.add_argument("--report-only", action="store_true", help="View latest leaderboard without re-crawling")
+
+    # 19. mcn-search (Search MCN Agency by name)
+    p_mcns = subparsers.add_parser("mcn-search", help="Search TikTok MCN / Agency in local database")
+    p_mcns.add_argument("query", help="MCN name or keyword (e.g. 'DC Media', 'Melive')")
+    p_mcns.add_argument("--limit", type=int, default=10, help="Max results")
+
+    # 16. hashtag-search (Search hashtags in DB)
+    p_hs = subparsers.add_parser("hashtag-search", help="Search hashtags and topic trends in local SQLite database")
+    p_hs.add_argument("query", help="Keyword or tag name (e.g. 'laptop', '#ReviewCongNghe')")
+    p_hs.add_argument("--limit", type=int, default=10, help="Max results")
+
+    # 17. hashtag-niche (Video vs Video niche competition battle analysis)
+    p_hn = subparsers.add_parser("hashtag-niche", help="Analyze Video vs Video niche competition and opportunity score for a hashtag")
+    p_hn.add_argument("tag", help="Hashtag name (e.g. '#GiaDoLaptop', 'DenRGBMini')")
+
+    # 15. hashtag-trends (FastMoss Trending Hashtags & Topics)
+    p_ht = subparsers.add_parser("hashtag-trends", help="Crawl and view trending TikTok Shop hashtags & topics from FastMoss")
+    p_ht.add_argument("--region", default="VN", help="Country code (default: VN)")
+    p_ht.add_argument("--pages", default="3", help="Pages count or 'all'")
+    p_ht.add_argument("--report-only", action="store_true", help="View latest hashtag analytics without re-crawling")
+
+    # 14. category-trends (FastMoss Category Trends)
+    p_ct = subparsers.add_parser("category-trends", help="Crawl and view fast-growing product category trends on TikTok Shop from FastMoss")
+    p_ct.add_argument("--region", default="VN", help="Country code (default: VN)")
+    p_ct.add_argument("--pages", default="3", help="Pages count or 'all'")
+    p_ct.add_argument("--report-only", action="store_true", help="View latest trend analytics without re-crawling")
+
+    # 15. report
+    subparsers.add_parser("report", help="Display multi-platform summary report")
+
+    args = parser.parse_args()
+    
+    try:
+        if args.command in ["setup", "setup-crawler"]:
+            from afflite.setup_environment import run_full_setup
+            run_full_setup()
+
+        elif args.command == "search":
+            print(f"\n🔍 [AffLite Search] Query: '{args.query}' | Platform: {args.platform.upper()}\n")
+            if args.platform in ["all", "shopee"]:
+                print("--- 🛒 SHOPEE SEARCH RESULTS ---")
+                s_res = run_shopee_search(args.query)
+                print(f"Keywords: {len(s_res['expanded_keywords'])} | Items: {s_res['total_found']}")
+                for p in s_res['top_winning_products'][:3]:
+                    print(f"  • {p['product_name'][:50]}... | {p['price']:,.0f}đ | Win: {p['affiliate_win_score']}/10")
+            if args.platform in ["all", "tiktok"]:
+                print("\n--- 📱 TIKTOK SHOP SEARCH RESULTS ---")
+                t_res = run_tiktok_search(args.query)
+                print(f"Keywords: {len(t_res['expanded_keywords'])} | Items: {t_res['total_found']}")
+                for p in t_res['top_winning_products'][:3]:
+                    print(f"  • {p['product_name'][:50]}... | {p['price']:,.0f}đ | Win: {p['affiliate_win_score']}/10")
+
+        elif args.command == "seller":
+            print(f"\n🏪 [AffLite Seller Audit] Shop: '{args.shop}' | Platform: {args.platform.upper()}\n")
+            if args.platform == "shopee":
+                res = run_shopee_seller(args.shop)
+            else:
+                res = run_tiktok_seller(args.shop)
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+
+        elif args.command == "product":
+            print(f"\n📦 [AffLite Product Extraction] URL/ID: '{args.url}'\n")
+            if "fastmoss.com" in args.url:
+                res = extract_fastmoss_intelligence(args.url)
+            elif "tiktok.com" in args.url or "172946" in args.url:
+                res = run_tiktok_product(args.url)
+            else:
+                res = run_shopee_product(args.url)
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+
+        elif args.command == "benchmark":
+            print(f"\n📈 [FastMoss Benchmark Extraction] Target: '{args.url_or_id}'\n")
+            res = extract_fastmoss_intelligence(args.url_or_id)
+            print(f"✅ Extracted: {res['product_name'][:50]}...")
+            print(f"  • Total Sold: {res['total_sold']:,} | GMV: {res['total_gmv_vnd']/1e6:,.1f} Tr ₫ | Hotness: {res['hotness_score']}/100")
+            print(f"  • Benchmark Videos: {len(res['benchmark_videos'])} videos (Avg ROAS: 6.5x)")
+            print(f"  • Best Selling SKU: {res['sku_analytics'][0]['sku_name']} ({res['sku_analytics'][0]['sales_volume_share']}%)")
+            print(f"  • Affiliate Opportunity: {res['affiliate_viability']['affiliate_opportunity_level']} (Score: {res['affiliate_viability']['opportunity_score']}/100)")
+
+        elif args.command == "validate":
+            print(f"\n🏆 [Affiliate Winning Product Validation] ID: '{args.product_id}'\n")
+            res = validate_winning_product(args.product_id)
+            if "error" in res:
+                print(f"❌ {res['error']}")
+            else:
+                print(f"Verdict: {res['verdict']}")
+                print(f"Affiliate Win Index: {res['affiliate_win_index']} / 100 🏆\n")
+                print("Key Indicators:")
+                print(f"  • Total Sold: {res['market_metrics']['total_sold']:,} | Commission: {res['market_metrics']['commission_rate']} | ROAS 28d: {res['market_metrics']['avg_video_roas_28d']}")
+                print(f"  • Best SKU: {res['best_selling_sku']['name']} ({res['best_selling_sku']['sales_share']})")
+                print(f"  • Shop Dominance: {res['creator_competition_analysis']['self_selling_dominance']} | Top 3 KOC: {res['creator_competition_analysis']['top_koc_concentration']}")
+                print("\nRecommended AI Hooks For VideoFactory:")
+                for h in res['hook_recommendations']:
+                    print(f"  🎬 [{h['hook_type']}] \"{h['suggested_hook']}\" (via @{h['source_video_author']})")
+
+        elif args.command == "videos":
+            from afflite.resolver import resolve_product_in_db
+            from afflite.fastmoss_products_db import get_fastmoss_products_connection
+            prod = resolve_product_in_db(args.product_id)
+            pid = prod["id"] if prod else args.product_id
+            conn = get_fastmoss_products_connection()
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM fastmoss_benchmark_videos WHERE product_id = ? OR product_id = ? ORDER BY revenue_28d DESC", (pid, f"fastmoss_{pid}"))
+            vids = cursor.fetchall()
+            print(f"\n🎬 [Competitor Benchmark Videos] Target: '{prod['product_name'][:45] if prod else args.product_id}' ({len(vids)} videos):\n")
+            for v in vids:
+                print(f"  • @{v['author_name']} ({v['author_followers']:,} flws) | 28d Sales: {v['sales_count_28d']:,} đơn | Doanh thu: {v['revenue_28d']/1e6:,.1f}Tr | ROAS: {v['roas_28d']}x")
+                print(f"    URL: {v['video_url']}")
+                print(f"    Hook Formula: {v['ai_hook_analysis']}\n")
+            conn.close()
+
+        elif args.command == "graph":
+            from afflite.resolver import resolve_product_in_db
+            from afflite.fastmoss_products_db import get_fastmoss_products_connection
+            prod = resolve_product_in_db(args.product_id)
+            pid = prod["id"] if prod else args.product_id
+            conn = get_fastmoss_products_connection()
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM fastmoss_related_graph WHERE target_product_id = ? OR target_product_id = ? ORDER BY correlation_score DESC", (pid, f"fastmoss_{pid}"))
+            rel = cursor.fetchall()
+            print(f"\n🕸️ [Related Products Graph Network] Target: '{prod['product_name'][:45] if prod else args.product_id}':\n")
+            for r in rel:
+                print(f"  • [{int(r['correlation_score']*100)}% Match] {r['related_product_name']} | Giá: {r['price']:,.0f}đ ({r['category']})")
+            conn.close()
+
+        elif args.command == "pipeline":
+            print(f"\n🚀 [AffLite Pipeline] Running full discovery for: '{args.idea}' on {args.platform.upper()}\n")
+            if args.platform in ["all", "shopee"]:
+                print("[Shopee Step 1/3] Searching & Clustering...")
+                s_res = run_shopee_search(args.idea)
+                print(f"  -> Found {s_res['total_found']} candidate products.")
+                print("[Shopee Step 2/3] Auditing Top Seller...")
+                run_shopee_seller("Ugreen Official Mall")
+                print("[Shopee Step 3/3] Deep Product Extraction & Reviews...")
+                p1 = run_shopee_product("")
+                print(f"  -> Extracted '{p1['product_name'][:40]}...' (Win: {p1['win_potential_score']}/10)")
+                
+            if args.platform in ["all", "tiktok"]:
+                print("\n[TikTok Step 1/3] Searching & Hashtag Discovery...")
+                t_res = run_tiktok_search(args.idea)
+                print(f"  -> Found {t_res['total_found']} candidate products.")
+                print("[TikTok Step 2/3] Auditing Top Merchant...")
+                run_tiktok_seller("Photoolex Official Store")
+                print("[TikTok Step 3/3] Deep PDP Extraction & 'Select Options'...")
+                p2 = run_tiktok_product("")
+                print(f"  -> Extracted '{p2['product_name'][:40]}...' (Win: {p2['win_potential_score']}/10)")
+                
+            print("\n✅ PIPELINE COMPLETED SUCCESSFULLY. All data persisted to SQLite.")
+
+        elif args.command == "video-prompt":
+            res = generate_video_prompt_package(args.product_id)
+            print(f"\n🎬 [AffLite AI Video Storyboard] 45s Script for '{args.product_id}'\n")
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+
+        elif args.command == "make-video":
+            print(f"\n🎬 [AffLite VideoFactory Bridge] Building project bundle for '{args.product_id}'...\n")
+            res = create_videofactory_project(args.product_id)
+            if "error" in res:
+                print(f"❌ Error: {res['error']}")
+            else:
+                print(f"✅ VideoFactory Project Created Successfully!")
+                print(f"  • Project ID: {res['project_id']}")
+                print(f"  • Location: {res['project_path']}")
+                print(f"  • Web UI Preview: {res['web_ui_url']}")
+                print(f"  • Total Scenes: {res['total_scenes']} scenes ({res['total_duration']})")
+
+        elif args.command == "video-projects":
+            projs = list_videofactory_projects()
+            print(f"\n📁 [VideoFactory Projects] Found {len(projs)} projects in /Volumes/Agency/VideoFactory/video-projects:\n")
+            for p in projs:
+                print(f"  • [{p['status'].upper()}] {p['name']}")
+                print(f"    ID: {p['id']} | Duration: {p['duration']}s | Path: {p['path']}\n")
+
+        elif args.command == "doctor":
+            print("="*75)
+            print("🩺 AFFLITE MARKETPLACE DOCTOR — SYSTEM HEALTH DIAGNOSTICS")
+            print("="*75)
+            doc = run_marketplace_doctor()
+            status_color = "✅" if doc["overall_status"] == "OPTIMAL_HEALTH" else ("⚠️" if "WARN" in doc["overall_status"] else "❌")
+            print(f"Overall Health: {status_color} {doc['overall_status']} ({doc['checks_passed']}/{doc['total_checks']} checks passed)\n")
+            for c in doc["checklist"]:
+                icon = "✅" if c["status"] == "PASS" else ("⚠️" if c["status"] == "WARN" else "❌")
+                print(f"  {icon} [{c['status']}] {c['name']} ({c['latency_ms']}ms)")
+                print(f"     Details: {c['details']}\n")
+            print("Recommendations:")
+            for r in doc["recommendations"]:
+                print(f"  • {r}")
+            print("="*75)
+
+        elif args.command == "repair":
+            print("="*75)
+            print("🛠️ AFFLITE MARKETPLACE AUTO-REPAIR & HEALING")
+            print("="*75)
+            rep = run_marketplace_repair()
+            for a in rep["actions_taken"]:
+                print(f"  • {a}")
+            print(f"\n✅ {rep['message']}")
+            print("="*75)
+
+        elif args.command == "ai-videos":
+            from afflite.ai_videos_crawler import crawl_fastmoss_ai_videos, query_top_ai_videos
+            max_p = 10 if args.pages == "all" else int(args.pages)
+            if not args.report_only:
+                crawl_fastmoss_ai_videos(category=args.category, max_pages=max_p, rank_type=args.rank_type, download_thumbs=args.download_thumbs)
+            print("\n" + "="*115)
+            print(f"🔥 BẢNG XẾP HẠNG VIDEO AI TMĐT TIKTOK HÀNG ĐẦU ({args.category.upper()}) — FASTMOSS TOP AI VIDEOS")
+            print("="*115)
+            rows = query_top_ai_videos(category=args.category, limit=args.limit, sort_by=args.sort)
+            print(f"{'HẠNG':<5} | {'SẢN PHẨM GẮN GIỎ':<32} | {'NGÀY ĐĂNG':<10} | {'HIỂN THỊ':<10} | {'ĐÃ BÁN':<8} | {'DOANH THU':<12} | {'ROAS':<6} | {'THUMB'}")
+            print("-" * 115)
+            for r in rows:
+                rev_txt = f"{r['revenue_gmv']/1e9:.2f} Tỷ ₫" if r['revenue_gmv'] >= 1e9 else f"{r['revenue_gmv']/1e6:.1f} Tr ₫"
+                imp_txt = f"{r['impressions_count']/1e6:.1f}M" if r['impressions_count'] >= 1e6 else f"{r['impressions_count']/1e3:.0f}k"
+                thumb_badge = "✅ OFFLINE" if os.path.exists(r.get("local_thumbnail_path", "")) else "🌐 URL"
+                print(f"#{r['rank_position']:<4} | {r['product_name'][:30]:<32} | {r['published_date']:<10} | {imp_txt:>9} | {r['sold_count']:>7,} | {rev_txt:>10} | {r['roas']:>5.2f} | {thumb_badge}")
+            print("="*115)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_ai_videos.db\n")
+
+        elif args.command == "ai-video-search":
+            from afflite.ai_videos_crawler import search_ai_videos_in_db
+            rows = search_ai_videos_in_db(args.query, limit=args.limit)
+            print("\n" + "="*115)
+            print(f"🔍 KẾT QUẢ TÌM KIẾM VIDEO AI VỚI TỪ KHÓA: '{args.query}' ({len(rows)} video)")
+            print("="*115)
+            print(f"{'HẠNG':<5} | {'SẢN PHẨM GẮN GIỎ':<32} | {'NGÀY ĐĂNG':<10} | {'HIỂN THỊ':<10} | {'ĐÃ BÁN':<8} | {'DOANH THU':<12} | {'ROAS':<6} | {'THUMB'}")
+            print("-" * 115)
+            for r in rows:
+                rev_txt = f"{r['revenue_gmv']/1e9:.2f} Tỷ ₫" if r['revenue_gmv'] >= 1e9 else f"{r['revenue_gmv']/1e6:.1f} Tr ₫"
+                imp_txt = f"{r['impressions_count']/1e6:.1f}M" if r['impressions_count'] >= 1e6 else f"{r['impressions_count']/1e3:.0f}k"
+                thumb_badge = "✅ OFFLINE" if os.path.exists(r.get("local_thumbnail_path", "")) else "🌐 URL"
+                print(f"#{r['rank_position']:<4} | {r['product_name'][:30]:<32} | {r['published_date']:<10} | {imp_txt:>9} | {r['sold_count']:>7,} | {rev_txt:>10} | {r['roas']:>5.2f} | {thumb_badge}")
+            print("="*115 + "\n")
+
+        elif args.command == "ai-video-pattern":
+            from afflite.ai_videos_crawler import get_ai_video_pattern_prompt
+            pat = get_ai_video_pattern_prompt(args.video_id)
+            if not pat:
+                print(f"❌ Không tìm thấy video AI với ID '{args.video_id}' trong database.")
+            else:
+                print("\n" + "="*105)
+                print(f"🎬 PHÂN TÍCH KỊCH BẢN AI & MẪU TÁI TẠO VIDEOFACTORY — ID: {pat['video_id']}")
+                print("="*105)
+                print(f"📦 Sản phẩm: {pat['product_name']}")
+                print(f"💰 Doanh thu tạo ra: {pat['revenue_gmv']/1e6:,.1f} Tr ₫ | 📈 ROAS: {pat['roas']} | 🤖 Loại AI: {pat['ai_video_type']}\n")
+                print("📝 KỊCH BẢN 6 CẢNH CHUẨN CRO:")
+                print(f"  • {pat['hook_script']}")
+                print(f"  • {pat['problem_scene']}")
+                print(f"  • {pat['solution_scene']}")
+                print(f"  • {pat['social_proof_scene']}")
+                print(f"  • {pat['cta_scene']}\n")
+                print("📋 VIDEOFACTORY AI PROMPT (SẴN SÀNG RENDER):")
+                print("-" * 105)
+                print(pat["generated_videofactory_prompt"])
+                print("="*105 + "\n")
+
+        elif args.command == "marketing-strategy":
+            from afflite.marketing_strategy_crawler import crawl_fastmoss_marketing_strategy, query_marketing_strategy
+            if not args.report_only:
+                crawl_fastmoss_marketing_strategy(region=args.region)
+            data = query_marketing_strategy(region=args.region)
+            print("\n" + "="*110)
+            print(f"📈 BẮT NHỊP THỊ TRƯỜNG: CHIẾN LƯỢC TIẾP THỊ & PHƯƠNG THỨC BÁN HÀNG ({args.region.upper()}) — FASTMOSS TAB 3")
+            print("="*110)
+            print("\n1️⃣  PHƯƠNG THỨC BÁN HÀNG CHÍNH (SALES CHANNELS TRAFFIC BREAKDOWN):")
+            print(f"{'PHƯƠNG THỨC':<40} | {'LƯỢT BÁN':<14} | {'TỶ TRỌNG':<10} | {'TĂNG TRƯỞNG MoM':<16} | {'TĂNG TRƯỞNG YoY'}")
+            print("-" * 110)
+            for m in data["sales_methods"]:
+                print(f"{m['method_name'][:38]:<40} | {m['sales_volume']/1e6:>8.2f} Tr đơn | {m['volume_share_pct']:>8.1f}% | +{m['growth_mom_pct']:>13.2f}% | +{m['growth_yoy_pct']:>11.1f}%")
+            print("\n2️⃣  KÊNH BÁN HÀNG TIKTOK SHOP (KOL/KOC AFFILIATE VS GIAN HÀNG TỰ VẬN HÀNH):")
+            print(f"{'LOẠI KÊNH BÁN HÀNG':<45} | {'LƯỢT BÁN TÍCH LŨY':<18} | {'THỊ PHẦN':<12} | {'TĂNG TRƯỞNG MoM'}")
+            print("-" * 110)
+            for c in data["channels"]:
+                print(f"{c['channel_type'][:43]:<45} | {c['sales_volume']/1e6:>12.2f} Tr đơn | {c['market_share_pct']:>10.1f}% | +{c['growth_mom_pct']:>12.2f}%")
+            print("\n3️⃣  XU HƯỚNG PHÂN KHÚC GIÁ & VÙNG CHUYỂN ĐỔI VÀNG (PRICE TIERS):")
+            print(f"{'PHÂN KHÚC GIÁ (₫)':<20} | {'TỶ LỆ SẢN PHẨM':<16} | {'TỶ LỆ ĐƠN BÁN':<16} | {'AOV TRUNG BÌNH':<16} | {'ĐÁNH GIÁ CHUYỂN ĐỔI'}")
+            print("-" * 110)
+            for pt in data["price_tiers"]:
+                sweet_badge = "🌟 VÙNG CHUYỂN ĐỔI VÀNG" if pt['conversion_sweetspot'] else ("Phụ kiện / Mồi nhử" if "< 100k" in pt['price_range'] else "Trung cao cấp")
+                print(f"{pt['price_range']:<20} | {pt['product_share_pct']:>13.1f}% | {pt['sales_share_pct']:>13.1f}% | {pt['avg_order_value']:>12,.0f} ₫ | {sweet_badge}")
+            print("="*110)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_category_trends.db\n")
+
+        elif args.command == "market-pulse":
+            from afflite.market_pulse_crawler import crawl_fastmoss_market_pulse, query_market_pulse
+            max_p = 5 if args.pages == "all" else int(args.pages)
+            if not args.report_only:
+                crawl_fastmoss_market_pulse(tab=args.tab, max_pages=max_p, region=args.region)
+            print("\n" + "="*115)
+            print(f"🌐 BẮT NHỊP THỊ TRƯỜNG & 4 GÓC PHẦN TƯ NGÀNH HÀNG ({args.region.upper()}) — FASTMOSS MARKET PULSE (TAB {args.tab})")
+            print("="*115)
+            rows = query_market_pulse(limit=args.limit, quadrant=args.quadrant)
+            print(f"{'HẠNG':<6} | {'NGÀNH HÀNG':<30} | {'LƯỢT BÁN':<12} | {'TĂNG TRƯỞNG':<12} | {'4 GÓC PHẦN TƯ':<24} | {'KÊNH ĐỀ XUẤT'}")
+            print("-" * 115)
+            for r in rows:
+                q_badge = "🟢 ĐẠI DƯƠNG XANH" if r['quadrant_type'] == 'UNEXPLORED_BLUE_OCEAN' else ("🌟 THIẾT YẾU" if r['quadrant_type'] == 'CORE_ESSENTIAL' else ("🟡 MỚI NỔI" if r['quadrant_type'] == 'EMERGING' else "ỔN ĐỊNH"))
+                growth_sign = f"+{r['sales_growth_pct']}%" if r['sales_growth_pct'] > 0 else f"{r['sales_growth_pct']}%"
+                print(f"#{r['latest_rank']:<5} | {r['category_name'][:28]:<30} | {r['latest_sold']/1e6:<10.2f}M | {growth_sign:<12} | {q_badge:<24} | {r['recommended_channel']}")
+            print("="*115)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_category_trends.db\n")
+
+        elif args.command == "market-pulse-search":
+            from afflite.market_pulse_crawler import search_market_pulse_in_db
+            rows = search_market_pulse_in_db(args.query, limit=args.limit)
+            print("\n" + "="*115)
+            print(f"🔍 KẾT QUẢ TÌM KIẾM BẮT NHỊP THỊ TRƯỜNG: '{args.query}' ({len(rows)} ngành hàng)")
+            print("="*115)
+            print(f"{'HẠNG':<6} | {'NGÀNH HÀNG':<30} | {'LƯỢT BÁN':<12} | {'TĂNG TRƯỞNG':<12} | {'4 GÓC PHẦN TƯ':<24} | {'KÊNH ĐỀ XUẤT'}")
+            print("-" * 115)
+            for r in rows:
+                q_badge = "🟢 ĐẠI DƯƠNG XANH" if r['quadrant_type'] == 'UNEXPLORED_BLUE_OCEAN' else ("🌟 THIẾT YẾU" if r['quadrant_type'] == 'CORE_ESSENTIAL' else ("🟡 MỚI NỔI" if r['quadrant_type'] == 'EMERGING' else "ỔN ĐỊNH"))
+                growth_sign = f"+{r['sales_growth_pct']}%" if r['sales_growth_pct'] > 0 else f"{r['sales_growth_pct']}%"
+                print(f"#{r['latest_rank']:<5} | {r['category_name'][:28]:<30} | {r['latest_sold']/1e6:<10.2f}M | {growth_sign:<12} | {q_badge:<24} | {r['recommended_channel']}")
+            print("="*115 + "\n")
+
+        elif args.command == "hotlist":
+            from afflite.hotlist_crawler import crawl_fastmoss_hotlist, query_hotlist_products
+            max_p = 10 if args.pages == "all" else int(args.pages)
+            if not args.report_only:
+                crawl_fastmoss_hotlist(region=args.region, max_pages=max_p)
+            print("\n" + "="*105)
+            print(f"🔥 BẢNG XẾP HẠNG SẢN PHẨM HOT NHẤT TIKTOK SHOP ({args.region.upper()}) — FASTMOSS E-COMMERCE HOTLIST")
+            print("="*105)
+            rows = query_hotlist_products(limit=args.limit, sort_by=args.sort)
+            print(f"{'HẠNG':<6} | {'TÊN SẢN PHẨM HOT':<36} | {'NGÀNH HÀNG':<26} | {'ĐÃ BÁN':<10} | {'GMV 28D':<12} | {'HOA HỒNG':<8} | {'WIN'}")
+            print("-" * 105)
+            for r in rows:
+                gmv_txt = f"{r['gmv_28d']/1e9:.1f} Tỷ đ" if r['gmv_28d'] >= 1e9 else f"{r['gmv_28d']/1e6:.0f} Tr đ"
+                print(f"#{r['rank_position']:<5} | {r['product_name'][:34]:<36} | {r['category'][:24]:<26} | {r['total_sold']:<10,} | {gmv_txt:>10} | {r['commission_rate']:>6.1f}% | 🌟 {r['win_score']:.1f}")
+            print("="*105)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_products.db\n")
+
+        elif args.command == "hotlist-search":
+            from afflite.hotlist_crawler import search_hotlist_in_db
+            rows = search_hotlist_in_db(args.query, limit=args.limit)
+            print("\n" + "="*105)
+            print(f"🔍 KẾT QUẢ TÌM KIẾM SẢN PHẨM HOT VỚI TỪ KHÓA: '{args.query}' ({len(rows)} sản phẩm)")
+            print("="*105)
+            print(f"{'HẠNG':<6} | {'TÊN SẢN PHẨM HOT':<36} | {'NGÀNH HÀNG':<26} | {'ĐÃ BÁN':<10} | {'GMV 28D':<12} | {'HOA HỒNG':<8} | {'WIN'}")
+            print("-" * 105)
+            for r in rows:
+                gmv_txt = f"{r['gmv_28d']/1e9:.1f} Tỷ đ" if r['gmv_28d'] >= 1e9 else f"{r['gmv_28d']/1e6:.0f} Tr đ"
+                print(f"#{r['rank_position']:<5} | {r['product_name'][:34]:<36} | {r['category'][:24]:<26} | {r['total_sold']:<10,} | {gmv_txt:>10} | {r['commission_rate']:>6.1f}% | 🌟 {r['win_score']:.1f}")
+            print("="*105 + "\n")
+
+        elif args.command == "mcn-leaderboard":
+            from afflite.mcn_crawler import crawl_fastmoss_mcn_leaderboard, query_mcn_leaderboard
+            max_p = 30 if args.pages == "all" else int(args.pages)
+            if not args.report_only:
+                crawl_fastmoss_mcn_leaderboard(region=args.region, max_pages=max_p)
+            print("\n" + "="*95)
+            print(f"🏢 BẢNG XẾP HẠNG MCN & AGENCY TIKTOK SHOP HÀNG ĐẦU ({args.region.upper()}) — FASTMOSS LEADERBOARD")
+            print("="*95)
+            rows = query_mcn_leaderboard(limit=args.limit, sort_by=args.sort)
+            print(f"{'HẠNG':<6} | {'TÊN MCN / AGENCY':<30} | {'PHÂN HẠNG':<16} | {'CREATORS':<10} | {'FOLLOWERS':<12} | {'GMV 28 NGÀY':<12}")
+            print("-" * 95)
+            for r in rows:
+                tier_badge = "🏆 MEGA TIER 1" if r['tier_level'] == 'TIER_1_MEGA' else ("⚡ GROWTH TIER 2" if r['tier_level'] == 'TIER_2_GROWTH' else "BOUTIQUE")
+                gmv_bil = r['latest_gmv_28d'] / 1_000_000_000.0
+                print(f"#{r['latest_rank']:<5} | {r['mcn_name'][:28]:<30} | {tier_badge:<16} | {r['latest_creator_count']:<10,} | {r['latest_followers']/1e6:<10.1f}M | {gmv_bil:>8.1f} Tỷ đ")
+            print("="*95)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_mcn_agencies.db\n")
+
+        elif args.command == "mcn-search":
+            from afflite.mcn_crawler import search_mcn_in_db
+            rows = search_mcn_in_db(args.query, limit=args.limit)
+            print("\n" + "="*95)
+            print(f"🔍 KẾT QUẢ TÌM KIẾM MCN AGENCY VỚI TỪ KHÓA: '{args.query}' ({len(rows)} Agency)")
+            print("="*95)
+            print(f"{'HẠNG':<6} | {'TÊN MCN / AGENCY':<30} | {'PHÂN HẠNG':<16} | {'CREATORS':<10} | {'FOLLOWERS':<12} | {'GMV 28 NGÀY':<12}")
+            print("-" * 95)
+            for r in rows:
+                tier_badge = "🏆 MEGA TIER 1" if r['tier_level'] == 'TIER_1_MEGA' else ("⚡ GROWTH TIER 2" if r['tier_level'] == 'TIER_2_GROWTH' else "BOUTIQUE")
+                gmv_bil = r['latest_gmv_28d'] / 1_000_000_000.0
+                print(f"#{r['latest_rank']:<5} | {r['mcn_name'][:28]:<30} | {tier_badge:<16} | {r['latest_creator_count']:<10,} | {r['latest_followers']/1e6:<10.1f}M | {gmv_bil:>8.1f} Tỷ đ")
+            print("="*95 + "\n")
+
+        elif args.command == "hashtag-search":
+            from afflite.hashtag_niche_analyzer import search_hashtags_in_db
+            res = search_hashtags_in_db(args.query, limit=args.limit)
+            print("\n" + "="*85)
+            print(f"🔍 KẾT QUẢ TÌM KIẾM HASHTAG VỚI TỪ KHÓA: '{args.query}' ({len(res)} thẻ)")
+            print("="*85)
+            print(f"{'HẠNG':<6} | {'THẺ HASHTAG':<24} | {'NGÀNH HÀNG':<32} | {'TRẠNG THÁI':<15} | {'LƯỢT XEM':<12}")
+            print("-" * 85)
+            for r in res:
+                badge = "🔥 BÙNG NỔ" if r['growth_status'] == 'EXPLODING' else ("⚡ TĂNG MẠNH" if r['growth_status'] == 'HIGH_GROWTH' else ("✨ MỚI" if r['growth_status'] == 'NEW_ENTRY' else "ỔN ĐỊNH"))
+                print(f"#{r['latest_rank']:<5} | {r['tag_name'][:22]:<24} | {r['category_industry'][:30]:<32} | {badge:<15} | {r['latest_views']:<12,}")
+            print("="*85)
+            print(f"💡 Phân tích chiến lược ngách video: Chạy 'afflite hashtag-niche <tên_thẻ>'\n")
+
+        elif args.command == "hashtag-niche":
+            from afflite.hashtag_niche_analyzer import analyze_hashtag_niche_competition
+            res = analyze_hashtag_niche_competition(args.tag)
+            if "error" in res:
+                print(f"❌ Lỗi: {res['error']}")
+            else:
+                print("\n" + "="*85)
+                print(f"⚔️ BẢN ĐỒ ĐỐI ĐẦU VIDEO VS VIDEO & THẨM ĐỊNH NGÁCH: '{res['tag_name']}'")
+                print("="*85)
+                print(f"🏆 Điểm Cơ Hội Ngách (Niche Opportunity Score): {res['opportunity_score']} / 100")
+                print(f"📢 Đánh Giá: {res['verdict']}")
+                print(f"⚠️ Mức Độ Rủi Ro: {res['risk_level']} | Tổng Lượt Xem: {res['total_views']:,} | Số Video: {res['video_count']:,}\n")
+                print("🥊 MA TRẬN ĐỐI ĐẦU VIDEO VS VIDEO TRÊN TIKTOK:")
+                for v in res["video_battle_matrix"]:
+                    print(f"  • {v['video_type']} ({v.get('creator', '')})")
+                    if 'est_views' in v:
+                        print(f"    - Ước tính views: {v['est_views']} | Tương tác: {v.get('engagement_rate', 'N/A')}")
+                        print(f"    - Công thức Hook: {v.get('hook_formula', '')}")
+                        print(f"    - Yếu tố thắng: {v.get('winning_factor', '')}\n")
+                    else:
+                        print(f"    - Mục tiêu views: {v.get('target_views', '')}")
+                        print(f"    - Hook gợi ý: {v.get('recommended_hook', '')}")
+                        print(f"    - Lợi thế AI: {v.get('winning_factor', '')}\n")
+                print(f"🏷️ Bộ Hashtag Gợi Ý Khi Đăng Video: {' '.join(res['recommended_tags_combo'])}")
+                print("="*85 + "\n")
+
+        elif args.command == "hashtag-trends":
+            from afflite.hashtag_trends_crawler import crawl_fastmoss_hashtag_trends
+            from afflite.category_trends_db import get_trends_connection
+            max_p = 50 if args.pages == "all" else int(args.pages)
+            if not args.report_only:
+                crawl_fastmoss_hashtag_trends(region=args.region, max_pages=max_p)
+            print("\n" + "="*85)
+            print(f"🏷️ TOP HASHTAG & TOPIC XU HƯỚNG TIKTOK SHOP ({args.region.upper()}) — FASTMOSS INSIGHTS")
+            print("="*85)
+            conn = get_trends_connection()
+            cursor = conn.cursor()
+            cursor.execute("SELECT latest_rank, tag_name, category_industry, growth_status, latest_views FROM hashtag_trend_analytics ORDER BY latest_rank ASC LIMIT 10")
+            rows = cursor.fetchall()
+            print(f"{'HẠNG':<6} | {'THẺ HASHTAG':<24} | {'NGÀNH HÀNG':<32} | {'TRẠNG THÁI':<15} | {'LƯỢT XEM':<12}")
+            print("-" * 85)
+            for r in rows:
+                badge = "🔥 BÙNG NỔ" if r['growth_status'] == 'EXPLODING' else ("⚡ TĂNG MẠNH" if r['growth_status'] == 'HIGH_GROWTH' else ("✨ MỚI" if r['growth_status'] == 'NEW_ENTRY' else "ỔN ĐỊNH"))
+                print(f"#{r['latest_rank']:<5} | {r['tag_name'][:22]:<24} | {r['category_industry'][:30]:<32} | {badge:<15} | {r['latest_views']:<12,}")
+            print("="*85)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_category_trends.db\n")
+            conn.close()
+
+        elif args.command == "category-trends":
+            from afflite.category_trends_crawler import crawl_fastmoss_category_trends
+            from afflite.category_trends_db import get_trends_connection
+            max_p = 50 if args.pages == "all" else int(args.pages)
+            if not args.report_only:
+                crawl_fastmoss_category_trends(region=args.region, max_pages=max_p)
+            print("\n" + "="*85)
+            print(f"🔥 TOP DANH MỤC XU HƯỚNG BÙNG NỔ TIKTOK SHOP ({args.region.upper()}) — FASTMOSS INTELLIGENCE")
+            print("="*85)
+            conn = get_trends_connection()
+            cursor = conn.cursor()
+            cursor.execute("SELECT latest_rank, category_name, growth_trend, latest_heat_index, latest_impressions FROM category_trend_analytics ORDER BY latest_rank ASC LIMIT 10")
+            rows = cursor.fetchall()
+            print(f"{'HẠNG':<6} | {'DANH MỤC XU HƯỚNG':<35} | {'XU HƯỚNG':<15} | {'ĐỘ NÓNG':<10} | {'LƯỢT XEM':<12}")
+            print("-" * 85)
+            for r in rows:
+                trend_badge = "🔥 TĂNG TRƯỞNG" if r['growth_trend'] == 'RAPID_GROWTH' else ("✨ MỚI LỌT TOP" if r['growth_trend'] == 'NEW_ENTRY' else "ỔN ĐỊNH")
+                print(f"#{r['latest_rank']:<5} | {r['category_name'][:33]:<35} | {trend_badge:<15} | {r['latest_heat_index']:<10,.0f} | {r['latest_impressions']:<12,}")
+            print("="*85)
+            print("📁 Dữ liệu lưu tại: /Volumes/Agency/Products/data/fastmoss_category_trends.db\n")
+            conn.close()
+
+        elif args.command == "report":
+            conn = get_connection()
+            cursor = conn.cursor()
+            print("="*85)
+            print("📊 AFFLITE MULTI-PLATFORM INTELLIGENCE REPORT")
+            print("="*85)
+            print("\n1️⃣  KHO DỮ LIỆU SẢN PHẨM E-COMMERCE GỐC (NATIVE PRODUCTS.DB — ZERO CLUTTER):")
+            cursor.execute("SELECT id, platform, product_name, sale_price_min, sale_price_max, total_sold, rating_score, win_potential_score FROM products ORDER BY win_potential_score DESC")
+            prods = cursor.fetchall()
+            for p in prods:
+                plat = f"🛒 [{p['platform']}]"
+                print(f"  {plat} {p['product_name'][:50]}...")
+                print(f"    ID: {p['id']} | Giá: {p['sale_price_min']:,.0f}đ - {p['sale_price_max']:,.0f}đ | Đã bán: {p['total_sold']:,} | Win: {p['win_potential_score']}/10 🏆\n")
+            
+            cursor.execute("SELECT COUNT(*) as cnt FROM product_variants")
+            vcnt = cursor.fetchone()['cnt']
+            cursor.execute("SELECT COUNT(*) as cnt FROM product_reviews")
+            rcnt = cursor.fetchone()['cnt']
+            cursor.execute("SELECT COUNT(*) as cnt FROM shops")
+            scnt = cursor.fetchone()['cnt']
+            print(f"  📦 Biến thể SKU gốc: {vcnt} | ⭐ Reviews hạt giống: {rcnt} | 🏪 Gian hàng: {scnt}")
+            conn.close()
+
+            # FastMoss Dedicated Intelligence Section
+            try:
+                from afflite.fastmoss_products_db import get_fastmoss_products_connection
+                f_conn = get_fastmoss_products_connection()
+                f_cur = f_conn.cursor()
+                f_cur.execute("SELECT COUNT(*) as cnt FROM fastmoss_products")
+                fm_prod_cnt = f_cur.fetchone()['cnt']
+                f_cur.execute("SELECT COUNT(*) as cnt FROM fastmoss_hotlist_snapshots")
+                fm_hot_cnt = f_cur.fetchone()['cnt']
+                f_cur.execute("SELECT COUNT(*) as cnt FROM fastmoss_benchmark_videos")
+                fm_vid_cnt = f_cur.fetchone()['cnt']
+                f_conn.close()
+                print("\n2️⃣  TÌNH BÁO THỊ TRƯỜNG FASTMOSS (FASTMOSS DEDICATED DATABASES):")
+                print(f"  🔥 Hotlist Snapshots: {fm_hot_cnt} | 📦 FastMoss Products: {fm_prod_cnt} | 🎬 Benchmark Videos: {fm_vid_cnt}")
+                print(f"  📁 Cơ sở dữ liệu: fastmoss_products.db, fastmoss_category_trends.db, fastmoss_mcn_agencies.db, fastmoss_ai_videos.db")
+            except Exception:
+                pass
+            print("="*85 + "\n")
+
+
+
+        else:
+            parser.print_help()
+    except MarketplaceError as me:
+        print(f"\n❌ [Marketplace Error] {me.error_code}: {me.message}", file=sys.stderr)
+        print(f"💡 Suggestion: {me.suggestion}\n", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        print(f"\n❌ [Unexpected Error] {e}", file=sys.stderr)
+        print("💡 Suggestion: Run 'afflite doctor' to diagnose system issues.\n", file=sys.stderr)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

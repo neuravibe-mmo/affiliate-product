@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7601010000017875879",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7601010000017875879",
+  "caption_original": "Bánh Tráng Catsky Sốt Bơ Me đỉnh chóp #him_zhen9 #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7601010000017875879.mp4",
+  "mp4_sha256": "2f2f28c6af37be15ecf3f6843fa8838b002b0718d4d2fd91d53b7218f2e0ee8e",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4064558,
+    "like_count": 24245,
+    "gmv_vnd": 163581019.0,
+    "orders": 16484,
+    "has_yellow_cart": true,
+    "product_name": "Bánh Tráng Catsky Sốt Bơ Me",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

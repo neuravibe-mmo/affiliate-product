@@ -1,0 +1,25 @@
+{
+  "status": "RAG_CORPUS_BUILT",
+  "output_directory": "/Volumes/Agency/Products/knowledge_base/rag_corpus",
+  "total_modules": 4,
+  "modules": {
+    "hooks": {
+      "json_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/01_HOOK_ARCHETYPES_RAG.json",
+      "md_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/hook-archetypes.md",
+      "total_hooks": 27
+    },
+    "objections": {
+      "json_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/02_OBJECTION_HANDLING_RAG.json",
+      "md_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/objection-handling.md",
+      "total_objections": 5
+    },
+    "yellow_cart": {
+      "json_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/05_YELLOW_CART_CONVERSIONS_RAG.json",
+      "md_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/yellow-cart-conversions.md",
+      "total_ctas": 3
+    },
+    "fmcg_playbook": {
+      "md_path": "/Volumes/Agency/Products/knowledge_base/rag_corpus/low-ticket-fmcg.md"
+    }
+  }
+}

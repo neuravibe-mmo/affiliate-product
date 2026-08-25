@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614030000017875887",
+  "canonical_url": "https://www.tiktok.com/@onggiaoreview/video/7614030000017875887",
+  "caption_original": "Dụng Cụ Mài Dao 3 Cấp Độ Chống Trượt đỉnh chóp #onggiaoreview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7614030000017875887.mp4",
+  "mp4_sha256": "8af9022129b82023dc42d0417b4e321dce086759442019802ab230235207a4c0",
+  "creator": {
+    "handle": "onggiaoreview",
+    "profile_url": "https://www.tiktok.com/@onggiaoreview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8733982,
+    "like_count": 148042,
+    "gmv_vnd": 442148513.0,
+    "orders": 15714,
+    "has_yellow_cart": true,
+    "product_name": "Dụng Cụ Mài Dao 3 Cấp Độ Chống Trượt",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

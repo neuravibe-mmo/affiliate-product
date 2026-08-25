@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7617090000017875880",
+  "canonical_url": "https://www.tiktok.com/@review_co_tam/video/7617090000017875880",
+  "caption_original": "Gối Chống Mỏi Lưng Công Thái Học đỉnh chóp #review_co_tam #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7617090000017875880.mp4",
+  "creator": {
+    "handle": "review_co_tam",
+    "profile_url": "https://www.tiktok.com/@review_co_tam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/review_co_tam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 686527,
+    "like_count": 41601,
+    "gmv_vnd": 604033723.0,
+    "orders": 1965,
+    "has_yellow_cart": true,
+    "product_name": "Gối Chống Mỏi Lưng Công Thái Học",
+    "evidence_paths": [
+      "data/evidence/fastmoss/review_co_tam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "95aee3f81211e80339bf5dbcd04dbfbbd6f943570af1ac1604800128f7df2810"
+}

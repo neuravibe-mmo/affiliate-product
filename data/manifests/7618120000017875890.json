@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7618120000017875890",
+  "canonical_url": "https://www.tiktok.com/@nghien_nha_decor/video/7618120000017875890",
+  "caption_original": "Đèn Cây Đứng Phòng Khách Phong Cách Bắc Âu đỉnh chóp #nghien_nha_decor #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7618120000017875890.mp4",
+  "mp4_sha256": "61539c06787d7a65fa9578a02bd776c62e618cac20d1b93d699fbe9839f246b6",
+  "creator": {
+    "handle": "nghien_nha_decor",
+    "profile_url": "https://www.tiktok.com/@nghien_nha_decor",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4198570,
+    "like_count": 123418,
+    "gmv_vnd": 809672694.0,
+    "orders": 4667,
+    "has_yellow_cart": true,
+    "product_name": "Đèn Cây Đứng Phòng Khách Phong Cách Bắc Âu",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

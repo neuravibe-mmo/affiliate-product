@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620080000017875891",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620080000017875891",
+  "caption_original": "Quạt Tản Nhiệt Điện Thoại Sò Lạnh Gaming đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620080000017875891.mp4",
+  "mp4_sha256": "7379cd87ac598e682b0c0d49126ec2f4567d43969aaefaf82e68e03723681f85",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5889989,
+    "like_count": 71732,
+    "gmv_vnd": 361959062.0,
+    "orders": 13747,
+    "has_yellow_cart": true,
+    "product_name": "Quạt Tản Nhiệt Điện Thoại Sò Lạnh Gaming",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7605100000017875878",
+  "canonical_url": "https://www.tiktok.com/@an_cung_ong_hoang/video/7605100000017875878",
+  "caption_original": "Tai Heo Ngâm Chua Ngọt Giòn Sần Sật đỉnh chóp #an_cung_ong_hoang #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7605100000017875878.mp4",
+  "creator": {
+    "handle": "an_cung_ong_hoang",
+    "profile_url": "https://www.tiktok.com/@an_cung_ong_hoang",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5422875,
+    "like_count": 82053,
+    "gmv_vnd": 802678715.0,
+    "orders": 1451,
+    "has_yellow_cart": true,
+    "product_name": "Tai Heo Ngâm Chua Ngọt Giòn Sần Sật",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "bcd874b293642077ad99b695690bb87a405c7139368cd6ba652aa095a9edd132"
+}

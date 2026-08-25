@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7602030000017875880",
+  "canonical_url": "https://www.tiktok.com/@bep_nam_chill/video/7602030000017875880",
+  "caption_original": "Mì Trộn Cay Phô Mai đỉnh chóp #bep_nam_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7602030000017875880.mp4",
+  "mp4_sha256": "57d1a6257cd8d89431f7d3a4045930b419545565424051eca7aec0b4bb06fdb0",
+  "creator": {
+    "handle": "bep_nam_chill",
+    "profile_url": "https://www.tiktok.com/@bep_nam_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3179762,
+    "like_count": 72070,
+    "gmv_vnd": 905508904.0,
+    "orders": 5783,
+    "has_yellow_cart": true,
+    "product_name": "Mì Trộn Cay Phô Mai",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_nam_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

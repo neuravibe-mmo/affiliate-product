@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7605030000017875881",
+  "canonical_url": "https://www.tiktok.com/@an_cung_ong_hoang/video/7605030000017875881",
+  "caption_original": "Chân Gà Rút Xương Sốt Thái đỉnh chóp #an_cung_ong_hoang #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7605030000017875881.mp4",
+  "mp4_sha256": "32aa348a7a2e67bb9374c6e559d59fbac0522a5b5e8745c0722f5c68ff4df01e",
+  "creator": {
+    "handle": "an_cung_ong_hoang",
+    "profile_url": "https://www.tiktok.com/@an_cung_ong_hoang",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4204911,
+    "like_count": 214200,
+    "gmv_vnd": 851868328.0,
+    "orders": 15347,
+    "has_yellow_cart": true,
+    "product_name": "Chân Gà Rút Xương Sốt Thái",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

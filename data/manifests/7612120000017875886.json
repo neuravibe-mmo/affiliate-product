@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7612120000017875886",
+  "canonical_url": "https://www.tiktok.com/@cuoc_song_tien_ich/video/7612120000017875886",
+  "caption_original": "Kẹp Treo Chổi Dán Tường Không Khoan đỉnh chóp #cuoc_song_tien_ich #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7612120000017875886.mp4",
+  "mp4_sha256": "4de34e98f4675ea6f45a1d1f417990188879f3f0ee50e2c6e40b91cbbede68f9",
+  "creator": {
+    "handle": "cuoc_song_tien_ich",
+    "profile_url": "https://www.tiktok.com/@cuoc_song_tien_ich",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 9477321,
+    "like_count": 33044,
+    "gmv_vnd": 415982859.0,
+    "orders": 15477,
+    "has_yellow_cart": true,
+    "product_name": "Kẹp Treo Chổi Dán Tường Không Khoan",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

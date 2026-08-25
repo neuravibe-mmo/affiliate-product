@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7605050000017875881",
+  "canonical_url": "https://www.tiktok.com/@an_cung_ong_hoang/video/7605050000017875881",
+  "caption_original": "Da Heo Chiên Giòn Lắc Phô Mai đỉnh chóp #an_cung_ong_hoang #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7605050000017875881.mp4",
+  "mp4_sha256": "477510218c742bfd8a4bac386da0b0bed1fa2e456a0bde3b05d81a8f59cdd6a9",
+  "creator": {
+    "handle": "an_cung_ong_hoang",
+    "profile_url": "https://www.tiktok.com/@an_cung_ong_hoang",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1160306,
+    "like_count": 52114,
+    "gmv_vnd": 263904173.0,
+    "orders": 16788,
+    "has_yellow_cart": true,
+    "product_name": "Da Heo Chiên Giòn Lắc Phô Mai",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

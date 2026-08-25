@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7616080000017875889",
+  "canonical_url": "https://www.tiktok.com/@ngoc.decor.home/video/7616080000017875889",
+  "caption_original": "Giỏ Đựng Quần Áo Gấp Gọn Khung Sắt đỉnh chóp #ngoc.decor.home #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7616080000017875889.mp4",
+  "mp4_sha256": "96c2fc02c2fcb177c734a8ae97a7520b293f13e36282c8d3e8ccf1c4ecdc3415",
+  "creator": {
+    "handle": "ngoc.decor.home",
+    "profile_url": "https://www.tiktok.com/@ngoc.decor.home",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8511977,
+    "like_count": 57184,
+    "gmv_vnd": 690385646.0,
+    "orders": 7783,
+    "has_yellow_cart": true,
+    "product_name": "Giỏ Đựng Quần Áo Gấp Gọn Khung Sắt",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

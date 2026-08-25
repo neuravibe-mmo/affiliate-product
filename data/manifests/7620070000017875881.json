@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620070000017875881",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620070000017875881",
+  "caption_original": "Mic Thu Âm Cài Áo Không Dây Type-C đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620070000017875881.mp4",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 443821,
+    "like_count": 122357,
+    "gmv_vnd": 417520693.0,
+    "orders": 1813,
+    "has_yellow_cart": true,
+    "product_name": "Mic Thu Âm Cài Áo Không Dây Type-C",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "9121768a40c42c961b8ffc44a94f2f1b65d57c04c3b71f494f9028e77161188b"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7599628008449723649",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7599628008449723649",
+  "caption_original": "Không trôi luôn 🫣 #himxngot #fyp ",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7599628008449723649.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8136834,
+    "like_count": 58207,
+    "gmv_vnd": 106486649.0,
+    "orders": 10973,
+    "has_yellow_cart": true,
+    "product_name": "Không trôi luôn 🫣 #himxngot #fyp ",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "bbd8bb1c78755b41c8fc118144f22e27a1facf620a77dcb987f8f31beed41c9b"
+}

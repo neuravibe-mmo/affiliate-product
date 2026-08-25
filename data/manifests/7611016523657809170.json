@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7611016523657809170",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7611016523657809170",
+  "caption_original": "Cả nhà cùng cuốnn =)) #himxngot #fyp",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7611016523657809170.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 16700000,
+    "like_count": 204000,
+    "gmv_vnd": 972480000.0,
+    "orders": 14800,
+    "has_yellow_cart": true,
+    "product_name": "Bánh Tráng Phơi Sương Catsky Food",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "831175cc908902845afb4f05139a3a52ad2efec0158408db19886921482b5345"
+}

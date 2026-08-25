@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619060000017875881",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619060000017875881",
+  "caption_original": "Củ Sạc Nhanh GaN 65W Trong Suốt 3 Cổng đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619060000017875881.mp4",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2825720,
+    "like_count": 179960,
+    "gmv_vnd": 819262918.0,
+    "orders": 1799,
+    "has_yellow_cart": true,
+    "product_name": "Củ Sạc Nhanh GaN 65W Trong Suốt 3 Cổng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "f9bc155d65f965c19b0cf2f5b7797ecd5d4aa2d2bcbe0e26078f6192f71177a0"
+}

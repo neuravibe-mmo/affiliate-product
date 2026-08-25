@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 TikTok Affiliate Creator Intelligence SQLite Database Manager & Schema
-Database: /Volumes/Agency/Products/data/tiktok_creators.db
+Legacy/seed database: /Volumes/Agency/Products/data/quarantine_mock/databases/tiktok_creators.db
 """
 import os
 import json
 import sqlite3
 from typing import List, Dict, Optional, Any
 
-DEFAULT_TIKTOK_CREATORS_DB_PATH = "/Volumes/Agency/Products/data/tiktok_creators.db"
+DEFAULT_TIKTOK_CREATORS_DB_PATH = "/Volumes/Agency/Products/data/quarantine_mock/databases/tiktok_creators.db"
 
 
 def get_creators_connection(db_path: Optional[str] = None) -> sqlite3.Connection:

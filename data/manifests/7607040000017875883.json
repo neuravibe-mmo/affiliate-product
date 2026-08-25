@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7607040000017875883",
+  "canonical_url": "https://www.tiktok.com/@home_smart_life/video/7607040000017875883",
+  "caption_original": "Bình Xịt Tẩy Dầu Mỡ Bếp Ga Cực Mạnh đỉnh chóp #home_smart_life #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7607040000017875883.mp4",
+  "mp4_sha256": "9cc3ead8b5ab037d23618078b611fd23952245fe4a7a98c2775f0235c2d66c12",
+  "creator": {
+    "handle": "home_smart_life",
+    "profile_url": "https://www.tiktok.com/@home_smart_life",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 9000600,
+    "like_count": 154701,
+    "gmv_vnd": 302092211.0,
+    "orders": 10112,
+    "has_yellow_cart": true,
+    "product_name": "Bình Xịt Tẩy Dầu Mỡ Bếp Ga Cực Mạnh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

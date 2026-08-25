@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7622010000017875893",
+  "canonical_url": "https://www.tiktok.com/@trainghiemso/video/7622010000017875893",
+  "caption_original": "Củ Sạc GaN 100W 4 Cổng Sạc Cùng Lúc đỉnh chóp #trainghiemso #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7622010000017875893.mp4",
+  "mp4_sha256": "66590913ad35e9a84ddf507e64e0a47e6ff370353c789cfcac3f48ab05bbbf1c",
+  "creator": {
+    "handle": "trainghiemso",
+    "profile_url": "https://www.tiktok.com/@trainghiemso",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2293624,
+    "like_count": 112612,
+    "gmv_vnd": 844218100.0,
+    "orders": 12479,
+    "has_yellow_cart": true,
+    "product_name": "Củ Sạc GaN 100W 4 Cổng Sạc Cùng Lúc",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

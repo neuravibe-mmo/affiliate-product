@@ -1,0 +1,22 @@
+{
+  "schema_version": "verified-transcript-review@1",
+  "provenance_type": "MANUAL_SEMANTIC_REVIEW",
+  "video_id": "7656047533231295752",
+  "reviewed_at": "2026-08-24T18:46:13+07:00",
+  "model": "mlx-community/whisper-large-v3-turbo",
+  "policy": "Chỉ đánh dấu đoạn nghi sai; không sửa hoặc tự điền từ chưa nghe đối chứng.",
+  "flags": [
+    {
+      "segment_index": 0,
+      "reason": "Cụm 'dài tầng 2 mét' có dấu hiệu nhận dạng sai từ; giữ nguyên raw text và yêu cầu nghe lại."
+    },
+    {
+      "segment_index": 1,
+      "reason": "Cụm 'sạc nhanh tầng 30W' có dấu hiệu nhận dạng sai từ; giữ nguyên raw text và yêu cầu nghe lại."
+    },
+    {
+      "segment_index": 2,
+      "reason": "Tên chip 'IOR Ice' chưa đối chiếu được với hình/nguồn sản phẩm; không dùng làm claim cho tới khi nghe hoặc kiểm tra spec."
+    }
+  ]
+}

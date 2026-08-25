@@ -39,12 +39,18 @@ keywords = [
 requires-python = ">=3.9"
 dependencies = []
 
+[project.optional-dependencies]
+verified = [
+  "mlx-whisper",
+]
+
 [project.urls]
 Homepage = "https://github.com/tody-agent/affiliate-marketplace-connector"
 Repository = "https://github.com/tody-agent/affiliate-marketplace-connector.git"
 Issues = "https://github.com/tody-agent/affiliate-marketplace-connector/issues"
 
 [project.scripts]
+affiliate = "afflite.cli:main"
 afflite = "afflite.cli:main"
 affiliate-marketplace-mcp = "afflite.mcp_server:main"
 shopee-cli = "shopee_cli:main"

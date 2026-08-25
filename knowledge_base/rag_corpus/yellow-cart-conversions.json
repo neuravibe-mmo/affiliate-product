@@ -1,0 +1,32 @@
+[
+  {
+    "cta_id": "cart_scarcity_fomo_01",
+    "cta_archetype": "Scarcity_Voucher_Urgency",
+    "price_tier": "All_Tiers",
+    "trigger_action": "Ngón tay trỏ thẳng xuống góc dưới bên trái 45°",
+    "script_dialogue_vi": "Hãng đang trợ giá số lượng có hạn và mở mã freeship extra ngay trong giỏ hàng màu vàng góc trái, anh em bấm vào kiểm tra xem còn kịp không nhé!",
+    "visual_cue": "Icon giỏ hàng vàng nhấp nháy + Mũi tên đỏ động chỉ góc dưới trái",
+    "optimal_timecode": "2.5s trước khi kết thúc video",
+    "ctr_boost_pct": 42.8
+  },
+  {
+    "cta_id": "cart_price_anchor_contrast_02",
+    "cta_archetype": "Price_Anchor_Drop",
+    "price_tier": "Under_150k",
+    "trigger_action": "Cầm sản phẩm lắc nhẹ, góc máy cận cảnh",
+    "script_dialogue_vi": "Bình thường một set này ngoài quán bán hơn trăm nghìn, hôm nay trên giỏ hàng TikTok Shop sale chưa bằng một bát phở, link deal hời mình ghim ngay bên dưới!",
+    "visual_cue": "Chữ pop-up: 'GIẢM TỪ 120K -> 49K TRONG GIỎ HÀNG'",
+    "optimal_timecode": "3.0s trước khi kết thúc video",
+    "ctr_boost_pct": 51.5
+  },
+  {
+    "cta_id": "cart_curated_pick_03",
+    "cta_archetype": "Curated_Recommendation",
+    "price_tier": "150k_500k",
+    "trigger_action": "Chỉ vào phiên bản màu/cấu hình được khuyên dùng",
+    "script_dialogue_vi": "Trong 4 phân loại thì mình khuyên thật anh em chọn đúng bản màu đen nhám này là đáng tiền nhất, link chính hãng đổi trả 15 ngày mình để sẵn góc trái nha.",
+    "visual_cue": "Khung viền sáng highlight phiên bản khuyên dùng",
+    "optimal_timecode": "2.8s trước khi kết thúc video",
+    "ctr_boost_pct": 38.0
+  }
+]

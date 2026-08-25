@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619100000017875890",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619100000017875890",
+  "caption_original": "Đầu Chuyển OTG Type-C Sang USB 3.0 đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619100000017875890.mp4",
+  "mp4_sha256": "094313b71066440948a30e7ee896f45e926751b705b4f905a962641436de9c7d",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 9373348,
+    "like_count": 116798,
+    "gmv_vnd": 662034873.0,
+    "orders": 15070,
+    "has_yellow_cart": true,
+    "product_name": "Đầu Chuyển OTG Type-C Sang USB 3.0",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

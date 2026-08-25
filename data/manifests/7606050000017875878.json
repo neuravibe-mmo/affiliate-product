@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7606050000017875878",
+  "canonical_url": "https://www.tiktok.com/@bep_me_su/video/7606050000017875878",
+  "caption_original": "Dụng Cụ Gọt Vỏ Đa Năng 3in1 đỉnh chóp #bep_me_su #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7606050000017875878.mp4",
+  "creator": {
+    "handle": "bep_me_su",
+    "profile_url": "https://www.tiktok.com/@bep_me_su",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4353364,
+    "like_count": 98045,
+    "gmv_vnd": 514242513.0,
+    "orders": 2997,
+    "has_yellow_cart": true,
+    "product_name": "Dụng Cụ Gọt Vỏ Đa Năng 3in1",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "74a804f9142a94df97b407ec3618c1cffa36dfa8357d3df3d0633a8c069a7eaf"
+}

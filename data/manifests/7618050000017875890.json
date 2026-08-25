@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7618050000017875890",
+  "canonical_url": "https://www.tiktok.com/@nghien_nha_decor/video/7618050000017875890",
+  "caption_original": "Đồng Hồ Cát Thủy Tinh Trang Trí Bàn đỉnh chóp #nghien_nha_decor #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7618050000017875890.mp4",
+  "mp4_sha256": "3529f05dcc2da7ffeada5eff605f0af1ae8872942abd8cb7b96ac39fa015ef43",
+  "creator": {
+    "handle": "nghien_nha_decor",
+    "profile_url": "https://www.tiktok.com/@nghien_nha_decor",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4221958,
+    "like_count": 201207,
+    "gmv_vnd": 446219344.0,
+    "orders": 13300,
+    "has_yellow_cart": true,
+    "product_name": "Đồng Hồ Cát Thủy Tinh Trang Trí Bàn",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

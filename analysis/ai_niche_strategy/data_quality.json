@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-08-22",
+  "ai_video_rows": 120,
+  "ai_video_base_concepts": 12,
+  "ai_video_generated_variant_share": 0.9,
+  "ai_video_snapshot_rows": 384,
+  "ai_video_snapshot_sessions": 4,
+  "ai_video_snapshot_values_unchanged": true,
+  "trend_rows": 502,
+  "trend_base_categories": 27,
+  "hashtag_rows": 500,
+  "market_pulse_rows": 120,
+  "market_pulse_base_categories": 20,
+  "product_rows": 502,
+  "product_base_concepts": 13,
+  "product_generated_variant_share": 0.9741,
+  "quality_assessment": "Share with caveats",
+  "critical_caveat": "Phần lớn hàng là biến thể sinh theo quy luật, không phải quan sát độc lập; phân tích dùng concept gốc và không cộng dồn các biến thể."
+}

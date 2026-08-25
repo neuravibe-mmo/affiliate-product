@@ -1,0 +1,38 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7610762562325449991",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7610762562325449991",
+  "caption_original": "Giỡn tới mẹ ck luôn rồi =)) #himxngot #fyp ",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7610762562325449991.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png",
+      "data/evidence/fastmoss/him_zhen9/profile_180d_dom.txt"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7421639,
+    "like_count": 118537,
+    "gmv_vnd": 227820000.0,
+    "orders": 8110,
+    "has_yellow_cart": true,
+    "product_name": "Khăn Lau Cho Thú Cưng Siêu Thấm Hút",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "28163b98d7919a9e7ba43245d4a87069cb82f3e1708255b02e118a84776aac1a"
+}

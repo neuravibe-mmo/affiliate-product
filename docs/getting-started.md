@@ -28,7 +28,9 @@ pip install -e .
 
 Sau khi cài đặt xong, bạn có thể kiểm tra các lệnh console đã được đăng ký:
 ```bash
-afflite --help
+affiliate --help
+affiliate status
+affiliate login all
 shopee-cli doctor
 ```
 
@@ -48,42 +50,50 @@ export VIDEOFACTORY_PROJECTS_DIR="/Volumes/Agency/VideoFactory/video-projects"
 
 ---
 
-## 🧪 4. Chạy Thử 3 Lệnh Cơ Bản Đầu Tiên
+## 🧪 4. Chạy Thử Các Lệnh Cơ Bản Đầu Tiên
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User as Bạn (MMO Creator)
-    participant CLI as afflite CLI
+    participant CLI as affiliate CLI
     participant Engines as Shopee & TikTok Engines
     participant DB as SQLite products.db
     participant VF as VideoFactory Folder
 
-    User->>CLI: afflite search all "chuột công thái học"
+    User->>CLI: affiliate login all
+    CLI-->>User: Xác thực phiên đăng nhập Chrome profile
+    User->>CLI: affiliate search all "chuột công thái học"
     CLI->>Engines: Quét dữ liệu 2 sàn & tính Win Score
     Engines->>DB: Lưu search_sessions & search_results
     DB-->>CLI: Trả về Top 3 sản phẩm Win Score > 9.0
     CLI-->>User: In bảng xếp hạng trực quan
 
-    User->>CLI: afflite make-video <product_id>
+    User->>CLI: affiliate make-video <product_id>
     CLI->>DB: Lấy specs, variants, 10+ seed reviews
     CLI->>VF: Tạo meta.json, index.html, hero.jpg, transcript_tts.txt
     VF-->>User: Sẵn sàng Web Preview tại http://video.localhost:8989
 ```
 
-### 1. Quét tìm sản phẩm Win:
+### 1. Quản lý phiên đăng nhập & kiểm tra trạng thái:
 ```bash
-afflite search all "chuột công thái học"
+affiliate status
+affiliate login all
 ```
 
-### 2. Xem báo cáo tổng hợp các sản phẩm đã phân tích:
+### 2. Quét tìm sản phẩm Win:
 ```bash
-afflite report
+affiliate search all "chuột công thái học"
 ```
 
-### 3. Đóng gói ngay 1 dự án VideoFactory 45s:
+### 3. Xem báo cáo tổng hợp các sản phẩm đã phân tích:
 ```bash
-afflite make-video "tiktok_prod_1729463065317050819"
+affiliate report
+```
+
+### 4. Đóng gói ngay 1 dự án VideoFactory 45s:
+```bash
+affiliate make-video "tiktok_prod_1729463065317050819"
 ```
 
 ---
@@ -92,13 +102,13 @@ afflite make-video "tiktok_prod_1729463065317050819"
 
 Để đảm bảo kết nối CSDL, quyền ghi file và phiên Chrome đang hoạt động hoàn hảo:
 ```bash
-afflite doctor
+affiliate doctor
 ```
 
 Kết quả trả về:
 ```text
-🩺 AFFLITE SYSTEM DIAGNOSTIC (DOCTOR)
-  • Overall Status: OPTIMAL_HEALTH
+🩺 AFFILIATE MARKETPLACE DOCTOR — SYSTEM HEALTH DIAGNOSTICS
+  • Overall Health: ✅ OPTIMAL_HEALTH (4/4 checks passed)
   • Database: PASS (10 tables verified, WAL mode active)
   • VideoFactory Bridge: PASS (Write permissions OK)
   • Chrome Stream: PASS (Chrome session ready)
@@ -107,6 +117,6 @@ Kết quả trả về:
 ---
 
 ## ➡️ Bước Tiếp Theo
-* [Tích Hợp MCP Server Cho AI Assistant](02_MCP_INTEGRATION_GUIDE.md)
-* [Tư Duy MMO Kiếm Tiền Tự Động & Scale 50-100 Kênh](03_MMO_SCALE_AUTOMATION_PLAYBOOK.md)
-* [Quy Trình Tạo Video Chuẩn Veo 3.1 & VideoFactory](04_VIDEOFACTORY_VEO31_PIPELINE.md)
+* [Tích Hợp MCP Server Cho AI Assistant](mcp-guide.md)
+* [Tư Duy MMO Kiếm Tiền Tự Động & Scale 50-100 Kênh](scale-playbook.md)
+* [Quy Trình Tạo Video Chuẩn Veo 3.1 & VideoFactory](video-pipeline.md)

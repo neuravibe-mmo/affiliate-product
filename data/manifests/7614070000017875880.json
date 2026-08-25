@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614070000017875880",
+  "canonical_url": "https://www.tiktok.com/@onggiaoreview/video/7614070000017875880",
+  "caption_original": "Bộ Cờ Vua Gỗ Nam Châm Gấp Gọn đỉnh chóp #onggiaoreview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7614070000017875880.mp4",
+  "creator": {
+    "handle": "onggiaoreview",
+    "profile_url": "https://www.tiktok.com/@onggiaoreview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4572958,
+    "like_count": 149464,
+    "gmv_vnd": 149777140.0,
+    "orders": 13878,
+    "has_yellow_cart": true,
+    "product_name": "Bộ Cờ Vua Gỗ Nam Châm Gấp Gọn",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "ad88b8c5739c8b82d55406d471271d7dc765af367a55f055cc3b210812a27f5c"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verified KOC VideoFactory"
+  short_description: "Nghiên cứu KOC thật và tạo brief VideoFactory có provenance"
+  default_prompt: "Dùng $verified-koc-videofactory để nghiên cứu KOC thật, chọn pattern đủ bằng chứng và tạo brief VideoFactory không sinh claim thiếu nguồn."

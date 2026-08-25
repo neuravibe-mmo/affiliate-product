@@ -1,0 +1,38 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7638624096003116295",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7638624096003116295",
+  "caption_original": "Cảm giác đeo rất là thích tay luôn #himxngot #fyp ",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7638624096003116295.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png",
+      "data/evidence/fastmoss/him_zhen9/profile_180d_dom.txt"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2277660,
+    "like_count": 9311,
+    "gmv_vnd": 425210000.0,
+    "orders": 5040,
+    "has_yellow_cart": true,
+    "product_name": "Găng Tay HTA Trong Suốt Vinyl Dai Dẻo",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "c2579369cbc4e1883818c29221f787e96a170c1ba1dee41eff03db4e9c57ea4d"
+}

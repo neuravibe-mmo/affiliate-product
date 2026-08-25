@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7611090000017875885",
+  "canonical_url": "https://www.tiktok.com/@giat_la_thom_tho/video/7611090000017875885",
+  "caption_original": "Bình Xịt Phẳng Quần Áo Không Cần Bàn Là đỉnh chóp #giat_la_thom_tho #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7611090000017875885.mp4",
+  "mp4_sha256": "9ff1b2e6060857cfa6a907ff11291068caeb41de92c43e09a74c0f49cf3e132c",
+  "creator": {
+    "handle": "giat_la_thom_tho",
+    "profile_url": "https://www.tiktok.com/@giat_la_thom_tho",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6904419,
+    "like_count": 143303,
+    "gmv_vnd": 538215490.0,
+    "orders": 11375,
+    "has_yellow_cart": true,
+    "product_name": "Bình Xịt Phẳng Quần Áo Không Cần Bàn Là",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

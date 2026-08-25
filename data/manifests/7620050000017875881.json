@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620050000017875881",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620050000017875881",
+  "caption_original": "Dây Đeo Đồng Hồ Silicon Thông Minh đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620050000017875881.mp4",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7752224,
+    "like_count": 169341,
+    "gmv_vnd": 220891353.0,
+    "orders": 8640,
+    "has_yellow_cart": true,
+    "product_name": "Dây Đeo Đồng Hồ Silicon Thông Minh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "9ff1b2e6060857cfa6a907ff11291068caeb41de92c43e09a74c0f49cf3e132c"
+}

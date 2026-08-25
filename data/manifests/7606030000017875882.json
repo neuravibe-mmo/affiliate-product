@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7606030000017875882",
+  "canonical_url": "https://www.tiktok.com/@bep_me_su/video/7606030000017875882",
+  "caption_original": "Thớt Inox 304 Kháng Khuẩn đỉnh chóp #bep_me_su #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7606030000017875882.mp4",
+  "mp4_sha256": "b7904f6f7ef2c8670689f302c0f10cd16178f980133581e65c133c36e4368714",
+  "creator": {
+    "handle": "bep_me_su",
+    "profile_url": "https://www.tiktok.com/@bep_me_su",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1874370,
+    "like_count": 209437,
+    "gmv_vnd": 78064927.0,
+    "orders": 2817,
+    "has_yellow_cart": true,
+    "product_name": "Thớt Inox 304 Kháng Khuẩn",
+    "evidence_paths": [
+      "data/evidence/fastmoss/bep_me_su/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

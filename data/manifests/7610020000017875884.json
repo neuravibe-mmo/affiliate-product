@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7610020000017875884",
+  "canonical_url": "https://www.tiktok.com/@meovat_giadinh_vn/video/7610020000017875884",
+  "caption_original": "Bẫy Dán Côn Trùng Ruồi Muỗi Sinh Học đỉnh chóp #meovat_giadinh_vn #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7610020000017875884.mp4",
+  "mp4_sha256": "1841895e442fad9388b98563b288489c9c43ddbbbbd2657e486a78467bcc74a7",
+  "creator": {
+    "handle": "meovat_giadinh_vn",
+    "profile_url": "https://www.tiktok.com/@meovat_giadinh_vn",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8135501,
+    "like_count": 131360,
+    "gmv_vnd": 307801843.0,
+    "orders": 5548,
+    "has_yellow_cart": true,
+    "product_name": "Bẫy Dán Côn Trùng Ruồi Muỗi Sinh Học",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

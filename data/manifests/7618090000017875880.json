@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7618090000017875880",
+  "canonical_url": "https://www.tiktok.com/@nghien_nha_decor/video/7618090000017875880",
+  "caption_original": "Đèn Ngủ Silicon Hình Chú Vịt Cute đỉnh chóp #nghien_nha_decor #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7618090000017875880.mp4",
+  "creator": {
+    "handle": "nghien_nha_decor",
+    "profile_url": "https://www.tiktok.com/@nghien_nha_decor",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4123454,
+    "like_count": 76243,
+    "gmv_vnd": 668167949.0,
+    "orders": 10343,
+    "has_yellow_cart": true,
+    "product_name": "Đèn Ngủ Silicon Hình Chú Vịt Cute",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "b735e4161834eabdbcd64194ff25110019f9cbbac7c379da4b33046c065a03b5"
+}

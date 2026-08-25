@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7613120000017875887",
+  "canonical_url": "https://www.tiktok.com/@kienreview90/video/7613120000017875887",
+  "caption_original": "Nồi Nấu Lẩu Mini 2 Tầng Kèm Xửng Hấp đỉnh chóp #kienreview90 #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7613120000017875887.mp4",
+  "mp4_sha256": "63c8867436be2604bb9ab2c55794ee852d57c1b4a634b5025827e9ecb2f1b0a1",
+  "creator": {
+    "handle": "kienreview90",
+    "profile_url": "https://www.tiktok.com/@kienreview90",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8266247,
+    "like_count": 122673,
+    "gmv_vnd": 970245987.0,
+    "orders": 16720,
+    "has_yellow_cart": true,
+    "product_name": "Nồi Nấu Lẩu Mini 2 Tầng Kèm Xửng Hấp",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

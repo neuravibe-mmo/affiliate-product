@@ -1,0 +1,107 @@
+{
+  "project_id": "video_3_multi_surface_challenge",
+  "project_name": "Kịch bản 3: Thử Thách 1 Chai Dọn Sạch Toàn Bộ Nhà Tắm (Multi-Surface Challenge)",
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "duration_seconds": 31,
+  "target_platform": "TikTok Shop Vietnam",
+  "product": {
+    "name": "Dung dịch xịt bọt tuyết tẩy rửa bồn cầu & cặn canxi OKCMENG 500ml",
+    "price_single": 63000,
+    "price_combo_2": 119000,
+    "commission_rate": 0.22,
+    "expected_commission_per_order": 26180,
+    "policy_safe": true
+  },
+  "script": {
+    "id": "video_3_multi_surface_challenge",
+    "title": "Kịch bản 3: Thử Thách 1 Chai Dọn Sạch Toàn Bộ Nhà Tắm (Multi-Surface Challenge)",
+    "angle": "1 Chai xử lý 3 khu vực khó nhất: Bồn cầu + Vách kính + Vòi sen Inox -> Tiết kiệm tiền triệu",
+    "duration_sec": 31,
+    "target_audience": "Chủ nhà, người dọn nhà đón tết / cuối tuần, người thích tiện lợi",
+    "scenes": [
+      {
+        "scene_num": 1,
+        "name": "3-in-1 Challenge Hook",
+        "start_time": 0.0,
+        "end_time": 4.5,
+        "duration": 4.5,
+        "visual_asset": "assets/hero.jpg",
+        "visual_prompt": "Cầm chai OKCMENG đối mặt phòng tắm bẩn 3 khu vực: bồn cầu, kính, vòi sen.",
+        "voiceover_vi": "Thử thách dọn sạch bóng cả nhà tắm trong đúng 5 phút chỉ với DUY NHẤT một chai xịt này!",
+        "cro_subtitle": "⚡ THỬ THÁCH DỌN SẠCH NHÀ TẮM 5 PHÚT!",
+        "sfx_audio": "countdown_tick_energetic",
+        "motion": "fast_zoom_in"
+      },
+      {
+        "scene_num": 2,
+        "name": "Area 1 Toilet Clean",
+        "start_time": 4.5,
+        "end_time": 10.0,
+        "duration": 5.5,
+        "visual_asset": "assets/scene2.jpg",
+        "visual_prompt": "Xịt bọt tuyết bồn cầu sủi bọt trắng xóa và xối nước sạch bóng.",
+        "voiceover_vi": "Khu vực 1: Bồn cầu ố vàng - xịt bọt tuyết 30 giây rồi xả nước, trắng tinh tươm không tì vết!",
+        "cro_subtitle": "1️⃣ BỒN CẦU Ố VÀNG ➔ TRẮNG SẠCH 30S",
+        "sfx_audio": "whoosh_success",
+        "motion": "cut_fast"
+      },
+      {
+        "scene_num": 3,
+        "name": "Area 2 Glass Clear",
+        "start_time": 10.0,
+        "end_time": 15.5,
+        "duration": 5.5,
+        "visual_asset": "assets/scene4.jpg",
+        "visual_prompt": "Xịt lên vách kính đọng vôi, lau qua sáng loáng như mới.",
+        "voiceover_vi": "Khu vực 2: Vách kính tắm đóng cặn vôi lâu năm - lau nhẹ một lượt là trong vắt như không có kính!",
+        "cro_subtitle": "2️⃣ VÁCH KÍNH CẶN VÔI ➔ TRONG SUỐT PHA LÊ",
+        "sfx_audio": "shine_magic_chime",
+        "motion": "wipe_transition"
+      },
+      {
+        "scene_num": 4,
+        "name": "Area 3 Faucet Glow",
+        "start_time": 15.5,
+        "end_time": 21.0,
+        "duration": 5.5,
+        "visual_asset": "assets/scene5.jpg",
+        "visual_prompt": "Xịt lên vòi sen Inox và gạch men, xối nước bóng loáng phản chiếu.",
+        "voiceover_vi": "Khu vực 3: Sen vòi Inox và sàn gạch ố mốc - phủ bọt xả nước là bóng loáng soi gương được luôn!",
+        "cro_subtitle": "3️⃣ SEN VÒI INOX ➔ BÓNG LOÁNG SOI GƯƠNG",
+        "sfx_audio": "water_splash_bright",
+        "motion": "slow_pan_up"
+      },
+      {
+        "scene_num": 5,
+        "name": "Value Savings Proposition",
+        "start_time": 21.0,
+        "end_time": 26.0,
+        "duration": 5.0,
+        "visual_asset": "assets/scene3.jpg",
+        "visual_prompt": "Toàn cảnh nhà tắm sang trọng sạch sẽ thơm mát như khách sạn.",
+        "voiceover_vi": "Khỏi cần mua 4 5 loại chai lọ lỉnh kỉnh tốn kém, 1 chai OKCMENG là giải quyết tất cả.",
+        "cro_subtitle": "💡 1 CHAI THAY THẾ 5 LOẠI TẨY RỬA KHÁC",
+        "sfx_audio": "success_tada",
+        "motion": "wide_showcase"
+      },
+      {
+        "scene_num": 6,
+        "name": "Urgent Promotion CTA",
+        "start_time": 26.0,
+        "end_time": 31.0,
+        "duration": 5.0,
+        "visual_asset": "assets/scene6.jpg",
+        "visual_prompt": "Combo 2 chai 500ml kèm quà tặng, hiệu ứng bàn tay chỉ vào giỏ hàng TikTok.",
+        "voiceover_vi": "Mua combo 2 chai nhận ngay quà tặng và freeship tận nhà, bấm giỏ hàng đặt ngay nhé!",
+        "cro_subtitle": "🔥 FREESHIP + QUÀ TẶNG 👉 ĐẶT NGAY TẠI GIỎ HÀNG",
+        "sfx_audio": "urgent_bell_call",
+        "motion": "pulse_glow"
+      }
+    ]
+  }
+}

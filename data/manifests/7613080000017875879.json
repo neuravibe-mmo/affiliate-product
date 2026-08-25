@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7613080000017875879",
+  "canonical_url": "https://www.tiktok.com/@kienreview90/video/7613080000017875879",
+  "caption_original": "Máy Đánh Trứng Tạo Bọt Cà Phê Mini đỉnh chóp #kienreview90 #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7613080000017875879.mp4",
+  "creator": {
+    "handle": "kienreview90",
+    "profile_url": "https://www.tiktok.com/@kienreview90",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5018484,
+    "like_count": 74814,
+    "gmv_vnd": 499223991.0,
+    "orders": 11314,
+    "has_yellow_cart": true,
+    "product_name": "Máy Đánh Trứng Tạo Bọt Cà Phê Mini",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "02de0bf9eb4f61c932a648719577a8ad0ea7adcf3f2657a2997be0b87b4c9572"
+}

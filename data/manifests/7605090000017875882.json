@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7605090000017875882",
+  "canonical_url": "https://www.tiktok.com/@an_cung_ong_hoang/video/7605090000017875882",
+  "caption_original": "Chả Ram Tôm Đất Bình Định đỉnh chóp #an_cung_ong_hoang #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7605090000017875882.mp4",
+  "mp4_sha256": "58161c1be8f8fb4d820568beaa8c082147fc1851592a0e61767889a08cb0f598",
+  "creator": {
+    "handle": "an_cung_ong_hoang",
+    "profile_url": "https://www.tiktok.com/@an_cung_ong_hoang",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3836585,
+    "like_count": 43598,
+    "gmv_vnd": 890713325.0,
+    "orders": 8581,
+    "has_yellow_cart": true,
+    "product_name": "Chả Ram Tôm Đất Bình Định",
+    "evidence_paths": [
+      "data/evidence/fastmoss/an_cung_ong_hoang/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

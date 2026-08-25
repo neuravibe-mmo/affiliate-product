@@ -35,25 +35,20 @@ Khi sao chép mã nguồn sang một máy tính mới, bạn chỉ cần chạy 
 
 ```bash
 # Tự động kiểm tra, khởi tạo database, đăng ký MCP server và đồng bộ skills:
-bin/afflite setup
+affiliate setup
 # hoặc:
-bin/afflite setup-crawler
+affiliate setup-crawler
 ```
 
-### Quy Trình 5 Bước Tự Động Hóa Của Lệnh `afflite setup`:
+### Quy Trình 5 Bước Tự Động Hóa Của Lệnh `affiliate setup`:
 1. **Kiểm tra Python & SQLite3**: Xác nhận Python >= 3.9 và hỗ trợ chế độ ghi nhanh WAL.
 2. **Kiểm tra Google Chrome**: Kiểm tra xem Chrome đã được cài đặt và cấp quyền Accessibility / Apple Events chưa.
 3. **Khởi tạo 3 Database SQLite Độc Lập**: Tự động tạo thư mục `data/` và cấu trúc bảng cho:
    * `data/products.db`
    * `data/fastmoss_category_trends.db`
    * `data/fastmoss_mcn_agencies.db`
-4. **Tự Động Đăng Ký MCP Server**: Tự động ghi cấu hình vào tất cả các phần mềm AI trên máy:
-   * Google Antigravity: `~/.gemini/antigravity-cli/mcp_config.json`
-   * Claude Desktop: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   * Claude Code: `~/.claude/mcp.json`
-   * OpenAI Codex: `~/.codex/config.json`
-   * Cursor IDE: `~/.cursor/mcp.json`
-5. **Tự Động Đồng Bộ Toàn Bộ Skills**: Copy toàn bộ 16 skills vào các thư mục Agent trên máy mới.
+4. **Tự Động Đăng Ký MCP Server**: Cấu hình tự động kết nối MCP Server (`affiliate-marketplace`) cho Antigravity, Claude Desktop, Claude Code, OpenAI Codex và Cursor.
+5. **Đồng Bộ Hệ Thống Skills**: Đồng bộ các kỹ năng nghiệp vụ e-commerce tương ứng cho các AI agent.
 
 ---
 
@@ -63,10 +58,10 @@ Nếu gặp bất kỳ vấn đề nào về quyền hoặc database bị khóa:
 
 ```bash
 # 1. Chẩn đoán toàn diện sức khỏe hệ thống:
-bin/afflite doctor
+affiliate doctor
 
 # 2. Tự động sửa chữa và cấp lại cấu hình:
-bin/afflite repair
+affiliate repair
 ```
 
 ---

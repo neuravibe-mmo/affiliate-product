@@ -18,14 +18,18 @@ from afflite.video_prompts import generate_video_prompt_package
 from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
 from afflite.resilience import run_marketplace_doctor, run_marketplace_repair, MarketplaceError
 from afflite.db import get_connection
-from afflite.chrome_profile_bridge import print_bridge_status
+from afflite.chrome_profile_bridge import print_bridge_status, run_login_flow
 # category trends imports handled dynamically
 
 
 def main():
+    prog_name = "affiliate"
+    if len(sys.argv) > 0 and os.path.basename(sys.argv[0]) == "afflite":
+        prog_name = "afflite"
+
     parser = argparse.ArgumentParser(
-        prog="afflite",
-        description="AffLite Master Connector — Multi-Platform Affiliate Intelligence, FastMoss Benchmark & AI Video CLI"
+        prog=prog_name,
+        description="Affiliate Marketplace Connector — Multi-Platform Affiliate Intelligence, FastMoss Benchmark & AI Video CLI"
     )
     parser.add_argument("--chrome-profile", type=str, default=None,
                         help="Chrome profile name for multi-profile window targeting (e.g. 'Profile 1')")
@@ -34,6 +38,15 @@ def main():
     # 0. setup (Auto environment provisioner for any machine)
     subparsers.add_parser("setup", help="Automatically check and configure environment, databases, MCP servers, and skills for cross-machine deployment")
     subparsers.add_parser("setup-crawler", help="Alias for setup")
+
+    # 0a. login (Interactive or automated login session manager)
+    p_login = subparsers.add_parser("login", help="Open and verify login session for TikTok Shop / FastMoss / Shopee in Chrome profile")
+    p_login.add_argument("platform", choices=["all", "tiktok", "fastmoss", "shopee"], default="all", nargs="?", help="Target platform (all, tiktok, fastmoss, shopee)")
+    p_login.add_argument("--timeout", type=int, default=300, help="Max wait timeout in seconds (default: 300)")
+    p_login.add_argument("--no-wait", action="store_true", help="Open login tab without continuous polling")
+
+    # 0b. status (Bridge and session status overview)
+    subparsers.add_parser("status", help="Check Chrome Profile Bridge connection and platform login status")
 
     # 1. search
     p_search = subparsers.add_parser("search", help="Search products across platforms")
@@ -254,6 +267,17 @@ def main():
         if args.command in ["setup", "setup-crawler"]:
             from afflite.setup_environment import run_full_setup
             run_full_setup()
+
+        elif args.command == "login":
+            run_login_flow(
+                platform=args.platform,
+                profile_name=profile_name,
+                timeout=args.timeout,
+                no_wait=args.no_wait,
+            )
+
+        elif args.command == "status":
+            print_bridge_status(profile_name)
 
         elif args.command == "win-engine":
             from afflite.win_engine import audit_product_cli, scan_opportunities_cli, explain_logic_cli
@@ -620,7 +644,7 @@ def main():
                 badge = "🔥 BÙNG NỔ" if r['growth_status'] == 'EXPLODING' else ("⚡ TĂNG MẠNH" if r['growth_status'] == 'HIGH_GROWTH' else ("✨ MỚI" if r['growth_status'] == 'NEW_ENTRY' else "ỔN ĐỊNH"))
                 print(f"#{r['latest_rank']:<5} | {r['tag_name'][:22]:<24} | {r['category_industry'][:30]:<32} | {badge:<15} | {r['latest_views']:<12,}")
             print("="*85)
-            print(f"💡 Phân tích chiến lược ngách video: Chạy 'afflite hashtag-niche <tên_thẻ>'\n")
+            print(f"💡 Phân tích chiến lược ngách video: Chạy 'affiliate hashtag-niche <tên_thẻ>'\n")
 
         elif args.command == "hashtag-niche":
             from afflite.hashtag_niche_analyzer import analyze_hashtag_niche_competition
@@ -1426,7 +1450,7 @@ def main():
             print(f"\n❌ [{error_code}] {e}\n", file=sys.stderr)
             sys.exit(1)
         print(f"\n❌ [Unexpected Error] {e}", file=sys.stderr)
-        print("💡 Suggestion: Run 'afflite doctor' to diagnose system issues.\n", file=sys.stderr)
+        print("💡 Suggestion: Run 'affiliate doctor' to diagnose system issues.\n", file=sys.stderr)
         sys.exit(1)
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7676067326705732872",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7676067326705732872",
+  "caption_original": "1 thùng mà chúng nó đanh bay phút mốt #himxngot #fyp ",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7676067326705732872.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6605220,
+    "like_count": 206279,
+    "gmv_vnd": 758029371.0,
+    "orders": 12739,
+    "has_yellow_cart": true,
+    "product_name": "1 thùng mà chúng nó đanh bay phút mốt #himxngot #f",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "90d2a7e0e55021215585093c67e8d84e22a7c7c58467c2c79c2364cdc8b4879e"
+}

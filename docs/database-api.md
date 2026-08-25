@@ -1,9 +1,13 @@
 # 🗄 Cơ Sở Dữ Liệu SQLite & Hướng Dẫn Lập Trình Python API
 
-> **Database Files**:  
-> - `data/products.db`: Kho lưu trữ sản phẩm, biến thể SKU, shop, và reviews Shopee / TikTok Shop.  
-> - `data/tiktok_creators.db`: Kho lưu trữ bảng xếp hạng, hồ sơ 7 chiều KOC, metrics bán hàng, shoppable videos và viral hooks.  
-> - `data/fastmoss_products.db`: Kho dữ liệu video đối thủ, chi phí Ads, ROAS, thị phần SKU và Hotlist FastMoss.  
+> **Database Files Architecture**:  
+> - `data/products.db` (11 bảng): Kho sản phẩm, biến thể SKU, shop và reviews Shopee / TikTok Shop.  
+> - `data/tiktok_creators.db` (5 bảng): Bảng xếp hạng, hồ sơ 7 chiều KOC, metrics 28 ngày, shoppable videos, viral hooks.  
+> - `data/fastmoss_products.db` (7 bảng): Video đối thủ, Ads spend, ROAS, thị phần SKU, Hotlist sản phẩm.  
+> - `data/fastmoss_category_trends.db` (2 bảng): Xu hướng tăng trưởng ngành hàng và chỉ số nhiệt.  
+> - `data/fastmoss_mcn_agencies.db` (2 bảng): Bảng xếp hạng MCN & Creator Networks.  
+> - `data/fastmoss_ai_videos.db` (3 bảng): Kho video AI bán chạy, công thức prompt và thumbnail.  
+> - `data/verified_creator_intelligence.db` (7 bảng): Dữ liệu video KOC đã xác minh (Provenance, Media Artifacts, Transcripts, CRO Scenes).  
 > **Chế độ**: SQLite 3 với `PRAGMA foreign_keys = ON;`, `PRAGMA journal_mode = WAL;` và `PRAGMA busy_timeout = 30000;`.
 
 ---
@@ -172,7 +176,28 @@ erDiagram
 
 ---
 
-## 🐍 3. Hướng Dẫn Lập Trình Python API (Code Examples)
+## 📈 3. Sơ Đồ CSDL FastMoss & Trend Intelligence
+
+### A. `data/fastmoss_products.db`
+* `fastmoss_products`: Thông tin sản phẩm tổng quan (doanh thu 28 ngày, hoa hồng, win score, category).
+* `fastmoss_hotlist_snapshots`: Snapshot lịch sử thứ hạng Hotlist theo từng phiên crawl.
+* `fastmoss_benchmark_videos`: Top video có doanh số cao nhất (Ad spend, ROAS, views, viral hook analysis).
+* `fastmoss_affiliate_viability`: Đánh giá tỷ lệ tự bán của Shop vs tỷ lệ phân phối qua KOC Affiliate.
+* `fastmoss_sku_analytics`: Phân bổ doanh số và doanh thu chi tiết theo từng SKU biến thể.
+* `fastmoss_related_graph`: Ma trận sản phẩm liên quan và điểm tương đồng thị hiếu người mua.
+
+### B. `data/fastmoss_category_trends.db`
+* `category_trends`: Danh mục ngành hàng, GMV 28 ngày, tỷ lệ tăng trưởng và chỉ số nhiệt.
+
+### C. `data/fastmoss_mcn_agencies.db`
+* `mcn_analytics`: Bảng xếp hạng MCN Agency, số lượng Creator trực thuộc, tổng GMV 28 ngày và phân hạng Tier.
+
+### D. `data/fastmoss_ai_videos.db`
+* `ai_videos`: Kho video AI hàng đầu, prompt kịch bản, visual tags và thumbnail assets.
+
+---
+
+## 🐍 4. Hướng Dẫn Lập Trình Python API (Code Examples)
 
 ### A. Kết Nối & Truy Vấn Bảng Xếp Hạng TikTok Creator
 ```python
@@ -253,14 +278,20 @@ for scene in storyboard["storyboard_scenes"]:
 
 ---
 
-### D. Chẩn Đoán Sức Khỏe Kết Nối & Cơ Sở Dữ Liệu
+### D. Truy Vấn CSDL Tổng Quát An Toàn (Safe Connection Pool)
 ```python
-from afflite.tiktok_creator_crawler import check_creator_session_health
+from afflite.db import get_connection
 
-health = check_creator_session_health()
-print(f"Trạng thái hệ thống: {health['status']}")
-print(f"Chrome Active Tab: {health.get('active_tab_detected')}")
-print(f"Tổng số Creator trong CSDL: {health['database']['total_creators']}")
-print(f"Tổng số Video giỏ hàng: {health['database']['total_videos']}")
+with get_connection("fastmoss_products.db") as conn:
+    top_products = conn.execute("""
+        SELECT product_name, shop_name, gmv_28d, commission_rate, win_score
+        FROM fastmoss_products
+        WHERE win_score >= 80.0
+        ORDER BY gmv_28d DESC
+        LIMIT 5
+    """).fetchall()
+    for p in top_products:
+        print(f"Product: {p['product_name']} | 28d GMV: {p['gmv_28d']:,.0f} đ | Commission: {p['commission_rate']}%")
 ```
+
 

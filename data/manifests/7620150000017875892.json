@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620150000017875892",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620150000017875892",
+  "caption_original": "Miếng Lót Chuột Gaming Khổ Lớn 80x30cm đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620150000017875892.mp4",
+  "mp4_sha256": "4d9ac85c491857c260bcfa08389c6941aeb120407d948c9f273272c1685d07a3",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3114224,
+    "like_count": 25591,
+    "gmv_vnd": 938634230.0,
+    "orders": 13858,
+    "has_yellow_cart": true,
+    "product_name": "Miếng Lót Chuột Gaming Khổ Lớn 80x30cm",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

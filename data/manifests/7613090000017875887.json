@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7613090000017875887",
+  "canonical_url": "https://www.tiktok.com/@kienreview90/video/7613090000017875887",
+  "caption_original": "Dụng Cụ Hút Nước Đóng Chai Tự Động đỉnh chóp #kienreview90 #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7613090000017875887.mp4",
+  "mp4_sha256": "231ee269038afc49d6fcfea2c49da1494d8787fcb3abb72c15d0d31b8252235c",
+  "creator": {
+    "handle": "kienreview90",
+    "profile_url": "https://www.tiktok.com/@kienreview90",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7585804,
+    "like_count": 149364,
+    "gmv_vnd": 802175038.0,
+    "orders": 8056,
+    "has_yellow_cart": true,
+    "product_name": "Dụng Cụ Hút Nước Đóng Chai Tự Động",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

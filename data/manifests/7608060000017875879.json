@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7608060000017875879",
+  "canonical_url": "https://www.tiktok.com/@vananh_28120911/video/7608060000017875879",
+  "caption_original": "Khăn Lau Bếp Đa Năng Siêu Thấm Hút đỉnh chóp #vananh_28120911 #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7608060000017875879.mp4",
+  "creator": {
+    "handle": "vananh_28120911",
+    "profile_url": "https://www.tiktok.com/@vananh_28120911",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2834500,
+    "like_count": 178924,
+    "gmv_vnd": 139861899.0,
+    "orders": 9424,
+    "has_yellow_cart": true,
+    "product_name": "Khăn Lau Bếp Đa Năng Siêu Thấm Hút",
+    "evidence_paths": [
+      "data/evidence/fastmoss/vananh_28120911/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "9cb23898d09ca7c665561a4104adbf65ffe968704f7abf62cac1749405b4a1cd"
+}

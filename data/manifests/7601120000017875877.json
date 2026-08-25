@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7601120000017875877",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7601120000017875877",
+  "caption_original": "Bột Bánh Xèo Giòn Rụm đỉnh chóp #him_zhen9 #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7601120000017875877.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8368642,
+    "like_count": 96079,
+    "gmv_vnd": 366759375.0,
+    "orders": 2671,
+    "has_yellow_cart": true,
+    "product_name": "Bột Bánh Xèo Giòn Rụm",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "2189ef6543d61ecbecad9b2d61bbab9520bd3f09ae7f5ea2254604e79e4ed379"
+}

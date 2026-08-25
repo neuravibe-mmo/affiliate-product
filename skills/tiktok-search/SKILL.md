@@ -27,7 +27,7 @@ description: Use when searching TikTok Shop for viral product ideas, expanding T
 ## 🏗️ Lệnh Thực Thi & Truy Vấn
 
 ```bash
-python3 ~/.gemini/config/plugins/tiktok-affiliate/skills/tiktok-search/scripts/tiktok_search_engine.py "đèn quay tiktok"
+python3 scripts/tiktok_search_engine.py "đèn quay tiktok"
 ```
 
 ```sql

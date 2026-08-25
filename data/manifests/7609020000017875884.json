@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7609020000017875884",
+  "canonical_url": "https://www.tiktok.com/@cleantok_vietnam/video/7609020000017875884",
+  "caption_original": "Xịt Tẩy Ố Vàng Giày Thể Thao Sneaker đỉnh chóp #cleantok_vietnam #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7609020000017875884.mp4",
+  "mp4_sha256": "49e9003b14f4e651e97a9867a75af419a9de55835b4a6909a776f0f2e7227d3b",
+  "creator": {
+    "handle": "cleantok_vietnam",
+    "profile_url": "https://www.tiktok.com/@cleantok_vietnam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6445000,
+    "like_count": 197480,
+    "gmv_vnd": 393752528.0,
+    "orders": 15607,
+    "has_yellow_cart": true,
+    "product_name": "Xịt Tẩy Ố Vàng Giày Thể Thao Sneaker",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

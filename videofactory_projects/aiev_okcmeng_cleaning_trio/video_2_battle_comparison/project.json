@@ -1,0 +1,107 @@
+{
+  "project_id": "video_2_battle_comparison",
+  "project_name": "Kịch bản 2: So Sánh Đối Đầu Thực Tế (Battle Test: Cách Cũ vs Chai Xịt Mới)",
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "duration_seconds": 30,
+  "target_platform": "TikTok Shop Vietnam",
+  "product": {
+    "name": "Dung dịch xịt bọt tuyết tẩy rửa bồn cầu & cặn canxi OKCMENG 500ml",
+    "price_single": 63000,
+    "price_combo_2": 119000,
+    "commission_rate": 0.22,
+    "expected_commission_per_order": 26180,
+    "policy_safe": true
+  },
+  "script": {
+    "id": "video_2_battle_comparison",
+    "title": "Kịch bản 2: So Sánh Đối Đầu Thực Tế (Battle Test: Cách Cũ vs Chai Xịt Mới)",
+    "angle": "Nước tẩy cũ hắc mũi mệt mỏi vs Bọt tuyết OKCMENG xịt là sạch -> Chống độc hại gia đình",
+    "duration_sec": 30,
+    "target_audience": "Gia đình có trẻ nhỏ, người nhạy cảm mùi hóa chất",
+    "scenes": [
+      {
+        "scene_num": 1,
+        "name": "Comparison Battle Hook",
+        "start_time": 0.0,
+        "end_time": 5.0,
+        "duration": 5.0,
+        "visual_asset": "assets/scene1.jpg",
+        "visual_prompt": "So sánh chà cọ mệt mỏi bằng bàn chải cũ vs lớp bọt xịt thế hệ mới.",
+        "voiceover_vi": "Bạn vẫn đang chịu đựng mùi nước tẩy nồng nặc và còng lưng chà bồn cầu mỗi tuần?",
+        "cro_subtitle": "❌ DỪNG NGAY CÁCH CỌ RỬA CŨ MỆT MỎI!",
+        "sfx_audio": "battle_alert",
+        "motion": "split_screen_pulse"
+      },
+      {
+        "scene_num": 2,
+        "name": "Foam Chemistry Advantage",
+        "start_time": 5.0,
+        "end_time": 10.0,
+        "duration": 5.0,
+        "visual_asset": "assets/scene2.jpg",
+        "visual_prompt": "Công nghệ bọt bám dính thẳng đứng không bị chảy tuột như nước tẩy thông thường.",
+        "voiceover_vi": "Đổi ngay sang chai xịt bọt tuyết OKCMENG: bọt bám chặt trên thành đứng, tự ăn mòn vết bẩn 100%.",
+        "cro_subtitle": "🔬 CÔNG NGHỆ BỌT BÁM ĐỨNG CHUYÊN DỤNG",
+        "sfx_audio": "satisfying_chemical_reaction",
+        "motion": "macro_surface_glide"
+      },
+      {
+        "scene_num": 3,
+        "name": "Shower Glass Miracle",
+        "start_time": 10.0,
+        "end_time": 15.5,
+        "duration": 5.5,
+        "visual_asset": "assets/scene4.jpg",
+        "visual_prompt": "Kéo gạt kính một đường nước sạch bóng trong suốt.",
+        "voiceover_vi": "Vách kính tắm xỉn màu mấy năm chỉ cần gạt một đường là trong veo thấy rõ cả phòng tắm!",
+        "cro_subtitle": "🪞 GẠT 1 ĐƯỜNG LÀ TRONG VEO NHƯ PHA LÊ",
+        "sfx_audio": "crystal_squeak",
+        "motion": "wipe_glass_reveal"
+      },
+      {
+        "scene_num": 4,
+        "name": "Faucet Chrome Mirror",
+        "start_time": 15.5,
+        "end_time": 20.5,
+        "duration": 5.0,
+        "visual_asset": "assets/scene5.jpg",
+        "visual_prompt": "Vòi sen Inox sáng bóng như gương soi.",
+        "voiceover_vi": "Vòi Inox rỉ sét xịt vào là sáng choang soi gương được luôn, không hề ăn mòn lớp mạ.",
+        "cro_subtitle": "🚿 VÒI SEN INOX SÁNG BÓNG NHƯ GƯƠNG",
+        "sfx_audio": "shine_ding",
+        "motion": "lens_flare_sparkle"
+      },
+      {
+        "scene_num": 5,
+        "name": "Gentle Scent Feature",
+        "start_time": 20.5,
+        "end_time": 25.0,
+        "duration": 4.5,
+        "visual_asset": "assets/hero.jpg",
+        "visual_prompt": "Chai xịt OKCMENG bên cạnh cây xanh và khăn bông sạch sẽ.",
+        "voiceover_vi": "Mùi hương thanh mát dịu nhẹ, nhà có trẻ nhỏ hay người lớn tuổi đều an tâm tuyệt đối.",
+        "cro_subtitle": "🌿 HƯƠNG DỊU AN TOÀN CHO CẢ GIA ĐÌNH",
+        "sfx_audio": "zen_fresh_breeze",
+        "motion": "gentle_float"
+      },
+      {
+        "scene_num": 6,
+        "name": "Combo Savings CTA",
+        "start_time": 25.0,
+        "end_time": 30.0,
+        "duration": 5.0,
+        "visual_asset": "assets/scene6.jpg",
+        "visual_prompt": "Combo 2 chai giá hời 119k kèm quà tặng, giỏ hàng TikTok Shop.",
+        "voiceover_vi": "Combo 2 chai đang trợ giá cực sâu, bấm ngay góc trái để nhận ưu đãi hôm nay!",
+        "cro_subtitle": "🛒 GIÁ TRỢ GIÁ TỐT NHẤT 👉 NHẤP VÀO GIỎ HÀNG",
+        "sfx_audio": "click_buy_bell",
+        "motion": "bounce_arrow_down"
+      }
+    ]
+  }
+}

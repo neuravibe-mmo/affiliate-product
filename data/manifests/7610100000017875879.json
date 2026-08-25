@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7610100000017875879",
+  "canonical_url": "https://www.tiktok.com/@meovat_giadinh_vn/video/7610100000017875879",
+  "caption_original": "Bút Tẩy Vết Mực Trên Vải Cực Nhanh đỉnh chóp #meovat_giadinh_vn #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7610100000017875879.mp4",
+  "creator": {
+    "handle": "meovat_giadinh_vn",
+    "profile_url": "https://www.tiktok.com/@meovat_giadinh_vn",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2478235,
+    "like_count": 169677,
+    "gmv_vnd": 320315957.0,
+    "orders": 11539,
+    "has_yellow_cart": true,
+    "product_name": "Bút Tẩy Vết Mực Trên Vải Cực Nhanh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "542973ef92e4cbd4e08051ccf7b4880fd9f45012b0c693fa703ec001a8b5b977"
+}

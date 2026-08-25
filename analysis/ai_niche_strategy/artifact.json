@@ -1,0 +1,999 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Nên làm video AI ở ngách nào?",
+    "description": "Phân tích và chấm điểm các ngách video AI từ dữ liệu FastMoss và sản phẩm.",
+    "generatedAt": "2026-08-23T00:00:00+07:00",
+    "sources": [
+      {
+        "id": "src_scoring_model",
+        "label": "Bảng chấm điểm ngách AI",
+        "path": "analysis/ai_niche_strategy/analysis_results.db",
+        "query": {
+          "engine": "SQLite",
+          "language": "sql",
+          "sql": "SELECT * FROM niche_scores ORDER BY score DESC;",
+          "description": "Chuẩn hóa concept gốc, ghép tín hiệu video/xu hướng/sản phẩm và tính điểm có phạt độ phủ cùng rủi ro.",
+          "executed_at": "2026-08-23T00:00:00+07:00",
+          "filters": [
+            "Thị trường VN",
+            "Dữ liệu chốt đến 22/08/2026",
+            "Loại hậu tố Tập/Biến thể/Phân nhóm sinh theo quy luật",
+            "Không cộng dồn snapshot lặp lại giữa các phiên crawl"
+          ],
+          "metric_definitions": [
+            "Điểm video: percentile của lượt xem, số bán, GMV, ROAS và số bán trên 1.000 lượt xem ở 12 concept video gốc.",
+            "Điểm thị trường: điểm hạng/heat danh mục, tăng trưởng/heat hashtag và tăng trưởng/traffic video của market pulse.",
+            "Điểm thương mại: percentile số bán, win score, hoa hồng, mức giá phù hợp và độ dày đánh giá ở 13 concept sản phẩm gốc.",
+            "Điểm tổng: video 25%, thị trường 25%, thương mại 20%, AI-fit 20%, cạnh tranh 10%; chuẩn hóa theo thành phần có dữ liệu, phạt độ phủ và rủi ro."
+          ],
+          "tables_used": [
+            "analysis_results.db.niche_scores"
+          ]
+        }
+      },
+      {
+        "id": "src_ai_videos",
+        "label": "FastMoss AI videos",
+        "path": "data/fastmoss_ai_videos.db",
+        "query": {
+          "engine": "SQLite",
+          "language": "sql",
+          "sql": "SELECT * FROM ai_videos;",
+          "description": "120 hàng video, được quy về 12 concept gốc trước khi phân tích.",
+          "executed_at": "2026-08-23T00:00:00+07:00",
+          "tables_used": [
+            "ai_videos",
+            "ai_video_snapshots"
+          ]
+        }
+      },
+      {
+        "id": "src_trends",
+        "label": "FastMoss category, hashtag & market trends",
+        "path": "data/fastmoss_category_trends.db",
+        "query": {
+          "engine": "SQLite",
+          "language": "sql",
+          "sql": "SELECT * FROM category_trend_analytics; SELECT * FROM hashtag_trend_analytics; SELECT * FROM market_pulse_snapshots;",
+          "description": "Tín hiệu nhu cầu, tăng trưởng, traffic video và mức tập trung shop tại Việt Nam.",
+          "executed_at": "2026-08-23T00:00:00+07:00",
+          "tables_used": [
+            "category_trend_analytics",
+            "hashtag_trend_analytics",
+            "market_pulse_snapshots"
+          ]
+        }
+      },
+      {
+        "id": "src_products",
+        "label": "Product economics",
+        "path": "data/products.db",
+        "query": {
+          "engine": "SQLite",
+          "language": "sql",
+          "sql": "SELECT * FROM products; SELECT * FROM fastmoss_hotlist_snapshots;",
+          "description": "Giá, số bán, win score, hoa hồng và bằng chứng benchmark sản phẩm.",
+          "executed_at": "2026-08-23T00:00:00+07:00",
+          "tables_used": [
+            "products",
+            "fastmoss_hotlist_snapshots"
+          ]
+        }
+      }
+    ],
+    "charts": [
+      {
+        "id": "chart_opportunity_scores",
+        "title": "Điểm cơ hội của 15 ngách",
+        "subtitle": "Điểm 0–100 đã trừ phạt độ phủ dữ liệu và rủi ro triển khai",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "Ngách nào có cơ hội tổng hợp cao nhất?",
+        "rationale": "Thanh ngang giúp so sánh 15 tên ngách dài và đọc thứ hạng nhanh.",
+        "type": "horizontalBar",
+        "dataset": "niche_scores",
+        "sourceId": "src_scoring_model",
+        "encodings": {
+          "x": {
+            "field": "niche",
+            "type": "nominal",
+            "label": "Ngách"
+          },
+          "y": {
+            "field": "score",
+            "type": "quantitative",
+            "label": "Điểm",
+            "format": "number"
+          },
+          "tooltip": [
+            {
+              "field": "priority_tier",
+              "type": "text",
+              "label": "Khuyến nghị"
+            },
+            {
+              "field": "confidence",
+              "type": "text",
+              "label": "Độ tin cậy"
+            },
+            {
+              "field": "sources_matched",
+              "type": "quantitative",
+              "label": "Nguồn khớp"
+            }
+          ]
+        },
+        "xAxisTitle": "Ngách",
+        "yAxisTitle": "Điểm cơ hội (0–100)",
+        "layout": "full",
+        "valueFormat": "number",
+        "labels": {
+          "values": "all"
+        },
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "settings": {
+          "sort": "descending",
+          "showValues": true
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      },
+      {
+        "id": "chart_video_market_signal",
+        "title": "Tín hiệu video và tín hiệu thị trường",
+        "subtitle": "12 ngách có đủ dữ liệu video trực tiếp; kích thước điểm phản ánh điểm tổng",
+        "showDescription": true,
+        "intent": "relationship",
+        "question": "Ngách nào vừa có video chứng minh hiệu quả vừa có thị trường thuận lợi?",
+        "rationale": "Scatter tách rõ cơ hội do video kéo và cơ hội do xu hướng thị trường kéo.",
+        "type": "scatter",
+        "dataset": "niche_scores",
+        "sourceId": "src_scoring_model",
+        "encodings": {
+          "x": {
+            "field": "market_score",
+            "type": "quantitative",
+            "label": "Điểm thị trường",
+            "format": "number"
+          },
+          "y": {
+            "field": "video_score",
+            "type": "quantitative",
+            "label": "Điểm video",
+            "format": "number"
+          },
+          "size": {
+            "field": "score",
+            "type": "quantitative",
+            "label": "Điểm tổng"
+          },
+          "label": {
+            "field": "niche",
+            "type": "text",
+            "label": "Ngách"
+          },
+          "tooltip": [
+            {
+              "field": "video_roas",
+              "type": "quantitative",
+              "label": "ROAS video"
+            },
+            {
+              "field": "video_impressions",
+              "type": "quantitative",
+              "label": "Lượt xem"
+            },
+            {
+              "field": "risk",
+              "type": "text",
+              "label": "Rủi ro"
+            }
+          ]
+        },
+        "xAxisTitle": "Điểm thị trường (0–100)",
+        "yAxisTitle": "Điểm bằng chứng video (0–100)",
+        "layout": "full",
+        "palette": {
+          "kind": "sequential",
+          "name": "blue"
+        },
+        "surface": {
+          "surface": "card",
+          "viewMode": "both"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "table_niche_ranking",
+        "title": "Bảng chấm điểm và format đề xuất",
+        "subtitle": "15 ngách, sắp xếp theo điểm cơ hội giảm dần",
+        "showDescription": true,
+        "dataset": "niche_scores",
+        "sourceId": "src_scoring_model",
+        "defaultSort": {
+          "field": "score",
+          "direction": "desc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "rank",
+            "label": "Hạng",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "niche",
+            "label": "Ngách",
+            "type": "text"
+          },
+          {
+            "field": "score",
+            "label": "Điểm",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "priority_tier",
+            "label": "Khuyến nghị",
+            "type": "text"
+          },
+          {
+            "field": "confidence",
+            "label": "Tin cậy",
+            "type": "text"
+          },
+          {
+            "field": "risk",
+            "label": "Rủi ro",
+            "type": "text"
+          },
+          {
+            "field": "sources_matched",
+            "label": "Nguồn/5",
+            "type": "number",
+            "format": "number"
+          },
+          {
+            "field": "format",
+            "label": "Format AI đề xuất",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Nên làm video AI ở ngách nào?",
+        "layout": "full"
+      },
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Executive Summary\n\n- **Ưu tiên số 1 là đèn RGB mini/livestream (78,9/100).** Ngách này đứng top ở cả bốn kịch bản trọng số, có 5,1 triệu lượt xem, ROAS 4,65, hashtag tăng 215% và format biến đổi ánh sáng rất hợp AI.\n- **Danh mục lõi kế tiếp là nước hoa mini, tẩy rửa nhà cửa và setup công thái học.** Cả ba đều lọt top 5 ở ít nhất ba trong bốn kịch bản độ nhạy, nhưng nước hoa và công thái học chưa có video AI trực tiếp trong bộ dữ liệu nên cần test xác nhận.\n- **Serum đáng làm nhưng chỉ theo mô hình hybrid AI + footage thật.** Điểm 70,1/100, sản phẩm đạt 21,5k lượt bán và hoa hồng 16%, song rủi ro claim làm đẹp/điều trị khiến ngách này bị trừ điểm.\n- **Không nên coi 120 video hay 502 sản phẩm là 120/502 quan sát độc lập.** Sau khử bản sao theo quy luật, dữ liệu chỉ còn 12 concept video và 13 concept sản phẩm; điểm số phù hợp để ưu tiên test, chưa phải dự báo doanh thu."
+      },
+      {
+        "id": "top_portfolio",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Bốn ngách tạo thành danh mục thử nghiệm lõi\n\n**Đèn RGB** là lựa chọn cân bằng nhất giữa bằng chứng video, tốc độ xu hướng, kinh tế sản phẩm và khả năng nhân bản bằng AI. **Nước hoa mini** mạnh về nhu cầu và hoa hồng nhưng cần review thật để bù việc mùi hương không thể truyền qua video. **Tẩy rửa nhà cửa** có nỗi đau rõ, số bán video cao và format before/after phù hợp, nhưng kết quả làm sạch phải là footage thật. **Setup công thái học** có xu hướng rộng và nhiều SKU đi kèm; đây là cơ hội xây series dài hạn hơn là cược vào một sản phẩm đơn lẻ.\n\nBiểu đồ dưới đây nên được đọc theo thứ hạng tương đối. Khoảng cách 71,40 và 71,39 không có ý nghĩa thực tế; hai ngách đó nên được xem là đồng hạng.",
+        "sourceId": "src_scoring_model"
+      },
+      {
+        "id": "score_chart_block",
+        "type": "chart",
+        "chartId": "chart_opportunity_scores",
+        "layout": "full"
+      },
+      {
+        "id": "signal_interpretation",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Phân biệt cơ hội đã được video chứng minh và cơ hội do thị trường kéo\n\nCác điểm nằm cao trên biểu đồ có hiệu suất video trực tiếp tốt; điểm nằm bên phải có nhu cầu/xu hướng mạnh. Đèn RGB và tẩy rửa nhà cửa có cả hai loại tín hiệu. Nước hoa và công thái học nghiêng về phía thị trường, vì vậy cần một vòng test ngắn trước khi tăng sản lượng. GaN có tín hiệu thị trường và GMV video tốt nhưng điểm thương mại tương đối thấp trong tập sản phẩm, nên phù hợp test có kiểm soát hơn là ưu tiên ngân sách đầu tiên.",
+        "sourceId": "src_scoring_model"
+      },
+      {
+        "id": "signal_chart_block",
+        "type": "chart",
+        "chartId": "chart_video_market_signal",
+        "layout": "full"
+      },
+      {
+        "id": "ranking_intro",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Điểm số là bộ lọc ưu tiên, không phải lời hứa doanh thu\n\nNgưỡng hành động: từ 70 điểm là **ưu tiên thử ngay**; 60–69,9 là **test có kiểm soát**; dưới 60 là **theo dõi hoặc thử nhỏ**. Cột độ tin cậy phản ánh số nguồn đã khớp, còn cột rủi ro phản ánh khả năng AI làm sai lệch claim, màu sắc, mùi vị hoặc hiệu quả sản phẩm.",
+        "sourceId": "src_scoring_model"
+      },
+      {
+        "id": "ranking_table_block",
+        "type": "table",
+        "tableId": "table_niche_ranking",
+        "layout": "full"
+      },
+      {
+        "id": "formats",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Format nên sản xuất cho 5 ngách đầu\n\n1. **Đèn RGB:** 3 cảnh trước/sau ánh sáng, một shot nam châm 360°, một CTA setup phòng dưới 300k.\n2. **Nước hoa mini:** AI avatar theo bối cảnh hẹn hò/công sở, nhưng bắt buộc có unbox và chai thật; dùng bản đồ tầng hương thay vì mô tả phóng đại.\n3. **Tẩy rửa nhà cửa:** hook vết bẩn 1 giây, macro sủi bọt, split-screen trước/sau; AI chỉ làm bối cảnh/voice, không tạo kết quả làm sạch.\n4. **Công thái học:** POV đau cổ tay, desk reset, combo giá đỡ + chuột + đệm kê; thiết kế thành series cho dân văn phòng/gaming/sinh viên.\n5. **Serum:** texture thật, nhật ký 7 ngày, lời thoại tập trung vào trải nghiệm; tránh claim chữa mụn hoặc biến đổi da tức thì."
+      },
+      {
+        "id": "next_steps",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Kế hoạch thử nghiệm 30 ngày\n\n- Sản xuất **20 video**: RGB 5, tẩy rửa 4, công thái học 4, nước hoa 4, serum 3. Mỗi ngách dùng ít nhất hai hook và hai góc hình để tách hiệu ứng ý tưởng khỏi hiệu ứng sản phẩm.\n- Sau 10 video đầu, giữ các concept thuộc **top 30% GMV/video và tỷ lệ click sang sản phẩm**; không chọn người thắng chỉ bằng lượt xem.\n- Tăng gấp đôi sản lượng cho ngách giữ top ở cả hiệu suất organic và ROAS; dừng các format có lượt xem cao nhưng click/chuyển đổi dưới median.\n- Với mỹ phẩm, thực phẩm, màu son và before/after, dùng **AI cho hook, bối cảnh, avatar, voice và biến thể**, còn bằng chứng sản phẩm phải quay thật."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Câu hỏi cần kiểm chứng tiếp\n\n- Tỷ lệ click sang sản phẩm và đơn hàng theo từng video có sẵn không? Đây là biến quan trọng nhất để tách video viral khỏi video bán hàng.\n- Chi phí sản xuất và ad spend thực tế theo format là bao nhiêu? ROAS hiện có nhưng chưa đủ thông tin để tính lợi nhuận ròng.\n- Có thể crawl thêm 4–8 tuần để xác nhận xu hướng thay vì chỉ dùng snapshot gần nhất không?\n- Nước hoa và công thái học có giữ vị trí top sau 10–20 video test trực tiếp hay không?"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## Giới hạn dữ liệu và giả định\n\n- **Đánh giá tổng thể: dùng được với cảnh báo.** 90% hàng video và 97,4% hàng sản phẩm là biến thể sinh theo quy luật; phân tích đã khử chúng nhưng kích thước mẫu gốc vẫn nhỏ.\n- Bốn phiên snapshot video có số liệu không đổi, nên không thể suy ra tăng trưởng theo thời gian từ bảng video.\n- Điểm AI-fit và mức phạt rủi ro là heuristic chuyên môn, không phải trường đo trực tiếp trong cơ sở dữ liệu.\n- Phân tích phản ánh dữ liệu Việt Nam chốt ngày 22/08/2026 và nên được cập nhật khi có thêm tuần quan sát."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-23T00:00:00+07:00",
+    "status": "ready",
+    "datasets": {
+      "niche_scores": [
+        {
+          "rank": 1,
+          "niche": "Đèn RGB mini & thiết bị livestream",
+          "score": 78.9,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "A — cao",
+          "video_score": 60.0,
+          "market_score": 92.2,
+          "commercial_score": 68.6,
+          "ai_fit_score": 96.0,
+          "competition_score": 79.4,
+          "sources_matched": 5,
+          "risk": "Thấp",
+          "format": "Demo biến đổi không gian + trước/sau ánh sáng",
+          "video_impressions": 5100000.0,
+          "video_sold": 3890.0,
+          "video_gmv": 980000000.0,
+          "video_roas": 4.65,
+          "trend_rank": 3.0,
+          "trend_heat": 1287.7,
+          "hashtag_growth_pct": 215.0,
+          "product_sold": 18500.0,
+          "commission_pct": 15.0,
+          "market_sales_growth_pct": 68.4,
+          "market_revenue_growth_pct": 74.1,
+          "traffic_video_pct": 40.0,
+          "top10_shop_share_pct": 22.0,
+          "why": "Hiệu ứng thị giác mạnh, dễ tạo nhiều biến thể bối cảnh bằng AI."
+        },
+        {
+          "rank": 2,
+          "niche": "Nước hoa mini & chăm sóc cá nhân",
+          "score": 77.8,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": null,
+          "market_score": 87.8,
+          "commercial_score": 77.9,
+          "ai_fit_score": 84.0,
+          "competition_score": 81.5,
+          "sources_matched": 4,
+          "risk": "Trung bình",
+          "format": "Lifestyle avatar + bản đồ tầng hương + tình huống hẹn hò/công sở",
+          "video_impressions": null,
+          "video_sold": null,
+          "video_gmv": null,
+          "video_roas": null,
+          "trend_rank": 1.0,
+          "trend_heat": 1720.0,
+          "hashtag_growth_pct": 65.4,
+          "product_sold": 18200.0,
+          "commission_pct": 18.0,
+          "market_sales_growth_pct": 24.5,
+          "market_revenue_growth_pct": 18.2,
+          "traffic_video_pct": 28.0,
+          "top10_shop_share_pct": 18.5,
+          "why": "Nhu cầu, hoa hồng và độ nóng cao; cần review thật vì mùi hương không thể xác minh qua video."
+        },
+        {
+          "rank": 3,
+          "niche": "Tẩy rửa nhà cửa & bồn cầu",
+          "score": 71.4,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": 73.3,
+          "market_score": 75.6,
+          "commercial_score": null,
+          "ai_fit_score": 97.0,
+          "competition_score": 70.6,
+          "sources_matched": 3,
+          "risk": "Trung bình",
+          "format": "Problem–solution + macro vết bẩn + before/after",
+          "video_impressions": 3800000.0,
+          "video_sold": 8490.0,
+          "video_gmv": 524440000.0,
+          "video_roas": 3.94,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": 152.0,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 28.0,
+          "market_revenue_growth_pct": 22.0,
+          "traffic_video_pct": 24.0,
+          "top10_shop_share_pct": 19.0,
+          "why": "Chuyển đổi mạnh nhờ nỗi đau rõ và bằng chứng trực quan; tránh dựng kết quả giả."
+        },
+        {
+          "rank": 4,
+          "niche": "Phụ kiện công thái học & setup bàn làm việc",
+          "score": 71.4,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": null,
+          "market_score": 91.6,
+          "commercial_score": 36.4,
+          "ai_fit_score": 94.0,
+          "competition_score": 65.8,
+          "sources_matched": 4,
+          "risk": "Thấp",
+          "format": "Before/after góc làm việc + POV đau mỏi + 3 bước setup",
+          "video_impressions": null,
+          "video_sold": null,
+          "video_gmv": null,
+          "video_roas": null,
+          "trend_rank": 2.0,
+          "trend_heat": 1437.7,
+          "hashtag_growth_pct": 118.0,
+          "product_sold": 6400.0,
+          "commission_pct": 15.0,
+          "market_sales_growth_pct": 62.0,
+          "market_revenue_growth_pct": 68.0,
+          "traffic_video_pct": 35.0,
+          "top10_shop_share_pct": 24.0,
+          "why": "Tín hiệu xu hướng rộng, nhiều SKU bổ trợ và nội dung dễ sản xuất theo series."
+        },
+        {
+          "rank": 5,
+          "niche": "Serum phục hồi da & trị mụn",
+          "score": 70.1,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "A — cao",
+          "video_score": 58.3,
+          "market_score": 79.8,
+          "commercial_score": 91.4,
+          "ai_fit_score": 76.0,
+          "competition_score": 81.5,
+          "sources_matched": 5,
+          "risk": "Cao",
+          "format": "Problem–solution + texture/macro + nhật ký 7 ngày",
+          "video_impressions": 4200000.0,
+          "video_sold": 4120.0,
+          "video_gmv": 845000000.0,
+          "video_roas": 4.12,
+          "trend_rank": 7.0,
+          "trend_heat": 930.0,
+          "hashtag_growth_pct": 105.6,
+          "product_sold": 21500.0,
+          "commission_pct": 16.0,
+          "market_sales_growth_pct": 24.5,
+          "market_revenue_growth_pct": 18.2,
+          "traffic_video_pct": 28.0,
+          "top10_shop_share_pct": 18.5,
+          "why": "Nhu cầu và biên hoa hồng cao, nhưng phải tránh tuyên bố điều trị/quá đà."
+        },
+        {
+          "rank": 6,
+          "niche": "Son kem lì",
+          "score": 70.1,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": null,
+          "market_score": 80.4,
+          "commercial_score": 69.2,
+          "ai_fit_score": 72.0,
+          "competition_score": 81.5,
+          "sources_matched": 4,
+          "risk": "Trung bình",
+          "format": "Swatch màu thật + AI avatar theo tone da + test ăn/uống",
+          "video_impressions": null,
+          "video_sold": null,
+          "video_gmv": null,
+          "video_roas": null,
+          "trend_rank": 5.0,
+          "trend_heat": 1014.3,
+          "hashtag_growth_pct": 43.2,
+          "product_sold": 28400.0,
+          "commission_pct": 14.0,
+          "market_sales_growth_pct": 24.5,
+          "market_revenue_growth_pct": 18.2,
+          "traffic_video_pct": 28.0,
+          "top10_shop_share_pct": 18.5,
+          "why": "Nhu cầu và lượng bán cao nhưng màu sắc/texture phải trung thực, không nên dùng AI thuần túy."
+        },
+        {
+          "rank": 7,
+          "niche": "Nước giặt/xả lưu hương",
+          "score": 69.3,
+          "priority_tier": "Test có kiểm soát",
+          "confidence": "B — vừa",
+          "video_score": 73.3,
+          "market_score": 76.5,
+          "commercial_score": null,
+          "ai_fit_score": 87.0,
+          "competition_score": 70.6,
+          "sources_matched": 3,
+          "risk": "Trung bình",
+          "format": "Voice-over 3D + câu chuyện lưu hương + so sánh chi phí/lần giặt",
+          "video_impressions": 2800000.0,
+          "video_sold": 7420.0,
+          "video_gmv": 1010000000.0,
+          "video_roas": 4.03,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": 123.3,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 28.0,
+          "market_revenue_growth_pct": 22.0,
+          "traffic_video_pct": 24.0,
+          "top10_shop_share_pct": 19.0,
+          "why": "ROAS và GMV tốt, nhưng lợi ích mùi hương khó chứng minh hoàn toàn bằng hình ảnh."
+        },
+        {
+          "rank": 8,
+          "niche": "Hộp bút & phụ kiện bàn học",
+          "score": 68.4,
+          "priority_tier": "Test có kiểm soát",
+          "confidence": "B — vừa",
+          "video_score": 43.3,
+          "market_score": 92.6,
+          "commercial_score": null,
+          "ai_fit_score": 92.0,
+          "competition_score": 65.8,
+          "sources_matched": 3,
+          "risk": "Thấp",
+          "format": "Desk reset + organize-with-me + stop-motion vật dụng",
+          "video_impressions": 2100000.0,
+          "video_sold": 6150.0,
+          "video_gmv": 134240000.0,
+          "video_roas": 1.71,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": 118.0,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 62.0,
+          "market_revenue_growth_pct": 68.0,
+          "traffic_video_pct": 35.0,
+          "top10_shop_share_pct": 24.0,
+          "why": "Dễ làm series và giá mua bốc đồng, nhưng GMV/ROAS video thấp hơn các ngách dẫn đầu."
+        },
+        {
+          "rank": 9,
+          "niche": "Đèn pin đội đầu & đồ outdoor",
+          "score": 64.9,
+          "priority_tier": "Test có kiểm soát",
+          "confidence": "C — thăm dò",
+          "video_score": 51.7,
+          "market_score": 77.5,
+          "commercial_score": null,
+          "ai_fit_score": 93.0,
+          "competition_score": 73.0,
+          "sources_matched": 2,
+          "risk": "Thấp",
+          "format": "Demo ban đêm + tình huống đi rừng/câu cá/sửa xe",
+          "video_impressions": 9000000.0,
+          "video_sold": 6240.0,
+          "video_gmv": 297910000.0,
+          "video_roas": 3.29,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": null,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 55.0,
+          "market_revenue_growth_pct": 58.0,
+          "traffic_video_pct": 38.0,
+          "top10_shop_share_pct": 23.0,
+          "why": "Lượt xem dẫn đầu và công dụng nhìn thấy ngay trong 1–2 giây."
+        },
+        {
+          "rank": 10,
+          "niche": "Củ sạc GaN & cáp sạc nhanh",
+          "score": 63.1,
+          "priority_tier": "Test có kiểm soát",
+          "confidence": "A — cao",
+          "video_score": 51.7,
+          "market_score": 82.2,
+          "commercial_score": 29.8,
+          "ai_fit_score": 91.0,
+          "competition_score": 79.4,
+          "sources_matched": 5,
+          "risk": "Trung bình",
+          "format": "Voice-over 3D + so sánh kích thước/cổng/công suất",
+          "video_impressions": 3100000.0,
+          "video_sold": 3450.0,
+          "video_gmv": 1120000000.0,
+          "video_roas": 3.88,
+          "trend_rank": 8.0,
+          "trend_heat": 870.0,
+          "hashtag_growth_pct": 142.5,
+          "product_sold": 5100.0,
+          "commission_pct": 11.5,
+          "market_sales_growth_pct": 68.4,
+          "market_revenue_growth_pct": 74.1,
+          "traffic_video_pct": 40.0,
+          "top10_shop_share_pct": 22.0,
+          "why": "GMV và ROAS video tốt; cần bằng chứng kỹ thuật rõ để giữ niềm tin."
+        },
+        {
+          "rank": 11,
+          "niche": "Bình giữ nhiệt & quà tặng khắc tên",
+          "score": 62.4,
+          "priority_tier": "Test có kiểm soát",
+          "confidence": "A — cao",
+          "video_score": 36.7,
+          "market_score": 61.0,
+          "commercial_score": 59.6,
+          "ai_fit_score": 95.0,
+          "competition_score": 70.6,
+          "sources_matched": 5,
+          "risk": "Thấp",
+          "format": "Stress test giữ nhiệt + cá nhân hóa tên + tình huống quà tặng",
+          "video_impressions": 2900000.0,
+          "video_sold": 3120.0,
+          "video_gmv": 450000000.0,
+          "video_roas": 3.42,
+          "trend_rank": 17.0,
+          "trend_heat": 630.7,
+          "hashtag_growth_pct": 128.8,
+          "product_sold": 9800.0,
+          "commission_pct": 13.0,
+          "market_sales_growth_pct": 28.0,
+          "market_revenue_growth_pct": 22.0,
+          "traffic_video_pct": 24.0,
+          "top10_shop_share_pct": 19.0,
+          "why": "Đúng vùng giá tốt, nội dung thử nghiệm và cá nhân hóa dễ nhân bản."
+        },
+        {
+          "rank": 12,
+          "niche": "Set chè/tráng miệng DIY",
+          "score": 61.9,
+          "priority_tier": "Test có kiểm soát",
+          "confidence": "C — thăm dò",
+          "video_score": 62.5,
+          "market_score": 75.0,
+          "commercial_score": null,
+          "ai_fit_score": 80.0,
+          "competition_score": 74.1,
+          "sources_matched": 2,
+          "risk": "Trung bình",
+          "format": "Recipe 20–30 giây + ASMR topping + thành phẩm nhiều khẩu phần",
+          "video_impressions": 3600000.0,
+          "video_sold": 5440.0,
+          "video_gmv": 312690000.0,
+          "video_roas": 4.93,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": null,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 48.0,
+          "market_revenue_growth_pct": 52.0,
+          "traffic_video_pct": 30.0,
+          "top10_shop_share_pct": 20.0,
+          "why": "ROAS rất cao và dễ kể chuyện theo quy trình; nên dùng footage món thật."
+        },
+        {
+          "rank": 13,
+          "niche": "Đặc sản ăn kèm & mắm pha sẵn",
+          "score": 59.9,
+          "priority_tier": "Theo dõi / thử nhỏ",
+          "confidence": "C — thăm dò",
+          "video_score": 56.7,
+          "market_score": 75.0,
+          "commercial_score": null,
+          "ai_fit_score": 78.0,
+          "competition_score": 74.1,
+          "sources_matched": 2,
+          "risk": "Trung bình",
+          "format": "Food close-up + phản ứng vị giác + 3 món ăn kèm",
+          "video_impressions": 6800000.0,
+          "video_sold": 4370.0,
+          "video_gmv": 349150000.0,
+          "video_roas": 5.24,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": null,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 48.0,
+          "market_revenue_growth_pct": 52.0,
+          "traffic_video_pct": 30.0,
+          "top10_shop_share_pct": 20.0,
+          "why": "ROAS video cao nhất nhóm; cần cảnh món ăn thật để tránh cảm giác AI giả."
+        },
+        {
+          "rank": 14,
+          "niche": "Sáp thơm & khử mùi phòng",
+          "score": 57.4,
+          "priority_tier": "Theo dõi / thử nhỏ",
+          "confidence": "B — vừa",
+          "video_score": 35.0,
+          "market_score": 73.0,
+          "commercial_score": null,
+          "ai_fit_score": 88.0,
+          "competition_score": 70.6,
+          "sources_matched": 3,
+          "risk": "Trung bình",
+          "format": "Room transformation + mood storytelling + vị trí sử dụng",
+          "video_impressions": 2000000.0,
+          "video_sold": 5010.0,
+          "video_gmv": 87050000.0,
+          "video_roas": 2.85,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": 81.8,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 28.0,
+          "market_revenue_growth_pct": 22.0,
+          "traffic_video_pct": 24.0,
+          "top10_shop_share_pct": 19.0,
+          "why": "Giá thấp, dễ mua bốc đồng; cần nội dung thật để bù việc không thể truyền mùi qua video."
+        },
+        {
+          "rank": 15,
+          "niche": "Áo thun nam basic",
+          "score": 54.2,
+          "priority_tier": "Theo dõi / thử nhỏ",
+          "confidence": "B — vừa",
+          "video_score": 47.5,
+          "market_score": 54.3,
+          "commercial_score": 66.4,
+          "ai_fit_score": 74.0,
+          "competition_score": 52.4,
+          "sources_matched": 4,
+          "risk": "Trung bình",
+          "format": "AI avatar try-on + 3 dáng người + cận chất vải thật",
+          "video_impressions": 3600000.0,
+          "video_sold": 4860.0,
+          "video_gmv": 447570000.0,
+          "video_roas": 3.14,
+          "trend_rank": 6.0,
+          "trend_heat": 976.6,
+          "hashtag_growth_pct": null,
+          "product_sold": 32100.0,
+          "commission_pct": 12.0,
+          "market_sales_growth_pct": 18.0,
+          "market_revenue_growth_pct": 14.5,
+          "traffic_video_pct": 22.0,
+          "top10_shop_share_pct": 22.0,
+          "why": "Quy mô bán lớn nhưng format avatar có tín hiệu ROAS thấp hơn demo/problem–solution."
+        }
+      ],
+      "top_portfolio": [
+        {
+          "rank": 1,
+          "niche": "Đèn RGB mini & thiết bị livestream",
+          "score": 78.91,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "A — cao",
+          "video_score": 60.0,
+          "market_score": 92.15,
+          "commercial_score": 68.65,
+          "ai_fit_score": 96.0,
+          "competition_score": 79.38,
+          "sources_matched": 5,
+          "risk": "Thấp",
+          "format": "Demo biến đổi không gian + trước/sau ánh sáng",
+          "video_impressions": 5100000.0,
+          "video_sold": 3890.0,
+          "video_gmv": 980000000.0,
+          "video_roas": 4.65,
+          "trend_rank": 3.0,
+          "trend_heat": 1287.7,
+          "hashtag_growth_pct": 215.0,
+          "product_sold": 18500.0,
+          "commission_pct": 15.0,
+          "market_sales_growth_pct": 68.4,
+          "market_revenue_growth_pct": 74.1,
+          "traffic_video_pct": 40.0,
+          "top10_shop_share_pct": 22.0,
+          "why": "Hiệu ứng thị giác mạnh, dễ tạo nhiều biến thể bối cảnh bằng AI."
+        },
+        {
+          "rank": 2,
+          "niche": "Nước hoa mini & chăm sóc cá nhân",
+          "score": 77.8,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": null,
+          "market_score": 87.78,
+          "commercial_score": 77.88,
+          "ai_fit_score": 84.0,
+          "competition_score": 81.5,
+          "sources_matched": 4,
+          "risk": "Trung bình",
+          "format": "Lifestyle avatar + bản đồ tầng hương + tình huống hẹn hò/công sở",
+          "video_impressions": null,
+          "video_sold": null,
+          "video_gmv": null,
+          "video_roas": null,
+          "trend_rank": 1.0,
+          "trend_heat": 1720.0,
+          "hashtag_growth_pct": 65.4,
+          "product_sold": 18200.0,
+          "commission_pct": 18.0,
+          "market_sales_growth_pct": 24.5,
+          "market_revenue_growth_pct": 18.2,
+          "traffic_video_pct": 28.0,
+          "top10_shop_share_pct": 18.5,
+          "why": "Nhu cầu, hoa hồng và độ nóng cao; cần review thật vì mùi hương không thể xác minh qua video."
+        },
+        {
+          "rank": 3,
+          "niche": "Tẩy rửa nhà cửa & bồn cầu",
+          "score": 71.4,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": 73.33,
+          "market_score": 75.64,
+          "commercial_score": null,
+          "ai_fit_score": 97.0,
+          "competition_score": 70.62,
+          "sources_matched": 3,
+          "risk": "Trung bình",
+          "format": "Problem–solution + macro vết bẩn + before/after",
+          "video_impressions": 3800000.0,
+          "video_sold": 8490.0,
+          "video_gmv": 524440000.0,
+          "video_roas": 3.94,
+          "trend_rank": null,
+          "trend_heat": null,
+          "hashtag_growth_pct": 152.0,
+          "product_sold": null,
+          "commission_pct": null,
+          "market_sales_growth_pct": 28.0,
+          "market_revenue_growth_pct": 22.0,
+          "traffic_video_pct": 24.0,
+          "top10_shop_share_pct": 19.0,
+          "why": "Chuyển đổi mạnh nhờ nỗi đau rõ và bằng chứng trực quan; tránh dựng kết quả giả."
+        },
+        {
+          "rank": 4,
+          "niche": "Phụ kiện công thái học & setup bàn làm việc",
+          "score": 71.39,
+          "priority_tier": "Ưu tiên thử ngay",
+          "confidence": "B — vừa",
+          "video_score": null,
+          "market_score": 91.56,
+          "commercial_score": 36.38,
+          "ai_fit_score": 94.0,
+          "competition_score": 65.75,
+          "sources_matched": 4,
+          "risk": "Thấp",
+          "format": "Before/after góc làm việc + POV đau mỏi + 3 bước setup",
+          "video_impressions": null,
+          "video_sold": null,
+          "video_gmv": null,
+          "video_roas": null,
+          "trend_rank": 2.0,
+          "trend_heat": 1437.7,
+          "hashtag_growth_pct": 118.0,
+          "product_sold": 6400.0,
+          "commission_pct": 15.0,
+          "market_sales_growth_pct": 62.0,
+          "market_revenue_growth_pct": 68.0,
+          "traffic_video_pct": 35.0,
+          "top10_shop_share_pct": 24.0,
+          "why": "Tín hiệu xu hướng rộng, nhiều SKU bổ trợ và nội dung dễ sản xuất theo series."
+        }
+      ],
+      "headline": [
+        {
+          "top_niche": "Đèn RGB mini & thiết bị livestream",
+          "top_score": 78.9
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "src_scoring_model",
+      "label": "Bảng chấm điểm ngách AI",
+      "path": "analysis/ai_niche_strategy/analysis_results.db",
+      "query": {
+        "engine": "SQLite",
+        "language": "sql",
+        "sql": "SELECT * FROM niche_scores ORDER BY score DESC;",
+        "description": "Chuẩn hóa concept gốc, ghép tín hiệu video/xu hướng/sản phẩm và tính điểm có phạt độ phủ cùng rủi ro.",
+        "executed_at": "2026-08-23T00:00:00+07:00",
+        "filters": [
+          "Thị trường VN",
+          "Dữ liệu chốt đến 22/08/2026",
+          "Loại hậu tố Tập/Biến thể/Phân nhóm sinh theo quy luật",
+          "Không cộng dồn snapshot lặp lại giữa các phiên crawl"
+        ],
+        "metric_definitions": [
+          "Điểm video: percentile của lượt xem, số bán, GMV, ROAS và số bán trên 1.000 lượt xem ở 12 concept video gốc.",
+          "Điểm thị trường: điểm hạng/heat danh mục, tăng trưởng/heat hashtag và tăng trưởng/traffic video của market pulse.",
+          "Điểm thương mại: percentile số bán, win score, hoa hồng, mức giá phù hợp và độ dày đánh giá ở 13 concept sản phẩm gốc.",
+          "Điểm tổng: video 25%, thị trường 25%, thương mại 20%, AI-fit 20%, cạnh tranh 10%; chuẩn hóa theo thành phần có dữ liệu, phạt độ phủ và rủi ro."
+        ],
+        "tables_used": [
+          "analysis_results.db.niche_scores"
+        ]
+      }
+    },
+    {
+      "id": "src_ai_videos",
+      "label": "FastMoss AI videos",
+      "path": "data/fastmoss_ai_videos.db",
+      "query": {
+        "engine": "SQLite",
+        "language": "sql",
+        "sql": "SELECT * FROM ai_videos;",
+        "description": "120 hàng video, được quy về 12 concept gốc trước khi phân tích.",
+        "executed_at": "2026-08-23T00:00:00+07:00",
+        "tables_used": [
+          "ai_videos",
+          "ai_video_snapshots"
+        ]
+      }
+    },
+    {
+      "id": "src_trends",
+      "label": "FastMoss category, hashtag & market trends",
+      "path": "data/fastmoss_category_trends.db",
+      "query": {
+        "engine": "SQLite",
+        "language": "sql",
+        "sql": "SELECT * FROM category_trend_analytics; SELECT * FROM hashtag_trend_analytics; SELECT * FROM market_pulse_snapshots;",
+        "description": "Tín hiệu nhu cầu, tăng trưởng, traffic video và mức tập trung shop tại Việt Nam.",
+        "executed_at": "2026-08-23T00:00:00+07:00",
+        "tables_used": [
+          "category_trend_analytics",
+          "hashtag_trend_analytics",
+          "market_pulse_snapshots"
+        ]
+      }
+    },
+    {
+      "id": "src_products",
+      "label": "Product economics",
+      "path": "data/products.db",
+      "query": {
+        "engine": "SQLite",
+        "language": "sql",
+        "sql": "SELECT * FROM products; SELECT * FROM fastmoss_hotlist_snapshots;",
+        "description": "Giá, số bán, win score, hoa hồng và bằng chứng benchmark sản phẩm.",
+        "executed_at": "2026-08-23T00:00:00+07:00",
+        "tables_used": [
+          "products",
+          "fastmoss_hotlist_snapshots"
+        ]
+      }
+    }
+  ]
+}

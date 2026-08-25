@@ -45,36 +45,99 @@ description: Search TikTok Shop Affiliate creators, leaderboards, deep profiles,
 
 ---
 
-## 💻 4. Dòng Lệnh CLI Tiện Ích (`afflite`)
+## 💻 4. Dòng Lệnh CLI Tiện Ích (`affiliate` / `afflite`)
 
 ```bash
 # 1. Chẩn đoán kết nối Active Chrome tab & SQLite:
-bin/afflite creator-doctor
+affiliate creator-doctor
 
 # 2. Xem Bảng Xếp Hạng Creator theo ngành hàng và tiêu chí:
-bin/afflite creator-rankings --industry beauty --period week --type best-selling
-bin/afflite creator-rankings --industry electronics --type fast-growth --limit 5
-bin/afflite creator-rankings --report-only
+affiliate creator-rankings --industry beauty --period week --type best-selling
+affiliate creator-rankings --industry electronics --type fast-growth --limit 5
+affiliate creator-rankings --report-only
 
 # 3. Tìm kiếm Creator theo từ khóa, ngành hàng:
-bin/afflite creator-search "skincare da dầu" --industry beauty
-bin/afflite creator-search "setup bàn làm việc"
+affiliate creator-search "skincare da dầu" --industry beauty
+affiliate creator-search "setup bàn làm việc"
 
 # 4. Xem chi tiết Profile, Doanh số & Nhân khẩu học:
-bin/afflite creator-detail "cid_vn_cr_001"
-bin/afflite creator-detail "@beautyqueen.vn"
+affiliate creator-detail "cid_vn_cr_001"
+affiliate creator-detail "@beautyqueen.vn"
 
 # 5. Xem top video bán chạy & công thức Hook:
-bin/afflite creator-videos "cid_vn_cr_003" --limit 5
-bin/afflite creator-videos "@techzone_vietnam"
+affiliate creator-videos "cid_vn_cr_003" --limit 5
+affiliate creator-videos "@techzone_vietnam"
 
 # 6. Tạo kịch bản 6 cảnh CRO theo Hook của Creator:
-bin/afflite creator-storyboard "cid_vn_cr_001" --product "Serum Phục Hồi Centella B5"
+affiliate creator-storyboard "cid_vn_cr_001" --product "Serum Phục Hồi Centella B5"
 ```
 
 ---
 
-## 🗄️ 5. Cấu Trúc 5 Bảng Dữ Liệu Trong `data/tiktok_creators.db`
+## 📱 5. Tiêu Chuẩn Báo Cáo Mobile-First (Gọn, Súc Tích, Không Lạm Dụng Bảng)
+
+Khi tổng hợp nghiên cứu hoặc trả về kết quả phân tích Creator, **BẮT BUỘC tuân thủ định dạng Mobile-First**:
+* ❌ **Hạn chế dùng bảng markdown rộng (Wide Tables)**: Bảng lớn bị tràn màn hình và khó đọc trên điện thoại.
+* ✅ **Dùng Executive Summary ở đầu**: Đưa ngay 3 dòng tóm tắt đắt giá nhất lên đầu.
+* ✅ **Dùng Bullet Points & Thẻ Thông Tin Gọn**: Nhóm các chỉ số quan trọng theo từng khối ngắn, in đậm từ khóa.
+* ✅ **Bóc tách Lời thoại Đắt giá (Quote)**: Chỉ trích dẫn các câu mở đầu và câu xử lý từ chối hiệu quả nhất.
+* ✅ **Báo cáo Hoàn Chỉnh & Hành Động Trực Tiếp**: Trả về toàn bộ dữ liệu phân tích đầy đủ, không đặt câu hỏi khảo sát hay bắt người dùng xác nhận từng bước.
+
+### 📋 Mẫu Báo Cáo Chuẩn (Mobile-First Template):
+
+```markdown
+# ⚡ [Tên Creator / Handle] — [Archetype / Phong cách cốt lõi]
+
+> 📌 **TÓM TẮT NHANH (EXECUTIVE SUMMARY)**
+> • **Vị thế**: [Phân khúc KOC + Ngách sản phẩm chính]
+> • **Hiệu suất 30 ngày**: [Doanh số GMV] | [Số đơn hàng] | [GPM / 1K views]
+> • **Vũ khí bán hàng**: [Điểm mấu chốt tạo niềm tin: Mổ xẻ / Test thông số / Săn sale giá rẻ...]
+
+---
+
+### 📊 1. CHỈ SỐ VÀNG (KEY METRICS)
+* **Kênh**: `@[handle]` ([Followers] followers | [Likes] likes)
+* **Doanh số 30 ngày**: **[GMV ₫]** ([Số đơn] đơn hàng)
+* **Hiệu suất GPM**: **[GPM ₫] / 1.000 views** (Mức độ chuyển đổi)
+* **Kênh bán**: Video [X%] • Thẻ sản phẩm [Y%] • LIVE [Z%]
+* **Khán giả**: [Giới tính %] • Độ tuổi chủ lực [Tuổi %]
+* **Ngành hàng**: [Ngành 1 (%)] • [Ngành 2 (%)] • [Ngành 3 (%)]
+
+---
+
+### 🎯 2. VŨ KHÍ CHUYỂN ĐỔI & HOOK THỰC CHIẾN
+* **Link Video Gốc (Đã xác minh)**: [🔗 Xem Video TikTok Thật](https://www.tiktok.com/@handle/video/video_id) *(Bắt buộc kèm link thật, cấm bịa link)*
+* **Visual Hook (0-3s)**: [Thao tác / Góc quay gây tò mò]
+* **Audio Hook**: [Tone giọng / Nhịp độ thoại]
+* **Lời thoại đắt giá**: 
+  > *"[Trích dẫn câu thoại thực tế bóc tách từ Whisper]"*
+* **Cách xử lý từ chối (Objection Handling)**: [Giải tỏa nỗi sợ của khách hàng]
+
+---
+
+### 💡 3. BÀI HỌC ÁP DỤNG CHO VIDEOFACTORY (AIEV)
+1. **Góc máy & B-Roll**: [Gợi ý visual]
+2. **Kịch bản chuyển đổi**: [Cấu trúc phân cảnh]
+3. **Giọng đọc & Nhịp điệu**: [Voice Profile & Tốc độ]
+```
+
+---
+
+## 🔗 6. Nguyên Tắc Bắt Buộc: Xác Minh Link Video Thật (Anti-Fake Link & Verification Gate)
+
+Khi phân tích bất kỳ video bán hàng (shoppable video), video KOC hay đối thủ cạnh tranh:
+1. **BẮT BUỘC KÈM LINK VIDEO THẬT ĐỂ DOUBLE-CHECK**:
+   - Mọi video được đưa vào phân tích đều phải gửi kèm URL video gốc có thể bấm trực tiếp (ví dụ: `https://www.tiktok.com/@{handle}/video/{video_id}` hoặc link FastMoss / Shopee Video).
+2. **TỰ ĐỘNG KIỂM TRA ĐỘ TỒN TẠI TRƯỚC KHI TRẢ VỀ (PROACTIVE LINK VERIFICATION)**:
+   - Hệ thống/Agent phải chủ động kiểm tra trạng thái HTTP (200 OK) hoặc đối chiếu ID 19 chữ số có thật trong cơ sở dữ liệu `verified_creator_intelligence.db`, `tiktok_creators.db` hoặc từ Active Chrome Tab DOM.
+   - Nếu video bị xóa (404), ẩn riêng tư (private) hoặc bị giới hạn vùng: Phải ghi chú rõ `[Trạng thái: Link video đã ẩn/xóa/private - Video ID: {video_id}]` hoặc thay thế bằng video còn hoạt động.
+3. **NGHIÊM CẤM TỰ BỊA LINK ẢO (ZERO-FAKE LINK POLICY)**:
+   - Tuyệt đối không sinh ra các URL giả định dạng ngẫu nhiên (như `video/123456789...` hay `tiktok.com/@fake/video/...`).
+   - Nếu không có URL thật đã kiểm chứng, TUYỆT ĐỐI KHÔNG tự bịa link mà phải nói rõ: *"Chưa có link video trực tiếp được xác thực; chỉ có phân tích dựa trên dữ liệu ngành/tổng hợp từ sản phẩm"* để người dùng biết và không bị nhầm lẫn.
+
+---
+
+## 🗄️ 7. Cấu Trúc 5 Bảng Dữ Liệu Trong `data/tiktok_creators.db`
 
 ```mermaid
 erDiagram

@@ -68,6 +68,18 @@ venv.bak/
 data/*.db-wal
 data/*.db-shm
 data/*.db-journal
+data/*.backup*
+data/*.bak*
+
+# Heavy downloaded / generated media assets
+data/raw_videos/
+data/keyframes/
+data/audio_tracks/
+data/evidence/
+videofactory_projects/*/renders/
+*.mp4
+*.wav
+*.mp3
 
 # Editor directories and files
 .idea/
@@ -75,3 +87,8 @@ data/*.db-journal
 *.swp
 *.swo
 *~
+
+# AI agent local scratch & cache
+.superpowers/
+.cm/
+

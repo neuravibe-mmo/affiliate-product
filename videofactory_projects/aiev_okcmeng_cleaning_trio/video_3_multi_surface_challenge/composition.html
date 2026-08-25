@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kịch bản 3: Thử Thách 1 Chai Dọn Sạch Toàn Bộ Nhà Tắm (Multi-Surface Challenge)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .video-container {
+            position: relative;
+            width: 1080px;
+            height: 1920px;
+            background: #090d16;
+        }
+        .scene {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .scene.active { opacity: 1; }
+        .scene-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenburns 6s infinite alternate ease-in-out;
+        }
+        @keyframes kenburns {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.08); }
+        }
+        .gradient-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.85) 100%);
+        }
+        .badge-header {
+            position: absolute;
+            top: 80px; left: 50px; right: 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10;
+        }
+        .badge-pill {
+            background: linear-gradient(90deg, #ff0055, #ff5500);
+            color: #fff;
+            font-size: 32px;
+            font-weight: 900;
+            padding: 14px 28px;
+            border-radius: 40px;
+            box-shadow: 0 8px 24px rgba(255, 0, 85, 0.4);
+        }
+        .badge-roas {
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 40px;
+        }
+        .cro-caption-box {
+            position: absolute;
+            bottom: 120px; left: 50px; right: 50px;
+            background: rgba(10, 15, 29, 0.88);
+            border: 3px solid #ff0055;
+            backdrop-filter: blur(16px);
+            padding: 36px;
+            border-radius: 32px;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+        .cro-text {
+            color: #ffea00;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+        }
+        .voiceover-sub {
+            color: #ffffff;
+            font-size: 32px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container">
+        
+            <div class="scene" id="scene-1" style="animation-duration: 4.5s;">
+                <img src="../assets/hero.jpg" class="scene-bg" alt="3-in-1 Challenge Hook"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">⚡ THỬ THÁCH DỌN SẠCH NHÀ TẮM 5 PHÚT!</h2>
+                    <p class="voiceover-sub">Thử thách dọn sạch bóng cả nhà tắm trong đúng 5 phút chỉ với DUY NHẤT một chai xịt này!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-2" style="animation-duration: 5.5s;">
+                <img src="../assets/scene2.jpg" class="scene-bg" alt="Area 1 Toilet Clean"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">1️⃣ BỒN CẦU Ố VÀNG ➔ TRẮNG SẠCH 30S</h2>
+                    <p class="voiceover-sub">Khu vực 1: Bồn cầu ố vàng - xịt bọt tuyết 30 giây rồi xả nước, trắng tinh tươm không tì vết!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-3" style="animation-duration: 5.5s;">
+                <img src="../assets/scene4.jpg" class="scene-bg" alt="Area 2 Glass Clear"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">2️⃣ VÁCH KÍNH CẶN VÔI ➔ TRONG SUỐT PHA LÊ</h2>
+                    <p class="voiceover-sub">Khu vực 2: Vách kính tắm đóng cặn vôi lâu năm - lau nhẹ một lượt là trong vắt như không có kính!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-4" style="animation-duration: 5.5s;">
+                <img src="../assets/scene5.jpg" class="scene-bg" alt="Area 3 Faucet Glow"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">3️⃣ SEN VÒI INOX ➔ BÓNG LOÁNG SOI GƯƠNG</h2>
+                    <p class="voiceover-sub">Khu vực 3: Sen vòi Inox và sàn gạch ố mốc - phủ bọt xả nước là bóng loáng soi gương được luôn!</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-5" style="animation-duration: 5.0s;">
+                <img src="../assets/scene3.jpg" class="scene-bg" alt="Value Savings Proposition"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">💡 1 CHAI THAY THẾ 5 LOẠI TẨY RỬA KHÁC</h2>
+                    <p class="voiceover-sub">Khỏi cần mua 4 5 loại chai lọ lỉnh kỉnh tốn kém, 1 chai OKCMENG là giải quyết tất cả.</p>
+                </div>
+            </div>
+            
+            <div class="scene" id="scene-6" style="animation-duration: 5.0s;">
+                <img src="../assets/scene6.jpg" class="scene-bg" alt="Urgent Promotion CTA"/>
+                <div class="gradient-overlay"></div>
+                <div class="badge-header">
+                    <span class="badge-pill">🔥 TOP BÁN CHẠY #1</span>
+                    <span class="badge-roas">⚡ SẠCH BONG 30S</span>
+                </div>
+                <div class="cro-caption-box">
+                    <h2 class="cro-text">🔥 FREESHIP + QUÀ TẶNG 👉 ĐẶT NGAY TẠI GIỎ HÀNG</h2>
+                    <p class="voiceover-sub">Mua combo 2 chai nhận ngay quà tặng và freeship tận nhà, bấm giỏ hàng đặt ngay nhé!</p>
+                </div>
+            </div>
+            
+    </div>
+    <script>
+        // Automatic Scene Carousel Driver
+        const scenes = document.querySelectorAll('.scene');
+        let cur = 0;
+        if (scenes.length > 0) scenes[0].classList.add('active');
+        
+        function nextScene() {
+            scenes[cur].classList.remove('active');
+            cur = (cur + 1) % scenes.length;
+            scenes[cur].classList.add('active');
+        }
+        setInterval(nextScene, 5000);
+    </script>
+</body>
+</html>

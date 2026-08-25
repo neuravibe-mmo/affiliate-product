@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7610050000017875879",
+  "canonical_url": "https://www.tiktok.com/@meovat_giadinh_vn/video/7610050000017875879",
+  "caption_original": "Xịt Đuổi Gián Tự Nhiên Tinh Dầu Bạc Hà đỉnh chóp #meovat_giadinh_vn #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7610050000017875879.mp4",
+  "creator": {
+    "handle": "meovat_giadinh_vn",
+    "profile_url": "https://www.tiktok.com/@meovat_giadinh_vn",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7963676,
+    "like_count": 18952,
+    "gmv_vnd": 140450319.0,
+    "orders": 13921,
+    "has_yellow_cart": true,
+    "product_name": "Xịt Đuổi Gián Tự Nhiên Tinh Dầu Bạc Hà",
+    "evidence_paths": [
+      "data/evidence/fastmoss/meovat_giadinh_vn/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "d114b7f2ca7cceacc1351f179f71a1d6f0c6ed021762a2a68ff0590b58a5bf3b"
+}

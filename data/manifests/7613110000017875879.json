@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7613110000017875879",
+  "canonical_url": "https://www.tiktok.com/@kienreview90/video/7613110000017875879",
+  "caption_original": "Máy Rửa Mặt Sóng Âm Silicon đỉnh chóp #kienreview90 #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7613110000017875879.mp4",
+  "creator": {
+    "handle": "kienreview90",
+    "profile_url": "https://www.tiktok.com/@kienreview90",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2166773,
+    "like_count": 78043,
+    "gmv_vnd": 407201311.0,
+    "orders": 3517,
+    "has_yellow_cart": true,
+    "product_name": "Máy Rửa Mặt Sóng Âm Silicon",
+    "evidence_paths": [
+      "data/evidence/fastmoss/kienreview90/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "11ecf43cf2db3de23e72b6d69c04bf2c9d6bdadf5818f25d4b0f0221b6d3c17d"
+}

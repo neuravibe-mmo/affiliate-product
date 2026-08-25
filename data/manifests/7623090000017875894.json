@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7623090000017875894",
+  "canonical_url": "https://www.tiktok.com/@duong_unbox/video/7623090000017875894",
+  "caption_original": "Bọc Bảo Vệ Cáp Sạc Hình Thú Cute đỉnh chóp #duong_unbox #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7623090000017875894.mp4",
+  "mp4_sha256": "293b74b7673f1267da3a000464082c9173c4f47606ac09fff30094cb663180fd",
+  "creator": {
+    "handle": "duong_unbox",
+    "profile_url": "https://www.tiktok.com/@duong_unbox",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 494035,
+    "like_count": 89814,
+    "gmv_vnd": 760045853.0,
+    "orders": 3363,
+    "has_yellow_cart": true,
+    "product_name": "Bọc Bảo Vệ Cáp Sạc Hình Thú Cute",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

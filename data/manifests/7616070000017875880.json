@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7616070000017875880",
+  "canonical_url": "https://www.tiktok.com/@ngoc.decor.home/video/7616070000017875880",
+  "caption_original": "Thảm Lau Chân Đá Siêu Thấm Hút Nhanh đỉnh chóp #ngoc.decor.home #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7616070000017875880.mp4",
+  "creator": {
+    "handle": "ngoc.decor.home",
+    "profile_url": "https://www.tiktok.com/@ngoc.decor.home",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5373155,
+    "like_count": 34981,
+    "gmv_vnd": 830839066.0,
+    "orders": 5790,
+    "has_yellow_cart": true,
+    "product_name": "Thảm Lau Chân Đá Siêu Thấm Hút Nhanh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7cd739c66b848ba5f076ecd4756fd728ec8197b4cec42e0351edb140829b7a1a"
+}

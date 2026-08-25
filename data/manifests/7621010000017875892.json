@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7621010000017875892",
+  "canonical_url": "https://www.tiktok.com/@gear_vn_setup/video/7621010000017875892",
+  "caption_original": "Bàn Phím Cơ Nhôm CNC Âm Thanh Thocky đỉnh chóp #gear_vn_setup #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7621010000017875892.mp4",
+  "mp4_sha256": "7379cd87ac598e682b0c0d49126ec2f4567d43969aaefaf82e68e03723681f85",
+  "creator": {
+    "handle": "gear_vn_setup",
+    "profile_url": "https://www.tiktok.com/@gear_vn_setup",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5045517,
+    "like_count": 66654,
+    "gmv_vnd": 933919970.0,
+    "orders": 9604,
+    "has_yellow_cart": true,
+    "product_name": "Bàn Phím Cơ Nhôm CNC Âm Thanh Thocky",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

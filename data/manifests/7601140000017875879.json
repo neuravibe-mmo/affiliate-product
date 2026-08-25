@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7601140000017875879",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7601140000017875879",
+  "caption_original": "Set Cơm Cháy Mắm Hành đỉnh chóp #him_zhen9 #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7601140000017875879.mp4",
+  "mp4_sha256": "9cc3ead8b5ab037d23618078b611fd23952245fe4a7a98c2775f0235c2d66c12",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6698855,
+    "like_count": 186870,
+    "gmv_vnd": 364094792.0,
+    "orders": 2972,
+    "has_yellow_cart": true,
+    "product_name": "Set Cơm Cháy Mắm Hành",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

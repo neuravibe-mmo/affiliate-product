@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614020000017875880",
+  "canonical_url": "https://www.tiktok.com/@onggiaoreview/video/7614020000017875880",
+  "caption_original": "Đèn Pin Siêu Sáng Đội Đầu LED T6 đỉnh chóp #onggiaoreview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7614020000017875880.mp4",
+  "creator": {
+    "handle": "onggiaoreview",
+    "profile_url": "https://www.tiktok.com/@onggiaoreview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8396732,
+    "like_count": 84978,
+    "gmv_vnd": 557875037.0,
+    "orders": 14477,
+    "has_yellow_cart": true,
+    "product_name": "Đèn Pin Siêu Sáng Đội Đầu LED T6",
+    "evidence_paths": [
+      "data/evidence/fastmoss/onggiaoreview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "6a73dfe594c2d7732c0e84f4354036c5ce600e906ba0f84feb316612bbfb7e94"
+}

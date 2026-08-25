@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7612050000017875879",
+  "canonical_url": "https://www.tiktok.com/@cuoc_song_tien_ich/video/7612050000017875879",
+  "caption_original": "Kẹp Cố Định Dây Điện Gọn Gàng đỉnh chóp #cuoc_song_tien_ich #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7612050000017875879.mp4",
+  "creator": {
+    "handle": "cuoc_song_tien_ich",
+    "profile_url": "https://www.tiktok.com/@cuoc_song_tien_ich",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 853963,
+    "like_count": 92553,
+    "gmv_vnd": 440656107.0,
+    "orders": 5600,
+    "has_yellow_cart": true,
+    "product_name": "Kẹp Cố Định Dây Điện Gọn Gàng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cuoc_song_tien_ich/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "7379cd87ac598e682b0c0d49126ec2f4567d43969aaefaf82e68e03723681f85"
+}

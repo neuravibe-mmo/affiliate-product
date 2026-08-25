@@ -1,3 +1,4 @@
+from afflite.db import get_connection
 #!/usr/bin/env python3
 """
 Affiliate Marketplace MCP Server with FastMoss Benchmark & Winning Validator
@@ -17,7 +18,6 @@ from afflite.winning_validator import validate_winning_product
 from afflite.video_prompts import generate_video_prompt_package, generate_creator_hook_video_storyboard
 from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
 from afflite.resilience import run_marketplace_doctor, run_marketplace_repair, MarketplaceError
-from afflite.db import get_connection
 from afflite.category_trends_db import get_trends_connection
 from afflite.category_trends_crawler import crawl_fastmoss_category_trends, query_category_trends
 from afflite.fastmoss_trends_db import query_all_category_trends
@@ -649,7 +649,6 @@ def handle_tool_call(name: str, args: dict) -> dict:
             return eval_res
 
         elif name == "get_winning_recommendations":
-            from afflite.db import get_connection
             from afflite.win_engine import evaluate_product
             category = args.get("category")
             status_filter = args.get("status", "VÀO NGAY")

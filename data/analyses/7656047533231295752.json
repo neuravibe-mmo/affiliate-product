@@ -1,0 +1,83 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7656047533231295752",
+  "hook_archetype": "long_cable_distance_demo",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "Khung dọc POV cầm đầu cáp ở tiền cảnh; dây kéo dài xuyên phòng tới điện thoại trên giường, biến chiều dài thành bằng chứng trực quan ngay lập tức. Overlay cố định ghi 'Cáp sạc Beguu 30W / UNBOXING / REVIEW'.",
+      "evidence": [
+        "keyframe:hook_0.5s",
+        "transcript:0.0-5.7"
+      ]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Tiếp tục giữ đầu cáp gần camera trong khi dây và điện thoại ở xa vẫn cùng xuất hiện; overlay tên sản phẩm duy trì, không có giá hay voucher.",
+      "evidence": [
+        "keyframe:text_1.5s",
+        "transcript:0.0-5.7"
+      ]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 5.7,
+      "observation": "Cận cảnh điện thoại đang được cầm ở đầu kia của căn phòng, dây xoắn dẫn về ổ cắm; đây là payoff cho hook về khoảng cách sử dụng.",
+      "evidence": [
+        "keyframe:hook_climax_3.0s",
+        "transcript:0.0-5.7"
+      ]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 5.7,
+      "end_sec": 10.9,
+      "observation": "Bối cảnh đời thường: một người nằm trên giường cầm điện thoại, dây chạy từ ổ cắm ở bàn cạnh giường; minh họa nhu cầu dùng máy thoải mái khi ổ cắm ở xa. Không phụ thuộc nói trực diện vào máy quay.",
+      "evidence": [
+        "keyframe:problem_25pct",
+        "transcript:5.92-10.58"
+      ]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 10.9,
+      "end_sec": 16.08,
+      "observation": "Macro sản phẩm: đầu cáp cắm vào củ sạc trên ổ điện, nền bàn phím và dải sáng xanh mờ; hình ảnh xác nhận thao tác kết nối nhưng không xác nhận tên chip trong transcript.",
+      "evidence": [
+        "keyframe:solution_55pct",
+        "transcript:10.92-15.9"
+      ]
+    },
+    {
+      "role": "cta",
+      "start_sec": 16.08,
+      "end_sec": 23.0,
+      "observation": "Kết bằng toàn cảnh dây kéo dọc giường và cận củ sạc trong tay. Không quan sát hành động trỏ góc dưới trái, overlay giá/voucher hoặc câu thoại yêu cầu bấm mua; CTA được ghi not_observed.",
+      "evidence": [
+        "keyframe:cta",
+        "transcript:16.08-22.54"
+      ]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 5200,
+    "fill_light_kelvin": 5000,
+    "rim_rgb": "#F2F2F2",
+    "confidence": 0.35,
+    "evidence_keyframes": [
+      "hook_0.5s",
+      "solution_55pct",
+      "cta"
+    ]
+  },
+  "mermaid_diagram": "graph LR\n  A[Ambient room light ~5200K] --> P[Product and hand]\n  F[Phone auto exposure / wall bounce ~5000K] --> P\n  R[No distinct rim observed; neutral estimate #F2F2F2] -.-> P",
+  "analyst_notes": "Format quan sát được là faceless/low-face product demo trong phòng ngủ và góc setup, phù hợp creator hướng nội. Kelvin/RGB chỉ là ước tính thị giác từ video nén; không thấy bộ đèn ba điểm riêng biệt. Không gán SFX vì chưa có lượt nghe thủ công để phân biệt whoosh/thock/sub-bass. Transcript model được giữ nguyên; các segment 0-2 có cụm từ nghi nhận dạng sai và đã được đánh dấu uncertain, không tự sửa."
+}

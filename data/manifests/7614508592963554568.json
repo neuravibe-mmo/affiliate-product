@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7614508592963554568",
+  "canonical_url": "https://www.tiktok.com/@him_zhen9/video/7614508592963554568",
+  "caption_original": "Tuyệt vời 😋😋 #himxngot #fyp",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7614508592963554568.mp4",
+  "creator": {
+    "handle": "him_zhen9",
+    "profile_url": "https://www.tiktok.com/@him_zhen9",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase, bán nhiều nhóm sản phẩm và không ký MCN; không có dấu hiệu Brand Official hoặc shop bán lẻ.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_full.png",
+      "data/evidence/fastmoss/him_zhen9/profile_180d_dom.txt"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:15:00+07:00",
+    "window_days": 180,
+    "play_count": 950530,
+    "like_count": 14160,
+    "gmv_vnd": 194790000.0,
+    "orders": 3310,
+    "has_yellow_cart": true,
+    "product_name": "Xốt Phô Mai Tanzy Foods 500g",
+    "evidence_paths": [
+      "data/evidence/fastmoss/him_zhen9/profile_180d_page2_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7615020000017875880",
+  "canonical_url": "https://www.tiktok.com/@chubereview/video/7615020000017875880",
+  "caption_original": "Máy In Nhiệt Mini Bluetooth Bỏ Túi đỉnh chóp #chubereview #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7615020000017875880.mp4",
+  "creator": {
+    "handle": "chubereview",
+    "profile_url": "https://www.tiktok.com/@chubereview",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3808132,
+    "like_count": 98611,
+    "gmv_vnd": 756523256.0,
+    "orders": 8138,
+    "has_yellow_cart": true,
+    "product_name": "Máy In Nhiệt Mini Bluetooth Bỏ Túi",
+    "evidence_paths": [
+      "data/evidence/fastmoss/chubereview/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "6a73dfe594c2d7732c0e84f4354036c5ce600e906ba0f84feb316612bbfb7e94"
+}

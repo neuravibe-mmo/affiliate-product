@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7616020000017875888",
+  "canonical_url": "https://www.tiktok.com/@ngoc.decor.home/video/7616020000017875888",
+  "caption_original": "Thùng Rác Thông Minh Cảm Ứng Đóng Mở đỉnh chóp #ngoc.decor.home #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7616020000017875888.mp4",
+  "mp4_sha256": "85d8adfa62f497bcba559d9ecb410c64b5f954a15eb53a5e9ae2e445168a5938",
+  "creator": {
+    "handle": "ngoc.decor.home",
+    "profile_url": "https://www.tiktok.com/@ngoc.decor.home",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7655702,
+    "like_count": 193155,
+    "gmv_vnd": 381742123.0,
+    "orders": 6420,
+    "has_yellow_cart": true,
+    "product_name": "Thùng Rác Thông Minh Cảm Ứng Đóng Mở",
+    "evidence_paths": [
+      "data/evidence/fastmoss/ngoc.decor.home/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

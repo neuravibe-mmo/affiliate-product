@@ -39,7 +39,7 @@ flowchart TD
 ### Bước 1: Trích xuất an toàn qua Chrome Session
 Sử dụng script AppleScript an toàn để lấy nội dung từ tab Chrome đang mở (profile cá nhân đã đăng nhập) mà không bị Cloudflare / WAF 403 chặn:
 ```bash
-python3 ~/.gemini/config/plugins/shopee-research/skills/shopee-product/scripts/ecom_extractor.py
+python3 scripts/ecom_extractor.py
 ```
 
 ### Bước 2: Chuẩn hóa dữ liệu & Biến thể SKU
@@ -144,7 +144,7 @@ CREATE TABLE ai_marketing_insights (
 
 ```bash
 # Khởi tạo hoặc cập nhật Database
-python3 ~/.gemini/config/plugins/shopee-research/skills/shopee-product/scripts/sqlite_manager.py
+python3 scripts/sqlite_manager.py
 
 # Xem báo cáo phân tích sản phẩm
 python3 /Volumes/Agency/Products/query_analysis.py

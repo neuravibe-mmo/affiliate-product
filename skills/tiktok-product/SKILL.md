@@ -36,7 +36,7 @@ flowchart TD
 
 ### Bước 1: Trích xuất tự động qua Chrome
 ```bash
-python3 ~/.gemini/config/plugins/tiktok-affiliate/skills/tiktok-product/scripts/tiktok_product_extractor.py
+python3 scripts/tiktok_product_extractor.py
 ```
 
 ### Bước 2: Bóc tách phân loại từ "Select Options"

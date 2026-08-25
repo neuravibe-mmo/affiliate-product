@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7604040000017875881",
+  "canonical_url": "https://www.tiktok.com/@tiem_tra_chill/video/7604040000017875881",
+  "caption_original": "Trà Oolong Rang Thơm Nồng đỉnh chóp #tiem_tra_chill #review #tiktokshop",
+  "niche": "FoodBeverage",
+  "mp4_path": "data/raw_videos/7604040000017875881.mp4",
+  "mp4_sha256": "0cabdee80a8132d42b64e17b30a554f14204adb19efbfb09aa5c33149f03a798",
+  "creator": {
+    "handle": "tiem_tra_chill",
+    "profile_url": "https://www.tiktok.com/@tiem_tra_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 4016896,
+    "like_count": 212579,
+    "gmv_vnd": 582671612.0,
+    "orders": 17637,
+    "has_yellow_cart": true,
+    "product_name": "Trà Oolong Rang Thơm Nồng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/tiem_tra_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -439,7 +439,7 @@ git commit -m "feat(mcp): register tikaff creator tools into affiliate-marketpla
 - Modify: `skills/afflite-master/SKILL.md`
 - Modify: `plugin.json`
 - Modify: `README.md`
-- Modify: `docs/05_DATABASE_SCHEMA_AND_API.md`
+- Modify: `docs/database-api.md`
 
 - [ ] **Step 1: Update `skills/tiktok-affiliate/SKILL.md`**
   - Document the Zero-Playwright Active Chrome Profile architecture.

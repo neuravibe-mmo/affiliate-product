@@ -5,6 +5,45 @@ All notable changes to **AffLite** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2026-08-25
+
+### Added
+- **`affiliate` Primary CLI Command & Dual Entrypoints**:
+  - Registered `affiliate = afflite.cli:main` as the primary CLI command while preserving full backward compatibility for `afflite`.
+  - Added wrapper binaries in `bin/affiliate` and `/Users/todyle/.local/bin/affiliate`.
+- **`login` Subcommand (`affiliate login`)**:
+  - Interactive & automated login session manager for TikTok Shop (`https://affiliate.tiktok.com`), FastMoss (`https://www.fastmoss.com`), and Shopee (`https://shopee.vn/buyer/login`).
+  - Profile-aware window targeting (`Ultra` default or `--chrome-profile`), auto-detecting login redirects, CAPTCHA, and polling for user login completion.
+  - Flags: `--timeout <seconds>` (default: 300) and `--no-wait`.
+- **`status` Subcommand (`affiliate status`)**:
+  - Instant overview of Chrome Profile Bridge health, AppleScript connectivity, active profile, window ID, and tab/login authentication state across platforms.
+- **Shopee Authentication & Session Bridge**:
+  - Added Shopee login URL patterns, DOM signals, and status indicators in `afflite.chrome_profile_bridge`.
+- **CLI Test Suite (`tests/test_affiliate_cli.py`)**:
+  - Added tests for `login --help`, `login --no-wait`, `status`, `doctor`, and multi-alias executable validation.
+
+### Changed
+- Updated `README.md`, `docs/getting-started.md`, `docs/faq.md`, `docs/readme.md`, `docs/agent-manual.md`, and skill documentation to standardize on `affiliate` / `afflite`.
+
+## [1.11.0] - 2026-08-25
+
+### Added
+- **23 Specialized Agent Skills Ecosystem**:
+  - Full support for Antigravity, Claude Code, and OpenAI Codex across 6 domains: Master Orchestration, TikTok Creator Intelligence, Shopee, TikTok Shop, FastMoss, and Video Automation.
+  - Added [`verified-koc-videofactory`](file:///Volumes/Agency/Products/skills/verified-koc-videofactory) for provenance-backed KOC research without fabricated claims or IDs.
+  - 100% passed Skill Security Pre-Install Gate (`skillspector-gate`) with 0 Critical/High issues.
+- **25 Native MCP Tools (`bin/affiliate-marketplace-mcp`)**:
+  - Full TikTok Creator Intelligence suite (`tikaff_*`).
+  - FastMoss Intelligence suite (benchmark, categories, hashtags, MCN, AI videos).
+  - VideoFactory automation & self-healing resilience (`marketplace_doctor`, `marketplace_repair`).
+- **6-Database SQLite WAL Architecture**:
+  - Isolated databases for `products.db`, `tiktok_creators.db`, `fastmoss_products.db`, `fastmoss_category_trends.db`, `fastmoss_mcn_agencies.db`, and `fastmoss_ai_videos.db`.
+- **Zero-Playwright Human-Like Browser Crawler**:
+  - In-Tab DOM and AppleScript UI Stream attached directly to active Google Chrome profiles without headless browser detection.
+
+### Changed
+- Comprehensive update of `README.md`, `docs/README.md`, `docs/mcp-guide.md`, and `docs/database-api.md`.
+
 ## [0.2.0] - 2026-08-22
 
 ### Changed

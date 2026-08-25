@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7609050000017875884",
+  "canonical_url": "https://www.tiktok.com/@cleantok_vietnam/video/7609050000017875884",
+  "caption_original": "Gel Tẩy Rêu Mốc Ron Cao Su Máy Giặt đỉnh chóp #cleantok_vietnam #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7609050000017875884.mp4",
+  "mp4_sha256": "02bec7545f166f194e95dde7e563a2f525897f4e5aa92bebaacb4bf7563e89f4",
+  "creator": {
+    "handle": "cleantok_vietnam",
+    "profile_url": "https://www.tiktok.com/@cleantok_vietnam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5908191,
+    "like_count": 62379,
+    "gmv_vnd": 453655082.0,
+    "orders": 3272,
+    "has_yellow_cart": true,
+    "product_name": "Gel Tẩy Rêu Mốc Ron Cao Su Máy Giặt",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

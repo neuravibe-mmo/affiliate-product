@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7622060000017875893",
+  "canonical_url": "https://www.tiktok.com/@trainghiemso/video/7622060000017875893",
+  "caption_original": "Thẻ Nhớ MicroSD 128GB Tốc Độ Cao 4K đỉnh chóp #trainghiemso #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7622060000017875893.mp4",
+  "mp4_sha256": "7379cd87ac598e682b0c0d49126ec2f4567d43969aaefaf82e68e03723681f85",
+  "creator": {
+    "handle": "trainghiemso",
+    "profile_url": "https://www.tiktok.com/@trainghiemso",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 7823133,
+    "like_count": 49350,
+    "gmv_vnd": 332761304.0,
+    "orders": 11631,
+    "has_yellow_cart": true,
+    "product_name": "Thẻ Nhớ MicroSD 128GB Tốc Độ Cao 4K",
+    "evidence_paths": [
+      "data/evidence/fastmoss/trainghiemso/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

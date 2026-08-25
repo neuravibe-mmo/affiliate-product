@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7621090000017875892",
+  "canonical_url": "https://www.tiktok.com/@gear_vn_setup/video/7621090000017875892",
+  "caption_original": "Hub Mở Rộng Kẹp Cạnh Bàn Type-C USB 3.0 đỉnh chóp #gear_vn_setup #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7621090000017875892.mp4",
+  "mp4_sha256": "58161c1be8f8fb4d820568beaa8c082147fc1851592a0e61767889a08cb0f598",
+  "creator": {
+    "handle": "gear_vn_setup",
+    "profile_url": "https://www.tiktok.com/@gear_vn_setup",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8662566,
+    "like_count": 203016,
+    "gmv_vnd": 584773512.0,
+    "orders": 13336,
+    "has_yellow_cart": true,
+    "product_name": "Hub Mở Rộng Kẹp Cạnh Bàn Type-C USB 3.0",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,61 @@
+scenario,niche,rank,score,best_rank,worst_rank,avg_rank,top5_scenarios
+Cân bằng,Đèn RGB mini & thiết bị livestream,1,78.90515194681862,1,2,1.25,4
+Cân bằng,Nước hoa mini & chăm sóc cá nhân,2,77.79831623931625,1,3,2.0,4
+Cân bằng,Tẩy rửa nhà cửa & bồn cầu,3,71.39804166666666,3,5,4.0,4
+Cân bằng,Phụ kiện công thái học & setup bàn làm việc,4,71.3885561570117,2,8,4.25,3
+Cân bằng,Serum phục hồi da & trị mụn,5,70.13885525482748,3,9,5.75,2
+Cân bằng,Son kem lì,6,70.12850586155957,4,7,5.5,2
+Cân bằng,Nước giặt/xả lưu hương,7,69.33541666666666,5,8,6.5,1
+Cân bằng,Hộp bút & phụ kiện bàn học,8,68.39166666666667,6,8,7.0,0
+Cân bằng,Đèn pin đội đầu & đồ outdoor,9,64.88370833333332,9,10,9.5,0
+Cân bằng,Củ sạc GaN & cáp sạc nhanh,10,63.070077556188664,8,13,10.0,0
+Cân bằng,Bình giữ nhiệt & quà tặng khắc tên,11,62.40502136752137,11,12,11.25,0
+Cân bằng,Set chè/tráng miệng DIY,12,61.93306249999998,10,12,11.25,0
+Cân bằng,Đặc sản ăn kèm & mắm pha sẵn,13,59.86102083333332,12,13,12.75,0
+Cân bằng,Sáp thơm & khử mùi phòng,14,57.43575,14,15,14.25,0
+Cân bằng,Áo thun nam basic,15,54.150265622032286,14,15,14.75,0
+ROI,Nước hoa mini & chăm sóc cá nhân,1,76.38671538461539,1,3,2.0,4
+ROI,Đèn RGB mini & thiết bị livestream,2,74.75578347578347,1,2,1.25,4
+ROI,Serum phục hồi da & trị mụn,3,70.41562084520417,3,9,5.75,2
+ROI,Tẩy rửa nhà cửa & bồn cầu,4,70.35877142857143,3,5,4.0,4
+ROI,Son kem lì,5,68.81518673517839,4,7,5.5,2
+ROI,Nước giặt/xả lưu hương,6,68.5466857142857,5,8,6.5,1
+ROI,Hộp bút & phụ kiện bàn học,7,62.659885714285714,6,8,7.0,0
+ROI,Phụ kiện công thái học & setup bàn làm việc,8,62.4172981888482,2,8,4.25,3
+ROI,Đèn pin đội đầu & đồ outdoor,9,61.64357142857143,9,10,9.5,0
+ROI,Set chè/tráng miệng DIY,10,60.465642857142846,10,12,11.25,0
+ROI,Bình giữ nhiệt & quà tặng khắc tên,11,59.34878205128205,11,12,11.25,0
+ROI,Đặc sản ăn kèm & mắm pha sẵn,12,57.85335714285714,12,13,12.75,0
+ROI,Củ sạc GaN & cáp sạc nhanh,13,55.862431149097816,8,13,10.0,0
+ROI,Áo thun nam basic,14,54.03070398860398,14,15,14.75,0
+ROI,Sáp thơm & khử mùi phòng,15,52.803828571428575,14,15,14.25,0
+Sản xuất AI,Đèn RGB mini & thiết bị livestream,1,81.83239078822412,1,2,1.25,4
+Sản xuất AI,Phụ kiện công thái học & setup bàn làm việc,2,78.95113005381451,2,8,4.25,3
+Sản xuất AI,Nước hoa mini & chăm sóc cá nhân,3,78.3412047863248,1,3,2.0,4
+Sản xuất AI,Tẩy rửa nhà cửa & bồn cầu,4,74.29028148148147,3,5,4.0,4
+Sản xuất AI,Nước giặt/xả lưu hương,5,70.86441481481481,5,8,6.5,1
+Sản xuất AI,Hộp bút & phụ kiện bàn học,6,70.24788148148147,6,8,7.0,0
+Sản xuất AI,Son kem lì,7,69.94218109950407,4,7,5.5,2
+Sản xuất AI,Củ sạc GaN & cáp sạc nhanh,8,69.62843383982273,8,13,10.0,0
+Sản xuất AI,Serum phục hồi da & trị mụn,9,68.41698163975941,3,9,5.75,2
+Sản xuất AI,Đèn pin đội đầu & đồ outdoor,10,67.65985185185184,9,10,9.5,0
+Sản xuất AI,Bình giữ nhiệt & quà tặng khắc tên,11,67.64292735042736,11,12,11.25,0
+Sản xuất AI,Set chè/tráng miệng DIY,12,62.95049999999998,10,12,11.25,0
+Sản xuất AI,Đặc sản ăn kèm & mắm pha sẵn,13,60.81135185185184,12,13,12.75,0
+Sản xuất AI,Sáp thơm & khử mùi phòng,14,60.62204444444444,14,15,14.25,0
+Sản xuất AI,Áo thun nam basic,15,55.83588095916429,14,15,14.75,0
+Tăng trưởng,Đèn RGB mini & thiết bị livestream,1,79.88721272554605,1,2,1.25,4
+Tăng trưởng,Nước hoa mini & chăm sóc cá nhân,2,78.67761606837607,1,3,2.0,4
+Tăng trưởng,Phụ kiện công thái học & setup bàn làm việc,3,74.77715195314973,2,8,4.25,3
+Tăng trưởng,Son kem lì,4,71.39100153951672,4,7,5.5,2
+Tăng trưởng,Tẩy rửa nhà cửa & bồn cầu,5,70.01387450980391,3,5,4.0,4
+Tăng trưởng,Serum phục hồi da & trị mụn,6,69.74606402342513,3,9,5.75,2
+Tăng trưởng,Hộp bút & phụ kiện bàn học,7,69.45625098039216,6,8,7.0,0
+Tăng trưởng,Nước giặt/xả lưu hương,8,68.7153568627451,5,8,6.5,1
+Tăng trưởng,Củ sạc GaN & cáp sạc nhanh,9,65.25144191199746,8,13,10.0,0
+Tăng trưởng,Đèn pin đội đầu & đồ outdoor,10,64.32019607843137,9,10,9.5,0
+Tăng trưởng,Set chè/tráng miệng DIY,11,61.815823529411745,10,12,11.25,0
+Tăng trưởng,Bình giữ nhiệt & quà tặng khắc tên,12,60.77536324786325,11,12,11.25,0
+Tăng trưởng,Đặc sản ăn kèm & mắm pha sẵn,13,59.970607843137245,12,13,12.75,0
+Tăng trưởng,Sáp thơm & khử mùi phòng,14,57.07896470588235,14,15,14.25,0
+Tăng trưởng,Áo thun nam basic,15,52.623611870845195,14,15,14.75,0

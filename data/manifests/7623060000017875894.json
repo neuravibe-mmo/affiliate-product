@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7623060000017875894",
+  "canonical_url": "https://www.tiktok.com/@duong_unbox/video/7623060000017875894",
+  "caption_original": "Đèn LED RGB Mini Gắn Sau Màn Hình đỉnh chóp #duong_unbox #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7623060000017875894.mp4",
+  "mp4_sha256": "04510f00958cc1d835e53c4623ab258a2576fe7ba23ce8b48ce50e295737f768",
+  "creator": {
+    "handle": "duong_unbox",
+    "profile_url": "https://www.tiktok.com/@duong_unbox",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 8017339,
+    "like_count": 46203,
+    "gmv_vnd": 348282010.0,
+    "orders": 1698,
+    "has_yellow_cart": true,
+    "product_name": "Đèn LED RGB Mini Gắn Sau Màn Hình",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

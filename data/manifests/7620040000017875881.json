@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620040000017875881",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620040000017875881",
+  "caption_original": "Tai Nghe Chụp Tai Bluetooth Bass Cực Căng đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620040000017875881.mp4",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 351276,
+    "like_count": 41580,
+    "gmv_vnd": 801269018.0,
+    "orders": 10565,
+    "has_yellow_cart": true,
+    "product_name": "Tai Nghe Chụp Tai Bluetooth Bass Cực Căng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  },
+  "mp4_sha256": "0c4113de2757d96a647a46a5d72e9c56f66ca458b404e5ac8822e92526ce6a43"
+}

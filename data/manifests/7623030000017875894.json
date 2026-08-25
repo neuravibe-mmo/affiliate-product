@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7623030000017875894",
+  "canonical_url": "https://www.tiktok.com/@duong_unbox/video/7623030000017875894",
+  "caption_original": "Cáp Sạc C to C 240W Hiển Thị Công Suất W đỉnh chóp #duong_unbox #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7623030000017875894.mp4",
+  "mp4_sha256": "57baf4448c0c5ae05530900d88683e7de4db5b52656528213c5fd3a202ba2fd7",
+  "creator": {
+    "handle": "duong_unbox",
+    "profile_url": "https://www.tiktok.com/@duong_unbox",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 3932095,
+    "like_count": 49723,
+    "gmv_vnd": 524675131.0,
+    "orders": 4657,
+    "has_yellow_cart": true,
+    "product_name": "Cáp Sạc C to C 240W Hiển Thị Công Suất W",
+    "evidence_paths": [
+      "data/evidence/fastmoss/duong_unbox/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verified-video-analysis@1",
+  "title": "Evidence-bound Video CRO Analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provenance_type",
+    "video_id",
+    "hook_archetype",
+    "cro_scenes",
+    "sfx_events",
+    "lighting_estimate",
+    "mermaid_diagram",
+    "analyst_notes"
+  ],
+  "properties": {
+    "schema_version": {"const": "verified-video-analysis@1"},
+    "provenance_type": {"const": "OBSERVED_ANALYSIS"},
+    "video_id": {"type": "string", "pattern": "^[0-9]{19}$"},
+    "hook_archetype": {"type": "string", "minLength": 1},
+    "cro_scenes": {"type": "array", "minItems": 6, "maxItems": 6},
+    "sfx_events": {"type": "array"},
+    "lighting_estimate": {
+      "type": "object",
+      "required": [
+        "estimate_label",
+        "key_light_kelvin",
+        "fill_light_kelvin",
+        "rim_rgb",
+        "confidence",
+        "evidence_keyframes"
+      ],
+      "properties": {
+        "estimate_label": {"const": "VISUAL_ESTIMATE"},
+        "key_light_kelvin": {"type": "number", "minimum": 1000, "maximum": 20000},
+        "fill_light_kelvin": {"type": "number", "minimum": 1000, "maximum": 20000},
+        "rim_rgb": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_keyframes": {"type": "array", "minItems": 1}
+      }
+    },
+    "mermaid_diagram": {"type": "string", "pattern": "^(graph|flowchart)\\s"},
+    "analyst_notes": {"type": "string", "minLength": 1}
+  }
+}

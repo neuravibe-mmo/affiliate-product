@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7611010000017875885",
+  "canonical_url": "https://www.tiktok.com/@giat_la_thom_tho/video/7611010000017875885",
+  "caption_original": "Viên Giặt Xả 3in1 Hương Nước Hoa Pháp đỉnh chóp #giat_la_thom_tho #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7611010000017875885.mp4",
+  "mp4_sha256": "3529f05dcc2da7ffeada5eff605f0af1ae8872942abd8cb7b96ac39fa015ef43",
+  "creator": {
+    "handle": "giat_la_thom_tho",
+    "profile_url": "https://www.tiktok.com/@giat_la_thom_tho",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 2144685,
+    "like_count": 20865,
+    "gmv_vnd": 707585072.0,
+    "orders": 8933,
+    "has_yellow_cart": true,
+    "product_name": "Viên Giặt Xả 3in1 Hương Nước Hoa Pháp",
+    "evidence_paths": [
+      "data/evidence/fastmoss/giat_la_thom_tho/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

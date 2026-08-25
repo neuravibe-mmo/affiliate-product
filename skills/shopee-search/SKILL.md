@@ -38,7 +38,7 @@ flowchart TD
 
 ### Bước 1: Bung từ khóa tìm kiếm thông minh
 ```bash
-python3 ~/.gemini/config/plugins/shopee-research/skills/shopee-search/scripts/search_engine.py "chuột công thái học"
+python3 scripts/search_engine.py "chuột công thái học"
 ```
 
 ### Bước 2: Tìm kiếm và trích xuất danh sách trên Shopee

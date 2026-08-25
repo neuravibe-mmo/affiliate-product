@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7620140000017875892",
+  "canonical_url": "https://www.tiktok.com/@khang_tech_tips/video/7620140000017875892",
+  "caption_original": "Cáp Sạc Nhanh Đèn LED Phát Sáng đỉnh chóp #khang_tech_tips #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7620140000017875892.mp4",
+  "mp4_sha256": "d19545f661f8c7e325317933c5715beffaa594d6badcf0d7ad16a91ea65965d7",
+  "creator": {
+    "handle": "khang_tech_tips",
+    "profile_url": "https://www.tiktok.com/@khang_tech_tips",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1282181,
+    "like_count": 155903,
+    "gmv_vnd": 433663379.0,
+    "orders": 16534,
+    "has_yellow_cart": true,
+    "product_name": "Cáp Sạc Nhanh Đèn LED Phát Sáng",
+    "evidence_paths": [
+      "data/evidence/fastmoss/khang_tech_tips/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7624040000017875895",
+  "canonical_url": "https://www.tiktok.com/@desk_setup_chill/video/7624040000017875895",
+  "caption_original": "Đèn Rọi Điểm Bàn Làm Việc Vintage đỉnh chóp #desk_setup_chill #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7624040000017875895.mp4",
+  "mp4_sha256": "c99800ed9b83b61049c48714631156059fe14ddf9d9b04c1b0e189505b425b64",
+  "creator": {
+    "handle": "desk_setup_chill",
+    "profile_url": "https://www.tiktok.com/@desk_setup_chill",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/desk_setup_chill/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 5252036,
+    "like_count": 148126,
+    "gmv_vnd": 594624895.0,
+    "orders": 11711,
+    "has_yellow_cart": true,
+    "product_name": "Đèn Rọi Điểm Bàn Làm Việc Vintage",
+    "evidence_paths": [
+      "data/evidence/fastmoss/desk_setup_chill/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

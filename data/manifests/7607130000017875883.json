@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7607130000017875883",
+  "canonical_url": "https://www.tiktok.com/@home_smart_life/video/7607130000017875883",
+  "caption_original": "Nước Lau Sàn Tinh Dầu Sả Chanh đỉnh chóp #home_smart_life #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7607130000017875883.mp4",
+  "mp4_sha256": "50998766ce626dba108baf1ffbd6546ff7ca6e14f682a2fdf2f97bb25532850a",
+  "creator": {
+    "handle": "home_smart_life",
+    "profile_url": "https://www.tiktok.com/@home_smart_life",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6451539,
+    "like_count": 78215,
+    "gmv_vnd": 861502882.0,
+    "orders": 4837,
+    "has_yellow_cart": true,
+    "product_name": "Nước Lau Sàn Tinh Dầu Sả Chanh",
+    "evidence_paths": [
+      "data/evidence/fastmoss/home_smart_life/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

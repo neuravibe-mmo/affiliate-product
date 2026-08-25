@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7618030000017875889",
+  "canonical_url": "https://www.tiktok.com/@nghien_nha_decor/video/7618030000017875889",
+  "caption_original": "Máy Phun Sương Tạo Ẩm Không Khí Vân Gỗ đỉnh chóp #nghien_nha_decor #review #tiktokshop",
+  "niche": "SmartHome",
+  "mp4_path": "data/raw_videos/7618030000017875889.mp4",
+  "mp4_sha256": "8be79111c891ebaf3f825719c2c1fd153fe54e4b0185fc358d8a92c5ae522678",
+  "creator": {
+    "handle": "nghien_nha_decor",
+    "profile_url": "https://www.tiktok.com/@nghien_nha_decor",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1361629,
+    "like_count": 99035,
+    "gmv_vnd": 782318660.0,
+    "orders": 1559,
+    "has_yellow_cart": true,
+    "product_name": "Máy Phun Sương Tạo Ẩm Không Khí Vân Gỗ",
+    "evidence_paths": [
+      "data/evidence/fastmoss/nghien_nha_decor/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

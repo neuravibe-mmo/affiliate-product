@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7619120000017875891",
+  "canonical_url": "https://www.tiktok.com/@riviulv1/video/7619120000017875891",
+  "caption_original": "Túi Chống Sốc Laptop Chống Thấm Nước đỉnh chóp #riviulv1 #review #tiktokshop",
+  "niche": "Tech",
+  "mp4_path": "data/raw_videos/7619120000017875891.mp4",
+  "mp4_sha256": "094313b71066440948a30e7ee896f45e926751b705b4f905a962641436de9c7d",
+  "creator": {
+    "handle": "riviulv1",
+    "profile_url": "https://www.tiktok.com/@riviulv1",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1564732,
+    "like_count": 101873,
+    "gmv_vnd": 227853116.0,
+    "orders": 8792,
+    "has_yellow_cart": true,
+    "product_name": "Túi Chống Sốc Laptop Chống Thấm Nước",
+    "evidence_paths": [
+      "data/evidence/fastmoss/riviulv1/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

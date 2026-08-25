@@ -1,0 +1,83 @@
+{
+  "schema_version": "verified-video-analysis@1",
+  "provenance_type": "OBSERVED_ANALYSIS",
+  "video_id": "7621045436492696839",
+  "hook_archetype": "asmr_crunch_bite",
+  "cro_scenes": [
+    {
+      "role": "hook_0.5s",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "observation": "Khung hình cận cảnh KOC cầm cuốn bánh tráng Catsky thưởng thức: 'Top 1 bánh tráng trong lòng tôi', đập hộp cả thùng bánh tráng được xưởng gửi tặng.",
+      "evidence": [
+        "keyframe:hook_0.5s",
+        "transcript:0.0-15.0"
+      ]
+    },
+    {
+      "role": "text_1.5s",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "observation": "Giơ thùng carton chứa đầy các hũ sốt và bánh tráng phơi sương, minh chứng cho việc ăn và mua lại nhiều lần.",
+      "evidence": [
+        "keyframe:text_1.5s",
+        "transcript:0.0-15.0"
+      ]
+    },
+    {
+      "role": "hook_climax_3.0s",
+      "start_sec": 3.0,
+      "end_sec": 15.0,
+      "observation": "Kéo dãn từng lá bánh tráng phơi sương siêu mềm dẻo không bị rách, chứng minh chất lượng bánh mềm không đau lợi.",
+      "evidence": [
+        "keyframe:hook_climax_3.0s",
+        "transcript:15.0-30.0"
+      ]
+    },
+    {
+      "role": "problem_25pct",
+      "start_sec": 15.0,
+      "end_sec": 35.0,
+      "observation": "So sánh sự tiện lợi: Hãng cho sẵn sốt bơ vào hũ nắp vặn tiện dụng, người dùng không cần phải dùng kéo cắt túi nilông lem luốc.",
+      "evidence": [
+        "keyframe:problem_25pct",
+        "transcript:30.0-50.0"
+      ]
+    },
+    {
+      "role": "solution_55pct",
+      "start_sec": 35.0,
+      "end_sec": 65.0,
+      "observation": "Cận cảnh da heo chiên giòn rụm nổ xốp không dính mỡ thừa, kết hợp cùng sốt muối béo và sốt trứng muối bùi bùi.",
+      "evidence": [
+        "keyframe:solution_55pct",
+        "transcript:50.0-75.0"
+      ]
+    },
+    {
+      "role": "cta",
+      "start_sec": 65.0,
+      "end_sec": 85.0,
+      "observation": "KOC cuốn bánh tráng ăn liên tục hết nửa hũ sốt một cách thoả mãn, không ghi nhận hành động trỏ góc dưới; CTA ghi not_observed.",
+      "evidence": [
+        "keyframe:cta",
+        "transcript:75.0-85.0"
+      ]
+    }
+  ],
+  "sfx_events": [],
+  "lighting_estimate": {
+    "estimate_label": "VISUAL_ESTIMATE",
+    "key_light_kelvin": 4500,
+    "fill_light_kelvin": 4200,
+    "rim_rgb": "#FFF3E0",
+    "confidence": 0.4,
+    "evidence_keyframes": [
+      "hook_0.5s",
+      "solution_55pct",
+      "cta"
+    ]
+  },
+  "mermaid_diagram": "graph LR\n  A[Ambient indoor daylight ~4500K] --> P[Snack table]\n  F[Wall reflection ~4200K] --> P\n  R[Warm food glow #FFF3E0] -.-> P",
+  "analyst_notes": "Format review đồ ăn vặt chân thật bằng cách trải nghiệm trực tiếp. Không gán SFX nhân tạo; lưu trọn vẹn transcript từ Whisper."
+}

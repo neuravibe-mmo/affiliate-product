@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7621140000017875893",
+  "canonical_url": "https://www.tiktok.com/@gear_vn_setup/video/7621140000017875893",
+  "caption_original": "Dây Cáp Bàn Phím Coiled Lò Xo Đẹp Mắt đỉnh chóp #gear_vn_setup #review #tiktokshop",
+  "niche": "Workspace",
+  "mp4_path": "data/raw_videos/7621140000017875893.mp4",
+  "mp4_sha256": "22a386fd70bf63718ea75646555ca1c08abb169462d03b103b3245079a177753",
+  "creator": {
+    "handle": "gear_vn_setup",
+    "profile_url": "https://www.tiktok.com/@gear_vn_setup",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 6182020,
+    "like_count": 111778,
+    "gmv_vnd": 150517445.0,
+    "orders": 6441,
+    "has_yellow_cart": true,
+    "product_name": "Dây Cáp Bàn Phím Coiled Lò Xo Đẹp Mắt",
+    "evidence_paths": [
+      "data/evidence/fastmoss/gear_vn_setup/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

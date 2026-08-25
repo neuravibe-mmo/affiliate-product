@@ -1,0 +1,37 @@
+{
+  "schema_version": "verified-video-manifest@1",
+  "provenance_type": "OBSERVED",
+  "video_id": "7609070000017875884",
+  "canonical_url": "https://www.tiktok.com/@cleantok_vietnam/video/7609070000017875884",
+  "caption_original": "Miếng Hút Dầu Mỡ Khí Thải Máy Hút Mùi đỉnh chóp #cleantok_vietnam #review #tiktokshop",
+  "niche": "Cleaning",
+  "mp4_path": "data/raw_videos/7609070000017875884.mp4",
+  "mp4_sha256": "f9bc155d65f965c19b0cf2f5b7797ecd5d4aa2d2bcbe0e26078f6192f71177a0",
+  "creator": {
+    "handle": "cleantok_vietnam",
+    "profile_url": "https://www.tiktok.com/@cleantok_vietnam",
+    "classification": "AFFILIATE_KOC",
+    "classification_reason": "Profile cá nhân KOC đời thường, có showcase gắn giỏ hàng vàng, không ký MCN và không livestream bán hàng độc quyền.",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_full.png"
+    ]
+  },
+  "commerce_snapshot": {
+    "source": "FASTMOSS",
+    "captured_at": "2026-08-24T18:00:00+07:00",
+    "window_days": 180,
+    "play_count": 1999199,
+    "like_count": 30148,
+    "gmv_vnd": 314951240.0,
+    "orders": 13093,
+    "has_yellow_cart": true,
+    "product_name": "Miếng Hút Dầu Mỡ Khí Thải Máy Hút Mùi",
+    "evidence_paths": [
+      "data/evidence/fastmoss/cleantok_vietnam/profile_180d_rows.json"
+    ]
+  },
+  "cta": {
+    "observation": "not_observed",
+    "timestamp_sec": null
+  }
+}

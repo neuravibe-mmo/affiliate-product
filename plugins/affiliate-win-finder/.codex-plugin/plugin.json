@@ -1,0 +1,26 @@
+{
+  "name": "affiliate-win-finder",
+  "version": "0.2.0",
+  "description": "Portable FastMoss, TikTok Shop, and Shopee affiliate intelligence for Vietnam.",
+  "author": {
+    "name": "Antigravity Agency"
+  },
+  "license": "MIT",
+  "keywords": ["affiliate", "tiktok-shop", "shopee", "fastmoss", "vietnam"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Affiliate Win Finder",
+    "shortDescription": "Tìm Top 10 sản phẩm affiliate win tại Việt Nam.",
+    "longDescription": "Quét FastMoss, TikTok Shop và Shopee; bổ sung market pulse và mẫu AI-video, chỉ đề xuất sản phẩm đủ ba nguồn và đạt ngưỡng nghiêm ngặt.",
+    "developerName": "Antigravity Agency",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": [
+      "Tìm Top 10 sản phẩm affiliate win cho ngách đèn livestream.",
+      "Research sản phẩm TikTok Shop và Shopee có hoa hồng tốt.",
+      "Kiểm tra chi tiết ứng viên affiliate win đầu tiên."
+    ],
+    "brandColor": "#0F766E"
+  }
+}
