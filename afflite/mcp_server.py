@@ -21,7 +21,7 @@ from afflite.db import get_connection
 from afflite.category_trends_db import get_trends_connection
 from afflite.category_trends_crawler import crawl_fastmoss_category_trends, query_category_trends
 from afflite.fastmoss_trends_db import query_all_category_trends
-from afflite.chrome_profile_bridge import get_bridge_status
+from afflite.chrome_profile_bridge import get_bridge_status, _get_config_path
 from afflite.tiktok_creator_crawler import (
     check_creator_session_health,
     crawl_tiktok_creator_rankings,
@@ -522,26 +522,21 @@ def handle_tool_call(name: str, args: dict) -> dict:
             try:
                 bridge = get_bridge_status()
                 # Check 1: Config file exists
-                config_path = os.path.expanduser("~/.chrome_profile_bridge.json")
+                config_path = _get_config_path()
                 config_exists = os.path.exists(config_path)
                 checks.append({
                     "check": "config_file_exists",
                     "path": config_path,
                     "ok": config_exists,
                 })
-                # Check 2: Profile name resolves
+                # Check 2: Profile window detected
+                window_detected = bridge.get("window_detected", False)
                 profile_name = bridge.get("profile_name")
                 profile_dir = bridge.get("profile_dir")
                 checks.append({
-                    "check": "profile_name_resolves",
+                    "check": "profile_window_attached",
                     "profile_name": profile_name,
                     "profile_dir": profile_dir,
-                    "ok": bool(profile_name and profile_dir),
-                })
-                # Check 3: Window detected
-                window_detected = bridge.get("window_detected", False)
-                checks.append({
-                    "check": "window_detected",
                     "window_id": bridge.get("window_id"),
                     "ok": window_detected,
                 })

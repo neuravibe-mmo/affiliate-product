@@ -217,21 +217,32 @@ def _load_config() -> Dict[str, Any]:
 def resolve_profile_directory(profile_name: str = DEFAULT_PROFILE_NAME) -> Optional[str]:
     """
     Map a human-readable Chrome profile name (e.g., "Ultra") to its directory
-    name (e.g., "Profile 3") by reading Chrome's Local State JSON.
+    name (e.g., "Profile 3") by reading Chrome's Local State JSON or config override.
 
     Returns:
         Directory name string (e.g., "Default", "Profile 1", "Profile 3"),
-        or None if the profile name is not found.
+        or None if the profile name is not found or not accessible.
     """
-    if not os.path.isfile(CHROME_LOCAL_STATE_PATH):
-        print(
-            f"⚠️  [Chrome Profile Bridge] Local State not found at {CHROME_LOCAL_STATE_PATH}. "
-            f"Cannot resolve profile '{profile_name}'.",
-            file=sys.stderr,
-        )
-        return None
+    config = _load_config()
 
+    # 1. Check if explicitly defined in config
+    if config.get("profile_directory"):
+        return config["profile_directory"]
+
+    dir_map = config.get("profile_directory_map", {})
+    if profile_name in dir_map:
+        return dir_map[profile_name]
+
+    # 2. If profile_name is already a directory name
+    p_lower = profile_name.strip().lower()
+    if p_lower in ("default", "system") or (p_lower.startswith("profile ") and p_lower[8:].isdigit()):
+        return profile_name.strip()
+
+    # 3. Read Chrome Local State if readable
     try:
+        if not os.path.isfile(CHROME_LOCAL_STATE_PATH):
+            return None
+
         with open(CHROME_LOCAL_STATE_PATH, "r", encoding="utf-8") as f:
             local_state = json.load(f)
 
@@ -240,23 +251,11 @@ def resolve_profile_directory(profile_name: str = DEFAULT_PROFILE_NAME) -> Optio
             if info.get("name", "").strip().lower() == profile_name.strip().lower():
                 return dir_name
 
-        # Not found — list available profiles for debugging
-        available = [
-            f"  - \"{info.get('name', 'N/A')}\" ({dir_name})"
-            for dir_name, info in info_cache.items()
-        ]
-        print(
-            f"⚠️  [Chrome Profile Bridge] Profile '{profile_name}' not found. "
-            f"Available profiles:\n" + "\n".join(available),
-            file=sys.stderr,
-        )
         return None
-
-    except (json.JSONDecodeError, KeyError, OSError) as e:
-        print(
-            f"⚠️  [Chrome Profile Bridge] Error reading Local State: {e}",
-            file=sys.stderr,
-        )
+    except (PermissionError, OSError):
+        # macOS sandbox/TCC prevents direct file read; AppleScript window targeting is used instead
+        return None
+    except (json.JSONDecodeError, KeyError):
         return None
 
 
@@ -780,7 +779,7 @@ def get_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
         status = "CHROME_NOT_RUNNING"
     elif window_id is None:
         status = "PROFILE_WINDOW_NOT_FOUND"
-    elif not tiktok_login_valid and not fastmoss_tab:
+    elif tiktok_tab and not tiktok_login_valid:
         status = "SESSION_EXPIRED"
 
     return {
@@ -808,13 +807,19 @@ def print_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
     print(f"   {icon} Chrome Profile Bridge Status: {s['status']}")
     print(f"{'=' * 55}")
     print(f"   Profile Name   : {s['profile_name']}")
-    print(f"   Profile Dir    : {s['profile_dir'] or 'Not Resolved'}")
+    if s['profile_dir']:
+        print(f"   Profile Dir    : {s['profile_dir']}")
+    else:
+        print(f"   Profile Attach : {'✅ Active via AppleScript' if s['window_detected'] else '❌ Not Attached'}")
     print(f"   AppleScript    : {'✅' if s['applescript_available'] else '❌'}")
     print(f"   Chrome Running : {'✅' if s['chrome_running'] else '❌'}")
     print(f"   Window ID      : {s['window_id'] or 'Not Found'}")
-    print(f"   TikTok Tab     : {'✅' if s['tiktok_tab_detected'] else '❌'}")
-    print(f"   TikTok Login   : {'✅ Active' if s['tiktok_login_valid'] else '❌ Expired / Not Logged In'}")
-    print(f"   FastMoss Tab   : {'✅' if s['fastmoss_tab_detected'] else '❌'}")
+    print(f"   TikTok Tab     : {'✅' if s['tiktok_tab_detected'] else '⚪ Standby (will open on task)'}")
+    if s['tiktok_tab_detected']:
+        print(f"   TikTok Login   : {'✅ Active' if s['tiktok_login_valid'] else '❌ Expired / Needs Login'}")
+    else:
+        print(f"   TikTok Login   : ⚪ Standby")
+    print(f"   FastMoss Tab   : {'✅ Active' if s['fastmoss_tab_detected'] else '⚪ Standby'}")
     print(f"{'=' * 55}\n")
     return s
 

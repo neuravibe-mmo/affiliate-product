@@ -219,36 +219,38 @@ def run_marketplace_doctor(db_path: str = DEFAULT_DB_PATH, vf_dir: str = VIDEOFA
 
         detail_lines = [f"Config: data/{config_file} (default_profile={default_profile})"]
 
-        # Profile resolution
-        profile_dir = resolve_profile_directory(default_profile)
+        # Full bridge status (Chrome running, window, session)
+        bs = get_bridge_status(default_profile)
+        profile_dir = bs.get("profile_dir")
+        window_detected = bs.get("window_detected")
+        window_id = bs.get("window_id")
+        chrome_running = bs.get("chrome_running")
+
         if profile_dir:
             detail_lines.append(f"Profile resolved: {default_profile} → {profile_dir}")
-        else:
-            bridge_status["status"] = "WARN"
-            detail_lines.append(f"Profile not resolved: \"{default_profile}\" not found in Chrome Local State")
-            has_warning = True
+        elif window_detected:
+            detail_lines.append(f"Profile active: \"{default_profile}\" attached via AppleScript (window_id={window_id})")
 
-        # Full bridge status (Chrome running, window, session)
-        if profile_dir:
-            bs = get_bridge_status(default_profile)
-            if bs.get("chrome_running") and bs.get("window_detected"):
-                detail_lines.append(f"Chrome running, window_id={bs.get('window_id')}")
-                if bs.get("tiktok_login_valid"):
-                    detail_lines.append("TikTok login: Active")
-                elif bs.get("tiktok_tab_detected"):
-                    bridge_status["status"] = "WARN"
-                    detail_lines.append("TikTok login: Session expired")
-                    has_warning = True
-                else:
-                    detail_lines.append("TikTok tab: Not open (optional)")
-            elif bs.get("chrome_running"):
+        if chrome_running and window_detected:
+            if bs.get("tiktok_login_valid"):
+                detail_lines.append("TikTok login: Active")
+            elif bs.get("tiktok_tab_detected"):
                 bridge_status["status"] = "WARN"
-                detail_lines.append(f"Chrome running but profile window \"{default_profile}\" not detected")
+                detail_lines.append("TikTok login: Session expired")
                 has_warning = True
             else:
-                bridge_status["status"] = "WARN"
-                detail_lines.append("Chrome not running")
-                has_warning = True
+                detail_lines.append("TikTok tab: Standby (opens on task)")
+
+            if bs.get("fastmoss_tab_detected"):
+                detail_lines.append("FastMoss: Active")
+        elif chrome_running:
+            bridge_status["status"] = "WARN"
+            detail_lines.append(f"Chrome running but profile window \"{default_profile}\" not detected")
+            has_warning = True
+        else:
+            bridge_status["status"] = "WARN"
+            detail_lines.append("Chrome not running")
+            has_warning = True
 
         bridge_status["details"] = " | ".join(detail_lines)
     except Exception as e:
