@@ -32,6 +32,13 @@ from afflite.human_browser import (
     human_micro_break,
     run_applescript,
 )
+from afflite.chrome_profile_bridge import (
+    get_profile_context,
+    get_bridge_status,
+    _is_login_redirect,
+    get_tab_url_in_profile,
+    _get_window_clause,
+)
 
 # ==============================================================================
 # Comprehensive Vietnam TikTok Affiliate Creator Seed Data Pool
@@ -1349,9 +1356,25 @@ def check_creator_session_health(db_path: Optional[str] = None) -> Dict[str, Any
     except Exception as e:
         db_status = f"ERROR: {e}"
 
-    overall_status = "HEALTHY" if (applescript_available and db_status == "CONNECTED") else "DEGRADED"
+    # 5. Profile Detection via Chrome Profile Bridge
+    try:
+        bridge_status = get_bridge_status()
+        profile_name = bridge_status.get("profile_name", "Unknown")
+        profile_window_detected = bridge_status.get("window_detected", False)
+        tiktok_login_valid = bridge_status.get("tiktok_login_valid", False)
+    except Exception:
+        profile_name = "Unknown"
+        profile_window_detected = False
+        tiktok_login_valid = False
+
     if not applescript_available:
         overall_status = "OFFLINE"
+    elif not profile_window_detected:
+        overall_status = "DEGRADED"
+    elif not tiktok_login_valid:
+        overall_status = "SESSION_EXPIRED"
+    else:
+        overall_status = "HEALTHY"
 
     return {
         "status": overall_status,
@@ -1363,16 +1386,25 @@ def check_creator_session_health(db_path: Optional[str] = None) -> Dict[str, Any
         "total_creators_indexed": creators_cnt,
         "total_rankings_indexed": rankings_cnt,
         "total_videos_indexed": videos_cnt,
+        "profile_name": profile_name,
+        "profile_window_detected": profile_window_detected,
+        "tiktok_login_valid": tiktok_login_valid,
     }
 
 
-def _execute_in_tab_script(script_js: str) -> str:
-    """Executes javascript in the active Google Chrome tab via AppleScript."""
+def _execute_in_tab_script(script_js: str, profile_name: str = None) -> str:
+    """Executes javascript in the active Google Chrome tab via AppleScript.
+    
+    Uses Chrome Profile Bridge to target the correct profile window
+    instead of blindly using front window.
+    """
+    ctx = get_profile_context(profile_name=profile_name)
+    wc = _get_window_clause(ctx.window_id)
     escaped_js = script_js.replace('\\', '\\\\').replace('"', '\\"')
     as_code = f'''
     tell application "Google Chrome"
         set jsCode to "{escaped_js}"
-        tell active tab of front window
+        tell active tab of {wc}
             return execute javascript jsCode
         end tell
     end tell

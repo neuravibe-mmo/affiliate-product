@@ -13,6 +13,7 @@ import functools
 from datetime import datetime, timezone
 from pathlib import Path
 from .db import get_default_db_path
+from .chrome_profile_bridge import get_bridge_status, resolve_profile_directory, _load_config as _load_bridge_config
 
 DEFAULT_DB_PATH = get_default_db_path()
 VIDEOFACTORY_DIR = os.environ.get("VIDEOFACTORY_DIR", "/Volumes/Agency/VideoFactory")
@@ -88,13 +89,13 @@ def run_marketplace_doctor(db_path: str = DEFAULT_DB_PATH, vf_dir: str = VIDEOFA
     has_error = False
     has_warning = False
 
-    # Check 1: Database Health
-    db_status = {"name": "Database Integrity & WAL", "status": "PASS", "details": "", "latency_ms": 0}
+    # Check 1: Native E-Commerce Database Health (products.db)
+    db_status = {"name": "Native Database Integrity & WAL (products.db)", "status": "PASS", "details": "", "latency_ms": 0}
     t0 = time.time()
     try:
         if not os.path.exists(db_path):
             db_status["status"] = "WARN"
-            db_status["details"] = f"Database file not found at {db_path}. Will be initialized on first run."
+            db_status["details"] = f"Native database file not found at {db_path}. Will be initialized on first run."
             has_warning = True
         else:
             conn = get_safe_connection(db_path)
@@ -106,13 +107,37 @@ def run_marketplace_doctor(db_path: str = DEFAULT_DB_PATH, vf_dir: str = VIDEOFA
             cursor.execute("SELECT COUNT(*) FROM product_reviews;")
             r_count = cursor.fetchone()[0]
             conn.close()
-            db_status["details"] = f"Healthy ({len(tables)} tables, {p_count} products, {r_count} seed reviews). WAL active."
+            db_status["details"] = f"Healthy & Clean ({len(tables)} tables, {p_count} native products, {r_count} seed reviews). WAL active."
     except Exception as e:
         db_status["status"] = "FAIL"
-        db_status["details"] = f"Database error: {e}"
+        db_status["details"] = f"Native database error: {e}"
         has_error = True
     db_status["latency_ms"] = round((time.time() - t0) * 1000, 1)
     checks.append(db_status)
+
+    # Check 1b: FastMoss Dedicated Intelligence Databases Health
+    fm_status = {"name": "FastMoss Intelligence Databases (fastmoss_*.db)", "status": "PASS", "details": "", "latency_ms": 0}
+    t0 = time.time()
+    try:
+        fm_db_path = os.path.join(os.path.dirname(db_path), "fastmoss_products.db")
+        if os.path.exists(fm_db_path):
+            conn = get_safe_connection(fm_db_path)
+            cursor = conn.cursor()
+            cursor.execute("SELECT COUNT(*) FROM fastmoss_products;")
+            fm_p_cnt = cursor.fetchone()[0]
+            cursor.execute("SELECT COUNT(*) FROM fastmoss_hotlist_snapshots;")
+            fm_h_cnt = cursor.fetchone()[0]
+            conn.close()
+            fm_status["details"] = f"Ready ({fm_p_cnt} FastMoss products, {fm_h_cnt} hotlist snapshots). WAL active."
+        else:
+            fm_status["status"] = "INFO"
+            fm_status["details"] = "FastMoss dedicated database not initialized or absent (Optional module)."
+    except Exception as e:
+        fm_status["status"] = "WARN"
+        fm_status["details"] = f"FastMoss database warning: {e}"
+        has_warning = True
+    fm_status["latency_ms"] = round((time.time() - t0) * 1000, 1)
+    checks.append(fm_status)
 
     # Check 2: VideoFactory Engine & Projects
     vf_status = {"name": "VideoFactory Engine (AIEV)", "status": "PASS", "details": "", "latency_ms": 0}
@@ -184,6 +209,55 @@ def run_marketplace_doctor(db_path: str = DEFAULT_DB_PATH, vf_dir: str = VIDEOFA
     mcp_status["latency_ms"] = round((time.time() - t0) * 1000, 1)
     checks.append(mcp_status)
 
+    # Check 5: Chrome Profile Bridge Diagnostics
+    bridge_status = {"name": "Chrome Profile Bridge", "status": "PASS", "details": "", "latency_ms": 0}
+    t0 = time.time()
+    try:
+        bridge_cfg = _load_bridge_config()
+        default_profile = bridge_cfg.get("default_profile", "Ultra")
+        config_file = "chrome_profile_config.json"
+
+        detail_lines = [f"Config: data/{config_file} (default_profile={default_profile})"]
+
+        # Profile resolution
+        profile_dir = resolve_profile_directory(default_profile)
+        if profile_dir:
+            detail_lines.append(f"Profile resolved: {default_profile} → {profile_dir}")
+        else:
+            bridge_status["status"] = "WARN"
+            detail_lines.append(f"Profile not resolved: \"{default_profile}\" not found in Chrome Local State")
+            has_warning = True
+
+        # Full bridge status (Chrome running, window, session)
+        if profile_dir:
+            bs = get_bridge_status(default_profile)
+            if bs.get("chrome_running") and bs.get("window_detected"):
+                detail_lines.append(f"Chrome running, window_id={bs.get('window_id')}")
+                if bs.get("tiktok_login_valid"):
+                    detail_lines.append("TikTok login: Active")
+                elif bs.get("tiktok_tab_detected"):
+                    bridge_status["status"] = "WARN"
+                    detail_lines.append("TikTok login: Session expired")
+                    has_warning = True
+                else:
+                    detail_lines.append("TikTok tab: Not open (optional)")
+            elif bs.get("chrome_running"):
+                bridge_status["status"] = "WARN"
+                detail_lines.append(f"Chrome running but profile window \"{default_profile}\" not detected")
+                has_warning = True
+            else:
+                bridge_status["status"] = "WARN"
+                detail_lines.append("Chrome not running")
+                has_warning = True
+
+        bridge_status["details"] = " | ".join(detail_lines)
+    except Exception as e:
+        bridge_status["status"] = "WARN"
+        bridge_status["details"] = f"Chrome Profile Bridge probe warning: {e}"
+        has_warning = True
+    bridge_status["latency_ms"] = round((time.time() - t0) * 1000, 1)
+    checks.append(bridge_status)
+
     # Overall Status Evaluation
     if has_error:
         overall = "ERROR"
@@ -210,8 +284,10 @@ def run_marketplace_repair(db_path: str = DEFAULT_DB_PATH, vf_dir: str = VIDEOFA
     # 1. Repair / Initialize Database Tables
     try:
         from .db import init_db
+        from .fastmoss_products_db import init_fastmoss_products_db
         init_db(db_path)
-        actions_taken.append("Verified and initialized all SQLite database tables.")
+        init_fastmoss_products_db()
+        actions_taken.append("Verified and initialized all Native & FastMoss SQLite database tables.")
     except Exception as e:
         actions_taken.append(f"DB Init Warning: {e}")
 

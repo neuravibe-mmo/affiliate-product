@@ -1,0 +1,41 @@
+{
+  "default_profile": "Ultra",
+  "session_guard_enabled": true,
+  "login_check_patterns": {
+    "tiktok": {
+      "login_url_patterns": [
+        "login.tiktok.com",
+        "passport.tiktok.com",
+        "/login",
+        "captcha"
+      ],
+      "valid_url_patterns": [
+        "affiliate.tiktok.com",
+        "shop.tiktok.com",
+        "www.tiktok.com"
+      ],
+      "login_page_dom_signals": [
+        "Đăng nhập",
+        "Log in",
+        "Sign in",
+        "captcha-container"
+      ]
+    },
+    "fastmoss": {
+      "login_url_patterns": [
+        "fastmoss.com/login",
+        "fastmoss.com/signin"
+      ],
+      "valid_url_patterns": [
+        "fastmoss.com"
+      ],
+      "login_page_dom_signals": [
+        "登录",
+        "Sign In",
+        "login-form"
+      ]
+    }
+  },
+  "relogin_poll_interval_sec": 5,
+  "relogin_max_wait_sec": 300
+}

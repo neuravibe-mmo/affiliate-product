@@ -18,6 +18,7 @@ from afflite.video_prompts import generate_video_prompt_package
 from afflite.video_factory_bridge import create_videofactory_project, list_videofactory_projects
 from afflite.resilience import run_marketplace_doctor, run_marketplace_repair, MarketplaceError
 from afflite.db import get_connection
+from afflite.chrome_profile_bridge import print_bridge_status
 # category trends imports handled dynamically
 
 
@@ -26,6 +27,8 @@ def main():
         prog="afflite",
         description="AffLite Master Connector — Multi-Platform Affiliate Intelligence, FastMoss Benchmark & AI Video CLI"
     )
+    parser.add_argument("--chrome-profile", type=str, default=None,
+                        help="Chrome profile name for multi-profile window targeting (e.g. 'Profile 1')")
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
     
     # 0. setup (Auto environment provisioner for any machine)
@@ -245,6 +248,7 @@ def main():
     subparsers.add_parser("report", help="Display multi-platform summary report")
 
     args = parser.parse_args()
+    profile_name = getattr(args, "chrome_profile", None)
     
     try:
         if args.command in ["setup", "setup-crawler"]:
@@ -414,6 +418,8 @@ def main():
             for r in doc["recommendations"]:
                 print(f"  • {r}")
             print("="*75)
+            # Chrome Profile Bridge diagnostics
+            print_bridge_status(profile_name)
 
         elif args.command == "repair":
             print("="*75)
@@ -833,6 +839,8 @@ def main():
             if health["database_status"] == "CONNECTED":
                 print("  • Database is primed and ready with comprehensive seed pool.")
             print("="*85 + "\n")
+            # Chrome Profile Bridge diagnostics
+            print_bridge_status(profile_name)
 
         elif args.command == "creator-storyboard":
             from afflite.video_prompts import generate_creator_hook_video_storyboard

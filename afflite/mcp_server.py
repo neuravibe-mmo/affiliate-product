@@ -21,6 +21,7 @@ from afflite.db import get_connection
 from afflite.category_trends_db import get_trends_connection
 from afflite.category_trends_crawler import crawl_fastmoss_category_trends, query_category_trends
 from afflite.fastmoss_trends_db import query_all_category_trends
+from afflite.chrome_profile_bridge import get_bridge_status
 from afflite.tiktok_creator_crawler import (
     check_creator_session_health,
     crawl_tiktok_creator_rankings,
@@ -500,10 +501,67 @@ def handle_tool_call(name: str, args: dict) -> dict:
             return run_fastmoss_category_crawler(region=region, pages=pages, start_page=start_page)
 
         elif name == "tikaff_status":
-            return check_creator_session_health()
+            result = check_creator_session_health()
+            try:
+                bridge = get_bridge_status()
+                result["chrome_profile"] = {
+                    "profile_name": bridge["profile_name"],
+                    "profile_dir": bridge["profile_dir"],
+                    "window_detected": bridge["window_detected"],
+                    "window_id": bridge["window_id"],
+                    "tiktok_login_valid": bridge["tiktok_login_valid"],
+                    "status": bridge["status"],
+                }
+            except Exception as e:
+                result["chrome_profile"] = {"error": str(e)}
+            return result
 
         elif name == "tikaff_doctor":
-            return check_creator_session_health()
+            result = check_creator_session_health()
+            checks = []
+            try:
+                bridge = get_bridge_status()
+                # Check 1: Config file exists
+                config_path = os.path.expanduser("~/.chrome_profile_bridge.json")
+                config_exists = os.path.exists(config_path)
+                checks.append({
+                    "check": "config_file_exists",
+                    "path": config_path,
+                    "ok": config_exists,
+                })
+                # Check 2: Profile name resolves
+                profile_name = bridge.get("profile_name")
+                profile_dir = bridge.get("profile_dir")
+                checks.append({
+                    "check": "profile_name_resolves",
+                    "profile_name": profile_name,
+                    "profile_dir": profile_dir,
+                    "ok": bool(profile_name and profile_dir),
+                })
+                # Check 3: Window detected
+                window_detected = bridge.get("window_detected", False)
+                checks.append({
+                    "check": "window_detected",
+                    "window_id": bridge.get("window_id"),
+                    "ok": window_detected,
+                })
+                # Check 4: TikTok login valid
+                login_valid = bridge.get("tiktok_login_valid", False)
+                checks.append({
+                    "check": "tiktok_login_valid",
+                    "ok": login_valid,
+                })
+                all_ok = all(c["ok"] for c in checks)
+                result["chrome_profile_health"] = {
+                    "status": "healthy" if all_ok else "degraded",
+                    "checks": checks,
+                }
+            except Exception as e:
+                result["chrome_profile_health"] = {
+                    "status": "error",
+                    "error": str(e),
+                }
+            return result
 
         elif name == "tikaff_rankings_list":
             r_type = args.get("ranking_type") or args.get("rank_type", "best-selling")
