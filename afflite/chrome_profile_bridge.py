@@ -61,6 +61,15 @@ DEFAULT_LOGIN_PATTERNS: Dict[str, Dict[str, Any]] = {
         "valid_url_patterns": ["fastmoss.com"],
         "login_page_dom_signals": ["登录", "Sign In", "login-form"],
     },
+    "shopee": {
+        "login_url_patterns": [
+            "shopee.vn/buyer/login",
+            "shopee.vn/login",
+            "banhang.shopee.vn/account/signin",
+        ],
+        "valid_url_patterns": ["shopee.vn"],
+        "login_page_dom_signals": ["Đăng nhập", "Log In"],
+    },
 }
 
 DEFAULT_RELOGIN_POLL_INTERVAL = 5   # seconds
@@ -70,6 +79,7 @@ DEFAULT_RELOGIN_MAX_WAIT = 300      # 5 minutes
 PLATFORM_LOGIN_URLS: Dict[str, str] = {
     "tiktok": "https://affiliate.tiktok.com",
     "fastmoss": "https://www.fastmoss.com",
+    "shopee": "https://shopee.vn/buyer/login",
 }
 
 
@@ -491,7 +501,15 @@ def execute_js_in_profile(
         return jsResult
     end tell
     '''
-    return _run_applescript(script, timeout=30)
+    res = _run_applescript(script, timeout=30)
+    if "Executing JavaScript through AppleScript is turned off" in res or "Allow JavaScript from Apple Events" in res:
+        print(
+            "\n⚠️  [Chrome Permission] Cần bật quyền chạy JavaScript qua AppleScript:\n"
+            "   👉 Trên thanh Menu của Chrome, chọn: View (Xem) > Developer (Nhà phát triển) > Allow JavaScript from Apple Events (Cho phép JavaScript từ Apple Events)\n",
+            file=sys.stderr,
+        )
+        return ""
+    return res
 
 
 def get_tab_url_in_profile(profile_name: Optional[str] = None) -> str:
@@ -738,6 +756,9 @@ def get_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
     tiktok_tab = False
     tiktok_login_valid = False
     fastmoss_tab = False
+    fastmoss_login_valid = False
+    shopee_tab = False
+    shopee_login_valid = False
 
     if window_id:
         wc = _get_window_clause(window_id)
@@ -764,13 +785,31 @@ def get_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
             set targetW to {wc}
             repeat with t in tabs of targetW
                 if (URL of t) contains "fastmoss.com" then
-                    return "FOUND"
+                    return URL of t
                 end if
             end repeat
             return "NOT_FOUND"
         end tell
         ''')
-        fastmoss_tab = "FOUND" in fastmoss_check
+        if fastmoss_check and fastmoss_check != "NOT_FOUND":
+            fastmoss_tab = True
+            fastmoss_login_valid = not _is_login_redirect(fastmoss_check, "fastmoss")
+
+        # Check for Shopee tab
+        shopee_check = _run_applescript(f'''
+        tell application "Google Chrome"
+            set targetW to {wc}
+            repeat with t in tabs of targetW
+                if (URL of t) contains "shopee.vn" then
+                    return URL of t
+                end if
+            end repeat
+            return "NOT_FOUND"
+        end tell
+        ''')
+        if shopee_check and shopee_check != "NOT_FOUND":
+            shopee_tab = True
+            shopee_login_valid = not _is_login_redirect(shopee_check, "shopee")
 
     status = "HEALTHY"
     if not applescript_ok:
@@ -793,6 +832,9 @@ def get_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
         "tiktok_tab_detected": tiktok_tab,
         "tiktok_login_valid": tiktok_login_valid,
         "fastmoss_tab_detected": fastmoss_tab,
+        "fastmoss_login_valid": fastmoss_login_valid,
+        "shopee_tab_detected": shopee_tab,
+        "shopee_login_valid": shopee_login_valid,
     }
 
 
@@ -820,8 +862,108 @@ def print_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
     else:
         print(f"   TikTok Login   : ⚪ Standby")
     print(f"   FastMoss Tab   : {'✅ Active' if s['fastmoss_tab_detected'] else '⚪ Standby'}")
+    if s['fastmoss_tab_detected']:
+        print(f"   FastMoss Login : {'✅ Active' if s['fastmoss_login_valid'] else '❌ Expired / Needs Login'}")
+    else:
+        print(f"   FastMoss Login : ⚪ Standby")
+    print(f"   Shopee Tab     : {'✅ Active' if s['shopee_tab_detected'] else '⚪ Standby'}")
+    if s['shopee_tab_detected']:
+        print(f"   Shopee Login   : {'✅ Active' if s['shopee_login_valid'] else '❌ Expired / Needs Login'}")
+    else:
+        print(f"   Shopee Login   : ⚪ Standby")
     print(f"{'=' * 55}\n")
     return s
+
+
+def run_login_flow(
+    platform: str = "all",
+    profile_name: Optional[str] = None,
+    timeout: int = 300,
+    no_wait: bool = False,
+) -> Dict[str, Any]:
+    """
+    Interactive or automated login session orchestrator for e-commerce platforms.
+    Opens target login pages in designated Chrome profile window, checks
+    authentication state, and polls until user completes login.
+    """
+    config = _load_config()
+    target_name = profile_name or config.get("default_profile", DEFAULT_PROFILE_NAME)
+    platforms = ["tiktok", "fastmoss", "shopee"] if platform in ("all", None) else [platform]
+
+    print("\n" + "=" * 65)
+    print("🔑 AFFILIATE CONNECTOR — BROWSER SESSION & LOGIN MANAGER")
+    print("=" * 65)
+    print(f"   Target Profile : {target_name}")
+    print(f"   Platforms      : {', '.join(p.upper() for p in platforms)}")
+    print("=" * 65 + "\n")
+
+    if not is_chrome_running():
+        print("⚠️ Google Chrome hiện chưa chạy. Đang mở Google Chrome...")
+        subprocess.run(["open", "-a", "Google Chrome"])
+        time.sleep(2)
+
+    results = {}
+    for plat in platforms:
+        login_url = PLATFORM_LOGIN_URLS.get(plat, "https://www.google.com")
+        domain_sub = "tiktok.com" if plat == "tiktok" else ("fastmoss.com" if plat == "fastmoss" else "shopee.vn")
+
+        print(f"👉 Kiểm tra phiên đăng nhập [{plat.upper()}]...")
+        try:
+            switch_to_tab(domain_sub, nav_url=login_url, profile_name=target_name)
+            time.sleep(1)
+            curr_url = get_tab_url_in_profile(target_name)
+            is_redirect = _is_login_redirect(curr_url, plat) if curr_url else True
+
+            if curr_url and not is_redirect and domain_sub in curr_url:
+                print(f"   ✅ {plat.upper()}: Phiên đã đăng nhập hợp lệ! (URL: {curr_url[:60]})")
+                results[plat] = "LOGGED_IN"
+                print()
+                continue
+
+            print(f"   ⚠️ {plat.upper()}: Chưa đăng nhập hoặc phiên đã hết hạn.")
+            print(f"   👉 URL đăng nhập: {login_url}")
+            print(f"   👉 Vui lòng hoàn tất đăng nhập / giải CAPTCHA trong cửa sổ Chrome profile '{target_name}'.")
+
+            if no_wait:
+                print(f"   ℹ️ Đã mở tab đăng nhập (--no-wait bật).")
+                results[plat] = "WAIT_SKIPPED"
+                print()
+                continue
+
+            print(f"   ⏳ Đang chờ bạn hoàn tất đăng nhập (tối đa {timeout}s)... (Nhấn Ctrl+C để bỏ qua)")
+            waited = 0
+            poll_interval = 3
+            logged_in = False
+            while waited < timeout:
+                time.sleep(poll_interval)
+                waited += poll_interval
+                chk_url = get_tab_url_in_profile(target_name)
+                if chk_url and domain_sub in chk_url and not _is_login_redirect(chk_url, plat):
+                    logged_in = True
+                    print(f"\n   🎉 {plat.upper()}: Đăng nhập thành công! Phiên hoạt động bình thường.")
+                    results[plat] = "SUCCESS"
+                    break
+                if waited % 15 == 0:
+                    remaining = timeout - waited
+                    print(f"   ⏳ Vẫn đang chờ đăng nhập {plat.upper()}... (còn {remaining}s)")
+
+            if not logged_in:
+                print(f"   ⚠️ {plat.upper()}: Hết thời gian chờ ({timeout}s). Chạy lại 'affiliate login {plat}' sau.")
+                results[plat] = "TIMEOUT"
+
+        except KeyboardInterrupt:
+            print(f"\n   ⚠️ Đã dừng chờ đăng nhập cho [{plat.upper()}].")
+            results[plat] = "INTERRUPTED"
+            break
+        except Exception as e:
+            print(f"   ❌ Lỗi kết nối profile Chrome: {e}")
+            results[plat] = f"ERROR: {e}"
+        print()
+
+    print("=" * 65)
+    print("✨ Hoàn tất kiểm tra phiên đăng nhập! Chạy 'affiliate status' để xem tổng quan.")
+    print("=" * 65 + "\n")
+    return results
 
 
 # ==============================================================================
@@ -830,3 +972,4 @@ def print_bridge_status(profile_name: Optional[str] = None) -> Dict[str, Any]:
 
 if __name__ == "__main__":
     print_bridge_status()
+
