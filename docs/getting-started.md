@@ -17,8 +17,8 @@
 
 ### Bước 1: Clone Repository
 ```bash
-git clone https://github.com/tody-agent/affiliate-marketplace-connector.git
-cd affiliate-marketplace-connector
+git clone https://github.com/tody-agent/affiliate-product.git
+cd affiliate-product
 ```
 
 ### Bước 2: Cài Đặt Dưới Dạng Gói CLI (Editable Mode)

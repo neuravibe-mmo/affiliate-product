@@ -2,7 +2,7 @@
 
 > **Bộ công cụ AI tất-cả-trong-một** giúp bạn: **Săn sản phẩm Win** (Shopee, TikTok Shop, FastMoss) ➔ **Tình báo KOC & bóc tách Hook triệu view** ➔ **Tự động tạo kịch bản 6 cảnh CRO & đóng gói Video AI** trên VideoFactory.
 
-[![GitHub Repo](https://img.shields.io/badge/GitHub-affiliate--marketplace--connector-blue?logo=github)](https://github.com/tody-agent/affiliate-marketplace-connector)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-affiliate--product-blue?logo=github)](https://github.com/tody-agent/affiliate-product)
 [![Ecosystem: Research](https://img.shields.io/badge/Ecosystem-OmniResearch-purple?logo=github)](https://github.com/tody-agent/omniresearch)
 [![Ecosystem: VideoFactory](https://img.shields.io/badge/Ecosystem-VideoFactory-green?logo=github)](https://github.com/tody-agent/videofactory)
 [![Protocol](https://img.shields.io/badge/Protocol-MCP%20Stdio-green.svg)](docs/mcp-guide.md)
@@ -17,8 +17,8 @@ Dự án này là trụ cột **Tình Báo Sàn TMĐT (Marketplace Intelligence)
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ 🛍️ Products (affiliate-marketplace-connector) [BẠN ĐANG Ở ĐÂY]              │
-│    GitHub: https://github.com/tody-agent/affiliate-marketplace-connector   │
+│ 🛍️ Products (affiliate-product) [BẠN ĐANG Ở ĐÂY]                            │
+│    GitHub: https://github.com/tody-agent/affiliate-product                  │
 │    Vai trò: Săn sản phẩm Win, Thẩm định Shop, FastMoss Hotlist, KOC Rankings│
 └──────────────────────┬──────────────────────────────┬───────────────────────┘
                        │                              │
@@ -37,7 +37,7 @@ Dự án này là trụ cột **Tình Báo Sàn TMĐT (Marketplace Intelligence)
 
 | Dự Án | Thư Mục Local | GitHub Repository | Vai Trò & Giao Tiếp Dữ Liệu |
 | :--- | :--- | :--- | :--- |
-| **🛍️ Products** *(Hiện tại)* | [`/Volumes/Agency/Products`](file:///Volumes/Agency/Products) | [![GitHub](https://img.shields.io/badge/GitHub-affiliate--marketplace--connector-blue?logo=github)](https://github.com/tody-agent/affiliate-marketplace-connector) | **Tình Báo Sàn TMĐT & Săn SP Win**: Săn sản phẩm Win, phân tích sàn Shopee/TikTok Shop, FastMoss Hotlist & 28d GMV, Seller Audit, SKU Variants, và KOC Leaderboards. |
+| **🛍️ Products** *(Hiện tại)* | [`/Volumes/Agency/Products`](file:///Volumes/Agency/Products) | [![GitHub](https://img.shields.io/badge/GitHub-affiliate--product-blue?logo=github)](https://github.com/tody-agent/affiliate-product) | **Tình Báo Sàn TMĐT & Săn SP Win**: Săn sản phẩm Win, phân tích sàn Shopee/TikTok Shop, FastMoss Hotlist & 28d GMV, Seller Audit, SKU Variants, và KOC Leaderboards. |
 | **🔬 Research** | [`/Volumes/Agency/Research`](file:///Volumes/Agency/Research) | [![GitHub](https://img.shields.io/badge/GitHub-omniresearch-purple?logo=github)](https://github.com/tody-agent/omniresearch) | **Tình Báo Video & Đảo Ngược Kịch Bản**: Ingest 25+ nguồn, MLX Whisper STT trên Apple Silicon, bóc tách 12 Hook Archetypes, tạo `edl.json` & Obsidian Vault. |
 | **🎬 VideoFactory** | [`/Volumes/Agency/VideoFactory`](file:///Volumes/Agency/VideoFactory) | [![GitHub](https://img.shields.io/badge/GitHub-videofactory-green?logo=github)](https://github.com/tody-agent/videofactory) | **Xưởng Sản Xuất Video AI Tự Động**: OmniVoice TTS (giọng Adam tiếng Việt), HyperFrames HTML5 Animatics, Remotion Assembler, Google Flow Veo 3.1. |
 

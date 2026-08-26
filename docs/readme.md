@@ -3,7 +3,7 @@
 Chào mừng bạn đến với trung tâm tài liệu toàn diện của **Affiliate Marketplace Plugin & Connector** (`affiliate-marketplace`).
 
 ### 🌐 Vị Trí Trong Hệ Sinh Thái 3 Dự Án
-- **🛍️ Products** *(Thư mục này)*: [`/Volumes/Agency/Products`](file:///Volumes/Agency/Products) — GitHub: [`tody-agent/affiliate-marketplace-connector`](https://github.com/tody-agent/affiliate-marketplace-connector)
+- **🛍️ Products** *(Thư mục này)*: [`/Volumes/Agency/Products`](file:///Volumes/Agency/Products) — GitHub: [`tody-agent/affiliate-product`](https://github.com/tody-agent/affiliate-product)
 - **🔬 Research**: [`/Volumes/Agency/Research`](file:///Volumes/Agency/Research) — GitHub: [`tody-agent/omniresearch`](https://github.com/tody-agent/omniresearch)
 - **🎬 VideoFactory**: [`/Volumes/Agency/VideoFactory`](file:///Volumes/Agency/VideoFactory) — GitHub: [`tody-agent/videofactory`](https://github.com/tody-agent/videofactory)
 

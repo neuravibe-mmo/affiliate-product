@@ -10,7 +10,7 @@ setup(
     description="Affiliate Marketplace Connector & Master Orchestrator — E-Commerce Intelligence MCP Server for Shopee & TikTok Shop",
     author="tody-agent",
     author_email="tracuuphat@gmail.com",
-    url="https://github.com/tody-agent/affiliate-marketplace-connector",
+    url="https://github.com/tody-agent/affiliate-product",
     packages=find_packages(include=["afflite*", "shopee_research*", "tiktok_research*", "scripts*"]),
     entry_points={
         "console_scripts": [

@@ -45,9 +45,9 @@ verified = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/tody-agent/affiliate-marketplace-connector"
-Repository = "https://github.com/tody-agent/affiliate-marketplace-connector.git"
-Issues = "https://github.com/tody-agent/affiliate-marketplace-connector/issues"
+Homepage = "https://github.com/tody-agent/affiliate-product"
+Repository = "https://github.com/tody-agent/affiliate-product.git"
+Issues = "https://github.com/tody-agent/affiliate-product/issues"
 
 [project.scripts]
 affiliate = "afflite.cli:main"

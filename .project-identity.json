@@ -5,8 +5,8 @@
   "github": {
     "account": "tody-agent",
     "org": "tody-agent",
-    "repo": "affiliate-marketplace-connector",
-    "remoteUrl": "https://github.com/tody-agent/affiliate-marketplace-connector.git",
+    "repo": "affiliate-product",
+    "remoteUrl": "https://github.com/tody-agent/affiliate-product.git",
     "userEmail": "tracuuphat@gmail.com"
   },
   "database": {
