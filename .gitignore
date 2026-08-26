@@ -92,3 +92,8 @@ videofactory_projects/*/renders/
 .superpowers/
 .cm/
 
+data/.intel-*
+data/backups/
+data/journals/
+data/quarantine/
+skills/image-realism/
