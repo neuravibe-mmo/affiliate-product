@@ -2,14 +2,49 @@
 
 > **Bộ công cụ AI tất-cả-trong-một** giúp bạn: **Săn sản phẩm Win** (Shopee, TikTok Shop, FastMoss) ➔ **Tình báo KOC & bóc tách Hook triệu view** ➔ **Tự động tạo kịch bản 6 cảnh CRO & đóng gói Video AI** trên VideoFactory.
 
-[![Version](https://img.shields.io/badge/Version-1.12.0-blue.svg)](CHANGELOG.md)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-affiliate--marketplace--connector-blue?logo=github)](https://github.com/tody-agent/affiliate-marketplace-connector)
+[![Ecosystem: Research](https://img.shields.io/badge/Ecosystem-OmniResearch-purple?logo=github)](https://github.com/tody-agent/omniresearch)
+[![Ecosystem: VideoFactory](https://img.shields.io/badge/Ecosystem-VideoFactory-green?logo=github)](https://github.com/tody-agent/videofactory)
 [![Protocol](https://img.shields.io/badge/Protocol-MCP%20Stdio-green.svg)](docs/mcp-guide.md)
 [![Skills](https://img.shields.io/badge/AI%20Skills-23%20Skills-purple.svg)](skills/)
 [![Database](https://img.shields.io/badge/Database-6%20SQLite%20WAL-orange.svg)](docs/database-api.md)
 
 ---
 
+## 🏢 Vị Trí Trong Hệ Sinh Thái Agency
+
+Dự án này là trụ cột **Tình Báo Sàn TMĐT (Marketplace Intelligence)** trong mạng lưới 3 dự án Agency:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🛍️ Products (affiliate-marketplace-connector) [BẠN ĐANG Ở ĐÂY]              │
+│    GitHub: https://github.com/tody-agent/affiliate-marketplace-connector   │
+│    Vai trò: Săn sản phẩm Win, Thẩm định Shop, FastMoss Hotlist, KOC Rankings│
+└──────────────────────┬──────────────────────────────┬───────────────────────┘
+                       │                              │
+        [Commerce Data & Reviews]            [Verified Media Sync]
+                       │                              │
+                       ▼                              ▼
+┌──────────────────────────────────────────┐   ┌──────────────────────────────┐
+│ 🎬 VideoFactory (videofactory)           │◀──│ 🔬 Research (omniresearch)   │
+│    https://github.com/tody-agent/        │   │    https://github.com/       │
+│    videofactory                          │   │    tody-agent/omniresearch   │
+│    Vai trò: AI Video Studio & Rendering  │   │    Vai trò: STT & Video Intel│
+└──────────────────────────────────────────┘   └──────────────────────────────┘
+```
+
+### 🌐 Mạng Lưới 3 Kho Mã Nguồn & Thư Mục Liên Kết
+
+| Dự Án | Thư Mục Local | GitHub Repository | Vai Trò & Giao Tiếp Dữ Liệu |
+| :--- | :--- | :--- | :--- |
+| **🛍️ Products** *(Hiện tại)* | [`/Volumes/Agency/Products`](file:///Volumes/Agency/Products) | [![GitHub](https://img.shields.io/badge/GitHub-affiliate--marketplace--connector-blue?logo=github)](https://github.com/tody-agent/affiliate-marketplace-connector) | **Tình Báo Sàn TMĐT & Săn SP Win**: Săn sản phẩm Win, phân tích sàn Shopee/TikTok Shop, FastMoss Hotlist & 28d GMV, Seller Audit, SKU Variants, và KOC Leaderboards. |
+| **🔬 Research** | [`/Volumes/Agency/Research`](file:///Volumes/Agency/Research) | [![GitHub](https://img.shields.io/badge/GitHub-omniresearch-purple?logo=github)](https://github.com/tody-agent/omniresearch) | **Tình Báo Video & Đảo Ngược Kịch Bản**: Ingest 25+ nguồn, MLX Whisper STT trên Apple Silicon, bóc tách 12 Hook Archetypes, tạo `edl.json` & Obsidian Vault. |
+| **🎬 VideoFactory** | [`/Volumes/Agency/VideoFactory`](file:///Volumes/Agency/VideoFactory) | [![GitHub](https://img.shields.io/badge/GitHub-videofactory-green?logo=github)](https://github.com/tody-agent/videofactory) | **Xưởng Sản Xuất Video AI Tự Động**: OmniVoice TTS (giọng Adam tiếng Việt), HyperFrames HTML5 Animatics, Remotion Assembler, Google Flow Veo 3.1. |
+
+---
+
 ## 🌟 Bộ Công Cụ Này Giúp Gì Cho Bạn?
+
 
 * 🔍 **Săn Sản Phẩm Bán Chạy (Winning Products)**: Quét Shopee & TikTok Shop, tự động tính điểm tiềm năng bán hàng (**Affiliate Win Index**) theo 6 tiêu chí: Nỗi đau khách hàng, Độ bắt mắt thị giác, Vùng giá mua nhanh (150k - 450k), Sức khỏe Shop, Ads đối thủ và Độ phủ KOC.
 * 🌟 **Học Hỏi KOC Triệu View**: Quét bảng xếp hạng Creator theo từng ngành hàng (Làm đẹp, Công nghệ, Gia dụng...), bóc tách các video bán chạy nhất và giải mã công thức mở đầu (**Viral Hook**).
