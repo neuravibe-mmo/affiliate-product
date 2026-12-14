@@ -97,3 +97,7 @@ data/backups/
 data/journals/
 data/quarantine/
 skills/image-realism/
+
+# Node / Frontend build artifacts
+node_modules/
+web/dist/
